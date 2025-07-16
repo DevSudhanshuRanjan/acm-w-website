@@ -87,7 +87,7 @@ const ChromaGrid = ({
       ref={rootRef}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className={`relative w-full h-full flex flex-wrap justify-center items-start gap-3 ${className}`}
+      className={`relative w-full h-full flex flex-wrap justify-center items-start${className}`}
       style={{
         "--r": `${radius}px`,
         "--x": "50%",
@@ -99,39 +99,13 @@ const ChromaGrid = ({
           key={i}
           onMouseMove={handleCardMove}
           // onClick={() => handleCardClick(c.url)}
-          className="group relative flex flex-col w-[300px] rounded-[20px] overflow-hidden border-2 border-transparent transition-colors duration-300 cursor-pointer"
+          className="group relative flex flex-col w-[300px] rounded-[20px] overflow-hidden border-2 border-transparent transition-colors duration-300 cursor-pointer m-5"
           style={{
             "--card-border": c.borderColor || "transparent",
             background: c.gradient,
             "--spotlight-color": "rgba(255,255,255,0.3)",
           }}
         >
-          <div
-            className="absolute inset-0 pointer-events-none z-30"
-            style={{
-              backdropFilter: "grayscale(1) brightness(0.78)",
-              WebkitBackdropFilter: "grayscale(1) brightness(0.78)",
-              background: "rgba(0,0,0,0.001)",
-              maskImage:
-                "radial-gradient(circle var(--r) at var(--x) var(--y),transparent 0%,transparent 15%,rgba(0,0,0,0.10) 30%,rgba(0,0,0,0.22)45%,rgba(0,0,0,0.35)60%,rgba(0,0,0,0.50)75%,rgba(0,0,0,0.68)88%,white 100%)",
-              WebkitMaskImage:
-                "radial-gradient(circle var(--r) at var(--x) var(--y),transparent 0%,transparent 15%,rgba(0,0,0,0.10) 30%,rgba(0,0,0,0.22)45%,rgba(0,0,0,0.35)60%,rgba(0,0,0,0.50)75%,rgba(0,0,0,0.68)88%,white 100%)",
-            }}
-          />
-          <div
-            ref={fadeRef}
-            className="absolute inset-0 pointer-events-none transition-opacity duration-[250ms] z-40"
-            style={{
-              backdropFilter: "grayscale(1) brightness(0.78)",
-              WebkitBackdropFilter: "grayscale(1) brightness(0.78)",
-              background: "rgba(0,0,0,0.001)",
-              maskImage:
-                "radial-gradient(circle var(--r) at var(--x) var(--y),white 0%,white 15%,rgba(255,255,255,0.90)30%,rgba(255,255,255,0.78)45%,rgba(255,255,255,0.65)60%,rgba(255,255,255,0.50)75%,rgba(255,255,255,0.32)88%,transparent 100%)",
-              WebkitMaskImage:
-                "radial-gradient(circle var(--r) at var(--x) var(--y),white 0%,white 15%,rgba(255,255,255,0.90)30%,rgba(255,255,255,0.78)45%,rgba(255,255,255,0.65)60%,rgba(255,255,255,0.50)75%,rgba(255,255,255,0.32)88%,transparent 100%)",
-              opacity: 1,
-            }}
-          />
           <div
             className="absolute inset-0 pointer-events-none transition-opacity duration-500 z-20 opacity-0 group-hover:opacity-100"
             style={{
@@ -144,7 +118,7 @@ const ChromaGrid = ({
               src={c.image}
               alt={c.title}
               loading="lazy"
-              className="w-full h-[240px] object-cover rounded-[10px] object-[50%_20%]"
+              className="w-full h-[300px] object-cover rounded-[10px] object-[50%_20%]"
             />
           </div>
           <footer className="relative z-10 p-3 text-white font-sans grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
@@ -182,6 +156,32 @@ const ChromaGrid = ({
           </footer>
         </article>
       ))}
+      <div
+        className="none md:absolute inset-0 pointer-events-none z-30"
+        style={{
+          backdropFilter: "grayscale(1) brightness(0.78)",
+          WebkitBackdropFilter: "grayscale(1) brightness(0.78)",
+          background: "rgba(0,0,0,0.001)",
+          maskImage:
+            "radial-gradient(circle var(--r) at var(--x) var(--y),transparent 0%,transparent 15%,rgba(0,0,0,0.10) 30%,rgba(0,0,0,0.22)45%,rgba(0,0,0,0.35)60%,rgba(0,0,0,0.50)75%,rgba(0,0,0,0.68)88%,white 100%)",
+          WebkitMaskImage:
+            "radial-gradient(circle var(--r) at var(--x) var(--y),transparent 0%,transparent 15%,rgba(0,0,0,0.10) 30%,rgba(0,0,0,0.22)45%,rgba(0,0,0,0.35)60%,rgba(0,0,0,0.50)75%,rgba(0,0,0,0.68)88%,white 100%)",
+        }}
+      />
+      <div
+        ref={fadeRef}
+        className="none md:absolute inset-0 pointer-events-none transition-opacity duration-[250ms] z-40"
+        style={{
+          backdropFilter: "grayscale(1) brightness(0.78)",
+          WebkitBackdropFilter: "grayscale(1) brightness(0.78)",
+          background: "rgba(0,0,0,0.001)",
+          maskImage:
+            "radial-gradient(circle var(--r) at var(--x) var(--y),white 0%,white 15%,rgba(255,255,255,0.90)30%,rgba(255,255,255,0.78)45%,rgba(255,255,255,0.65)60%,rgba(255,255,255,0.50)75%,rgba(255,255,255,0.32)88%,transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(circle var(--r) at var(--x) var(--y),white 0%,white 15%,rgba(255,255,255,0.90)30%,rgba(255,255,255,0.78)45%,rgba(255,255,255,0.65)60%,rgba(255,255,255,0.50)75%,rgba(255,255,255,0.32)88%,transparent 100%)",
+          opacity: 1,
+        }}
+      />
     </div>
   );
 };

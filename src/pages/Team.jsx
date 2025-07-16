@@ -3,26 +3,7 @@ import LetterGlitch from "../components/LetterGlitch";
 import FuzzyText from "../components/FuzzyText";
 import ChromaGrid from "../components/ChromaGrid";
 import img from "../assets/img/acm_team/img";
-
-// gradient options for ChromaGrid
-
-// borderColor: "#4F46E5",
-//       gradient: "linear-gradient(145deg,#4F46E5,#000)",
-
-// borderColor: "#10B981",
-//       gradient: "linear-gradient(210deg,#10B981,#000)",
-
-// borderColor: "#F59E0B",
-//       gradient: "linear-gradient(165deg,#F59E0B,#000)",
-
-// borderColor: "#EF4444",
-//       gradient: "linear-gradient(195deg,#EF4444,#000)",
-
-// borderColor: "#8B5CF6",
-//       gradient: "linear-gradient(225deg, #8B5CF6, #000)",
-
-// borderColor: "#06B6D4",
-//       gradient: "linear-gradient(135deg, #06B6D4, #000)",
+import SplitText from "../components/SplitText";
 
 const boe = [
   {
@@ -167,6 +148,202 @@ const boe = [
   },
 ];
 
+const executives = [
+  {
+    image: img.sachi_choudhary,
+    title: "Mrs. Sachi Choudhary",
+    subtitle: "Faculty Coordinator",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#4F46E5",
+    gradient: "linear-gradient(145deg,#4F46E5,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.devanshi_raghav,
+    title: "Devanshi Raghav",
+    subtitle: "Chairperson, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#10B981",
+    gradient: "linear-gradient(210deg,#10B981,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.hritvik_garg,
+    title: "Hritvik Garg",
+    subtitle: "Vice-Chairperson, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#F59E0B",
+    gradient: "linear-gradient(165deg,#F59E0B,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.stuti_jain,
+    title: "Stuti Jain",
+    subtitle: "Treasurer, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#EF4444",
+    gradient: "linear-gradient(195deg,#EF4444,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.kinjal_srivastava,
+    title: "Kinjal Srivastava",
+    subtitle: "Secretary, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#8B5CF6",
+    gradient: "linear-gradient(225deg, #8B5CF6, #000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.atharv_chandorikar,
+    title: "Atharv Chandorikar",
+    subtitle: "Joint-Secretary, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#06B6D4",
+    gradient: "linear-gradient(135deg, #06B6D4, #000)",
+    url: "https://github.com/sarahjohnson",
+  },
+];
+
+const office_bearers = [
+  {
+    image: img.sudhanshu_ranjan,
+    title: "Sudhanshu Ranjan",
+    subtitle: "Technical Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#4F46E5",
+    gradient: "linear-gradient(145deg,#4F46E5,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.navneet_kumar,
+    title: "Navneet Kumar",
+    subtitle: "Joint Technical Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#10B981",
+    gradient: "linear-gradient(210deg,#10B981,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.vridhi_jain,
+    title: "Vridhi Jain",
+    subtitle: "Event Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#F59E0B",
+    gradient: "linear-gradient(165deg,#F59E0B,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.mrigank_singh,
+    title: "Mrigank Singh",
+    subtitle: "Joint Event Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#EF4444",
+    gradient: "linear-gradient(195deg,#EF4444,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.krish_mishra,
+    title: "Krish Mishra",
+    subtitle: "PR & Sponsorship Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#8B5CF6",
+    gradient: "linear-gradient(225deg, #8B5CF6, #000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.aadrika_behl,
+    title: "Aadrika Behl",
+    subtitle: "Joint PR & Sponsorship Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#06B6D4",
+    gradient: "linear-gradient(135deg, #06B6D4, #000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.vrishali_sahay,
+    title: "Vrishali Sahay",
+    subtitle: "Editorial Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#4F46E5",
+    gradient: "linear-gradient(145deg,#4F46E5,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.aanchal_agarwal,
+    title: "Aanchal Agarwal",
+    subtitle: "CSR Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#10B981",
+    gradient: "linear-gradient(210deg,#10B981,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.bhavya_talwar,
+    title: "Bhavya Talwar",
+    subtitle: "Operations Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#F59E0B",
+    gradient: "linear-gradient(165deg,#F59E0B,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.aditya_dagar,
+    title: "Aaditya Dagar",
+    subtitle: "Design Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#EF4444",
+    gradient: "linear-gradient(195deg,#EF4444,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.dhaniksha,
+    title: "Dhaniksha",
+    subtitle: "Joint Design Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#8B5CF6",
+    gradient: "linear-gradient(225deg, #8B5CF6, #000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.raghav_singhal,
+    title: "Raghav Singhal",
+    subtitle: "VFX Head, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#06B6D4",
+    gradient: "linear-gradient(135deg, #06B6D4, #000)",
+    url: "https://github.com/sarahjohnson",
+  },
+  {
+    image: img.mouli_rathor,
+    title: "Mouli Rathor",
+    subtitle: "Mouli Rathor, ACM-W",
+    github: "LavanyaArora08",
+    linkedin: "@sarahjohnson",
+    borderColor: "#10B981",
+    gradient: "linear-gradient(210deg,#10B981,#000)",
+    url: "https://github.com/sarahjohnson",
+  },
+];
+
 const Team = () => {
   return (
     <div className="overflow-hidden">
@@ -198,16 +375,100 @@ const Team = () => {
       {/* Hero section start */}
 
       {/* Team section start */}
-      <div className="team-section-start-container w-full bg-[#271549] pt-10">
-        <div className="h-full relative m-5 p-10 gap-5">
-          <ChromaGrid
-            items={boe}
-            radius={300}
-            damping={0.45}
-            fadeOut={0.6}
-            ease="power3.out"
-          />
+      <div className="team-section-start-container w-full bg-[#271549] flex flex-col items-center">
+        {/* boe section start */}
+        <div className="boe-section-start">
+          <div className="boe-text w-full flex items-center justify-center h-[20vh] bg-white ">
+            <SplitText
+              text="Board Of Executives"
+              className="text-[#271549] text-4xl md:text-6xl font-semibold"
+              delay={100}
+              duration={0.6}
+              ease="power3.out"
+              splitType="chars"
+              from={{ opacity: 0, y: 40 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.1}
+              rootMargin="-100px"
+              textAlign="center"
+            />
+          </div>
+          <div className="boe-cards-container">
+            <div className="h-full relative">
+              <ChromaGrid
+                items={boe}
+                radius={250}
+                damping={0.45}
+                fadeOut={0.6}
+                ease="power1.out"
+              />
+            </div>
+          </div>
         </div>
+        {/* boe section end */}
+        
+        {/* executives section start */}
+        <div className="executives-section-start">
+          <div className="executives-text w-full flex items-center justify-center h-[20vh] bg-white ">
+            <SplitText
+              text="Executives"
+              className="text-[#271549] text-4xl md:text-6xl font-semibold"
+              delay={100}
+              duration={0.6}
+              ease="power3.out"
+              splitType="chars"
+              from={{ opacity: 0, y: 40 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.1}
+              rootMargin="-100px"
+              textAlign="center"
+            />
+          </div>
+          <div className="executives-cards-container">
+            <div className="h-full relative">
+              <ChromaGrid
+                items={executives}
+                radius={250}
+                damping={0.45}
+                fadeOut={0.6}
+                ease="power1.out"
+              />
+            </div>
+          </div>
+        </div>
+        {/* executives section end */}
+        
+        {/* office_bearers section start */}
+        <div className="office_bearers-section-start">
+          <div className="office_bearers-text w-full flex items-center justify-center h-[20vh] bg-white ">
+            <SplitText
+              text="office Bearers"
+              className="text-[#271549] text-4xl md:text-6xl font-semibold"
+              delay={100}
+              duration={0.6}
+              ease="power3.out"
+              splitType="chars"
+              from={{ opacity: 0, y: 40 }}
+              to={{ opacity: 1, y: 0 }}
+              threshold={0.1}
+              rootMargin="-100px"
+              textAlign="center"
+            />
+          </div>
+          <div className="office_bearers-cards-container">
+            <div className="h-full relative">
+              <ChromaGrid
+                items={office_bearers}
+                radius={250}
+                damping={0.45}
+                fadeOut={0.6}
+                ease="power1.out"
+              />
+            </div>
+          </div>
+        </div>
+        {/* office_bearers section end */}
+
       </div>
     </div>
   );
