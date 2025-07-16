@@ -153,7 +153,6 @@ const executives = [
     image: img.sachi_choudhary,
     title: "Mrs. Sachi Choudhary",
     subtitle: "Faculty Coordinator",
-    github: "LavanyaArora08",
     linkedin: "@sarahjohnson",
     borderColor: "#4F46E5",
     gradient: "linear-gradient(145deg,#4F46E5,#000)",

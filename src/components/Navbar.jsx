@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import FuzzyText from "./FuzzyText";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -22,13 +23,19 @@ const Navbar = () => {
     <nav className="navbar-container fixed inset-x-0 top-0 z-50 backdrop-blur-2xl bg-black/60 text-white">
       <div className="flex items-center justify-between px-5 py-3">
         <Link to="/" className="text-lg font-semibold ">
-          UPES ACM-W
+          <FuzzyText
+            baseIntensity={0}
+            hoverIntensity={0.1}
+            enableHover={true}
+            fontSize="clamp(2rem, 2vw, 6rem)"
+            color="#fff"
+          >
+            UPES ACM-W
+          </FuzzyText>
         </Link>
         {/* desktop links */}
         <ul className="hidden gap-8 sm:flex">
-          <li>
-            <Link to="/">Home</Link>
-          </li>
+         
           <li>
             <Link to="/about">About</Link>
           </li>
@@ -74,7 +81,6 @@ const Navbar = () => {
         }`}
       >
         {[
-          ["Home", "/"],
           ["About", "/about"],
           ["Team", "/team"],
           ["Gallery", "/gallery"],

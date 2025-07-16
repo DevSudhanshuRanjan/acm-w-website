@@ -2,12 +2,11 @@ import React from "react";
 import Hyperspeed from "../components/Hyperspeed";
 import { div } from "framer-motion/client";
 import SplitText from "../components/SplitText";
-import TextPressure from "../components/TextPressure";
 import { contain } from "three/src/extras/TextureUtils.js";
 import CurvedLoop from "../components/CurvedLoop";
 import Particles from "../components/Particles";
+import BlurText from "../components/BlurText";
 import grpPhoto from "../assets/img/grp_photo.webp";
-import FuzzyText from "../components/FuzzyText";
 
 <Hyperspeed
   effectOptions={{
@@ -49,7 +48,6 @@ import FuzzyText from "../components/FuzzyText";
   }}
 />;
 
-
 const Home = () => {
   return (
     <>
@@ -73,27 +71,20 @@ const Home = () => {
             />
           </div>
           <div className="upes-acm-text flex justify-center items-center gap-3 cursor-pointer">
-            <div>
-              <TextPressure
-                text="UPES ACM-W"
-                flex={true}
-                alpha={false}
-                stroke={false}
-                width={true}
-                weight={true}
-                italic={false}
-                textColor="#CF9FFF"
-                strokeColor="#FFFFFF"
-                minFontSize={90}
-              />
-            </div>
+            <BlurText
+              text="UPES ACM - W"
+              delay={150}
+              animateBy="words"
+              direction="top"
+              className="text-5xl sm:text-8xl mt-8 font-bold text-[#9a82f3]"
+            />
           </div>
         </div>
       </div>
       {/* home page section end */}
 
       {/* about section start */}
-      <div className="about-section w-full h-screen relative text-white bg-linear-to-r from-[#0e0b16] to-[#0e0b16] ">
+      <div className="about-section w-full h-screen relative text-white  ">
         {/* Particles container start */}
         <div
           style={{ width: "100%", height: "100vh", position: "absolute" }}
@@ -114,6 +105,26 @@ const Home = () => {
 
         {/* about/curved container start */}
         <div className="about-curved-container z-10 w-full h-full flex flex-col">
+          
+          {/* about section containerstart */}
+          <div className="about-section-container mx-auto w-3/4 mt-10">
+            <div className="container grid md:grid-cols-2 rounded-[2rem] p-5 gap-2">
+              <div className="img-container ">
+                <img
+                  src={grpPhoto}
+                  alt="grp_photo_acm_w"
+                  className="rounded-[2rem] w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="text-container ">
+                <div className="m-2">
+                  <h1 className="text-2xl font-semibold">About UPES ACM-W</h1>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* curved loop section start */}
           <div className="curve-text-container w-full h-1/4">
             <CurvedLoop
@@ -126,27 +137,6 @@ const Home = () => {
             />
           </div>
           {/* curved loop section end */}
-
-          {/* about section containerstart */}
-          <div className="about-section-container mx-auto w-3/4 mt-10">
-            <div className="container grid md:grid-cols-2 rounded-[2rem] p-5 gap-2">
-              <div className="img-container bg-white-900 rounded-md bg-clip-padding backdrop-filter backdrop-blur-sm bg-opacity-100 p-5">
-                <img
-                  src={grpPhoto}
-                  alt="grp_photo_acm_w"
-                  className="rounded-[2rem] w-full h-full object-cover"
-                />
-              </div>
-
-              <div className="text-container bg-white-900 rounded-md bg-clip-padding backdrop-filter backdrop-blur-sm bg-opacity-100 p-5">
-                <div className="m-2">
-                  <h1 className="text-2xl font-semibold">
-                    About UPES ACM-W
-                  </h1>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
         {/* about/curved container end */}
       </div>

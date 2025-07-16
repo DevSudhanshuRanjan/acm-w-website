@@ -109,7 +109,7 @@ const CurvedLoop = ({
 
   return (
     <div
-      className="h-[100%] flex items-center justify-center w-full pt-10 pb-10"
+      className="h-[100%] flex items-center justify-center w-full pt-10 pb-10b z-20"
       style={{ visibility: ready ? "visible" : "hidden", cursor: cursorStyle }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -137,7 +137,7 @@ const CurvedLoop = ({
           />
         </defs>
         {ready && (
-          <text xmlSpace="preserve" className={`fill-white ${className ?? ""}`}>
+          <text xmlSpace="preserve" className={`fill-black ${className ?? ""}`}>
             <textPath href={`#${pathId}`} xmlSpace="preserve">
               {Array.from({ length: repeats }).map((_, i) => (
                 <tspan
