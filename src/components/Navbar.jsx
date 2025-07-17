@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import acmLogo from '../assets/img/ACM-W.png';
 import FuzzyText from "./FuzzyText";
 
 const Navbar = () => {
@@ -40,7 +41,7 @@ const Navbar = () => {
           <div className="flex-shrink-0 z-10 relative w-[140px]">
             <Link to="/">
               <img
-                src="../assets/img/ACM-W.png"
+                src={acmLogo}
                 alt="UPES ACM-W Logo"
                 className="h-[100px] w-auto transition-all duration-300 hover:scale-110"
               />
