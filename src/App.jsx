@@ -1,6 +1,7 @@
 import React from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import Preloader from './components/Preloader';
 import Home from './pages/Home'
 import Team from './pages/Team'
 import About from './pages/About'
@@ -11,6 +12,7 @@ const App = () => {
   
   return (
     <>
+      <Preloader />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
