@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import acmLogo from '../assets/img/ACM-W.png';
-import FuzzyText from "./FuzzyText";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -34,21 +33,20 @@ const Navbar = () => {
   }, [isMenuOpen]);
 
   return (
-    <nav className="navbar-container fixed inset-x-0 top-0 z-50 px-4 py-4 sm:px-6 lg:px-8">
+    <nav className="navbar-container fixed inset-x-0 top-0 z-50 px-4 py-2 sm:px-6 lg:px-8 pt-safe-area-inset-top">
       <div className="relative w-full max-w-7xl mx-auto">
-        <div className="flex items-center justify-between h-20">
-
-          <div className="flex-shrink-0 z-10 relative w-[140px]">
+        <div className="flex items-center justify-between h-16 sm:h-20 pt-2 sm:pt-0">
+          <div className="flex-shrink-0 z-10 relative w-[100px] sm:w-[140px]">
             <Link to="/">
               <img
                 src={acmLogo}
                 alt="UPES ACM-W Logo"
-                className="h-[100px] w-auto transition-all duration-300 hover:scale-110"
+                className="h-[70px] sm:h-[90px] md:h-[100px] w-auto transition-all duration-300 hover:scale-110"
               />
             </Link>
           </div>
 
-          <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+          <div className="hidden md:block absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
             <div className="relative flex items-center">
               <div
                 className={`relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-full shadow-2xl shadow-black/20 transition-all duration-500 ease-out ${isHovered ? "scale-100" : "scale-95"
@@ -69,7 +67,7 @@ const Navbar = () => {
                     </span>
                   </div>
 
-                  <div className={`hidden md:flex items-center space-x-1 transition-all duration-500 ease-out ${isHovered
+                  <div className={`flex items-center space-x-1 transition-all duration-500 ease-out ${isHovered
                     ? "opacity-100 translate-x-0 pointer-events-auto w-auto ml-4"
                     : "opacity-0 translate-x-8 pointer-events-none w-0 overflow-hidden"
                     }`}>
@@ -102,7 +100,18 @@ const Navbar = () => {
             </div>
           </div>
 
-          <div className="flex-shrink-0 z-10 relative w-[140px] flex justify-end">
+          <div className="md:hidden absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-full shadow-xl shadow-black/20 px-3 py-1.5">
+              <div className="flex items-center space-x-2">
+                <div className="w-2 h-2 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full animate-pulse shadow-lg shadow-blue-400/50" />
+                <span className="text-white text-sm font-semibold tracking-wide drop-shadow-lg">
+                  {currentPage}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex-shrink-0 z-10 relative w-[100px] sm:w-[140px] flex justify-end">
             <button
               onClick={toggleMenu}
               className="md:hidden p-2 rounded-full hover:bg-white/10 transition-all duration-300"
