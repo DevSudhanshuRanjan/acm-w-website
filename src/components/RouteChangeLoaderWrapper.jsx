@@ -1,4 +1,3 @@
-// src/components/RouteChangeLoaderWrapper.jsx
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import PreloaderBetweenPage from './PreloaderBetweenPage';
@@ -14,11 +13,11 @@ const RouteChangeLoaderWrapper = ({ children }) => {
 
     const timeout1 = setTimeout(() => {
       setFadeOut(true);
-    }, 2000); // Start fading out after 2s
+    }, 2000); 
 
     const timeout2 = setTimeout(() => {
       setShowLoader(false);
-    }, 3000); // Fully remove after 3s
+    }, 3000);
 
     return () => {
       clearTimeout(timeout1);

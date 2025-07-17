@@ -9,7 +9,7 @@ const PreloaderBetweenPage = ({ fadeOut }) => {
   useEffect(() => {
     setTimeout(() => {
       setProgressActive(true);
-    }, 100); // Delay to trigger progress bar animation after mount
+    }, 100);
   }, []);
 
   useEffect(() => {
@@ -125,9 +125,8 @@ const PreloaderBetweenPage = ({ fadeOut }) => {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] overflow-hidden transition-opacity duration-500 ${
-        fadeOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
-      }`}
+      className={`fixed inset-0 z-[9999] overflow-hidden transition-opacity duration-500 ${fadeOut ? 'opacity-0 pointer-events-none' : 'opacity-1000'
+        }`}
     >
       <style>{`
         @keyframes pulseGlow {
@@ -157,7 +156,7 @@ const PreloaderBetweenPage = ({ fadeOut }) => {
         ref={bgRef}
         className="absolute inset-0"
         style={{
-          background: `linear-gradient(135deg, rgba(30,0,60,0.9), rgba(60,0,90,0.9), rgba(102,0,153,0.8))`,
+          background: `linear-gradient(135deg, rgba(30,0,60,1), rgba(60,0,90,1), rgba(102,0,153,1))`,
         }}
       />
 
@@ -168,7 +167,7 @@ const PreloaderBetweenPage = ({ fadeOut }) => {
           <img src={logo} alt="Logo" className="w-28 md:w-36 logo-glow" />
           <div className="text-white text-lg md:text-xl tracking-widest">Loading...</div>
 
-          {/* Animated Progress Bar */}
+
           <div className="w-64 h-1 bg-white/20 rounded overflow-hidden">
             <div
               className="h-full bg-white transition-all duration-[3000ms]"
