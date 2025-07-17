@@ -59,7 +59,7 @@ const ModeWrapper = memo(function ModeWrapper({
   glb,
   geometryKey,
   lockToBottom = false,
-  followPointer = true,
+  followPointer = false,
   modeProps = {},
   ...props
 }) {
@@ -100,7 +100,7 @@ const ModeWrapper = memo(function ModeWrapper({
     gl.setRenderTarget(null)
 
     // Background Color
-    gl.setClearColor(0x5227ff, 1)
+    gl.setClearColor(0x5227ff, 0)
   })
 
   const {

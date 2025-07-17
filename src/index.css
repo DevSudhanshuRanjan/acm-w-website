@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+
+/* custom scrollbar css */
+::-webkit-scrollbar {
+    width: 10px;
+    background: #112e4144;
+
+}
+
+
+/*scrollbar thumb color and border radius*/
+
+::-webkit-scrollbar-thumb {
+    background: #9b84f4;
+    border-radius: 0;
+    width: 10px;
+    height: 10px;
+}
+

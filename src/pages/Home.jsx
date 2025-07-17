@@ -84,7 +84,7 @@ const Home = () => {
       {/* home page section end */}
 
       {/* about section start */}
-      <div className="about-section w-full h-screen relative text-white  ">
+      <div className="about-section w-full h-screen relative text-white overflow-hidden ">
         {/* Particles container start */}
         <div
           style={{ width: "100%", height: "100vh", position: "absolute" }}

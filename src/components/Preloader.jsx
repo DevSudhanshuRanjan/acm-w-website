@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import logo from '../assets/img/acm_and_acm-w_logo.png';
+import logo from '../assets/img/acm_w.png';
 
 const Preloader = () => {
     const [progress, setProgress] = useState(0);
@@ -85,7 +85,7 @@ const Preloader = () => {
                 <div className="relative z-10 mb-20 px-4">
                     <div className={`cyber-border rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#660099]/20 to-[#09357A]/20 backdrop-blur-sm ${logoVisible ? 'animate-slideUpFade' : 'opacity-0'} ${phase === 'complete' ? 'animate-completionBurst' : ''}`}>
                         <div className="w-24 h-24 sm:w-36 sm:h-36 bg-gradient-to-br from-[#660099] to-[#09357A] rounded-2xl flex items-center justify-center animate-morphingGlow animate-advancedFloat">
-                            <img src={logo} alt="ACM Logo" className="w-20 h-20 sm:w-28 sm:h-28 object-contain animate-hologramFlicker" />
+                            <img src={logo} alt="ACM Logo" className="h-40 object-cover animate-hologramFlicker" />
                         </div>
                     </div>
                 </div>
@@ -111,8 +111,8 @@ const Preloader = () => {
                     </div>
                 </div>
                 <div className={`absolute bottom-12 text-center ${textVisible ? 'animate-slideUpFade' : 'opacity-0'}`}>
-                    <div className="text-lg text-white/80 tracking-[4px] uppercase font-light animate-textGlitch mb-2">UPES ACM-W Chapter</div>
-                    <div className="text-xs text-white/40 tracking-[2px] uppercase">Excellence in Computing</div>
+                    <div className="text-2xl text-white/80 tracking-[4px] uppercase font-light animate-textGlitch mb-2">UPES ACM-W Chapter</div>
+                    <div className="text-lg text-white/60 tracking-[2px] uppercase">Excellence in Computing</div>
                 </div>
                 {phase === 'complete' && <div className="absolute inset-0 bg-gradient-to-r from-[#660099]/20 via-transparent to-[#09357A]/20 animate-completionBurst pointer-events-none"></div>}
             </div>
