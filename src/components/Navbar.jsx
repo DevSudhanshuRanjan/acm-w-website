@@ -40,7 +40,7 @@ const Navbar = () => {
           <div className="flex-shrink-0 z-10 relative w-[140px]">
             <Link to="/">
               <img
-                src="src/assets/img/ACM-W.png"
+                src="../assets/img/ACM-W.png"
                 alt="UPES ACM-W Logo"
                 className="h-[100px] w-auto transition-all duration-300 hover:scale-110"
               />
