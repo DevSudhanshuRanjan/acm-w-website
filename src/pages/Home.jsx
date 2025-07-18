@@ -6,6 +6,7 @@ import { contain } from "three/src/extras/TextureUtils.js";
 import CurvedLoop from "../components/CurvedLoop";
 import BlurText from "../components/BlurText";
 import groupImage from "../assets/img/group_image.webp";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   const aboutRef = useRef(null);
@@ -153,23 +154,6 @@ const Home = () => {
       <div ref={aboutRef} className="about-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden fade-in-section">
         <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
 
-        {/* Floating particles background */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="floating-particles">
-            {[...Array(20)].map((_, i) => (
-              <div
-                key={i}
-                className="particle"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 10}s`,
-                  animationDuration: `${10 + Math.random() * 20}s`
-                }}
-              />
-            ))}
-          </div>
-        </div>
-
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           {/* Section Header */}
           <div className="text-center mb-12 md:mb-16">
@@ -220,6 +204,24 @@ const Home = () => {
             </div>
           </div>
 
+          {/* Link to About page */}
+          <div className="flex justify-center mt-12">
+            <Link
+              to="/about"
+              className="nbutton group relative overflow-hidden px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-purple-600/20 to-pink-600/20 backdrop-blur-md border border-purple-400/30 rounded-xl text-white font-semibold transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/25 flex items-center justify-center gap-2"
+              style={{
+                animation: 'fadeInUp 0.8s ease-out 0.5s both'
+              }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/40 group-hover:to-pink-600/40 transition-all duration-500"></div>
+              <span className="relative z-10 text-sm md:text-base">Know More →</span>
+              <i className="ti-angle-right relative z-10 transform transition-transform duration-300 group-hover:translate-x-1"></i>
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+              </div>
+            </Link>
+          </div>
+
           {/* curved loop section */}
           <div className="curve-text-container w-full mt-16 md:mt-20">
             <CurvedLoop
@@ -233,6 +235,7 @@ const Home = () => {
           </div>
         </div>
       </div>
+
       {/* about section end */}
 
       {/* initiatives section start */}
