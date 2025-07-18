@@ -242,22 +242,7 @@ const Home = () => {
       <div ref={initiativesRef} className="initiatives-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden fade-in-section">
         <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
 
-        {/* Floating particles background */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="floating-particles">
-            {[...Array(20)].map((_, i) => (
-              <div
-                key={i}
-                className="particle"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 10}s`,
-                  animationDuration: `${10 + Math.random() * 20}s`
-                }}
-              />
-            ))}
-          </div>
-        </div>
+        
 
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           {/* Section Header */}
@@ -271,8 +256,9 @@ const Home = () => {
           {/* Initiatives Grid */}
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             {/* 21 Days of Code */}
-            <div className="initiative-card group relative overflow-hidden bg-gradient-to-br from-purple-900/20 to-pink-900/20 backdrop-blur-md border border-purple-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1">
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/20 group-hover:to-pink-600/20 transition-all duration-500 rounded-2xl"></div>
+            <div className="initiative-card group relative overflow-hidden bg-gradient-to-br from-purple-900/20 to-pink-900/20 backdrop-blur-md border border-purple-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-om-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
+
+        <div className="relative z-10 max-w-7xl mx-auto pxto-pink-600/0 group-hover:from-purple-600/20 group-hover:to-pink-600/20 transition-all duration-500 rounded-2xl"></div>
               <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
 
               <div className="relative z-10">
