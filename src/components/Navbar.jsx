@@ -49,9 +49,8 @@ const Navbar = () => {
           <div className="hidden md:block absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
             <div className="relative flex items-center">
               <div
-                className={`relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-full shadow-2xl shadow-black/20 transition-all duration-500 ease-out ${
-                  isHovered ? "scale-100" : "scale-95"
-                }`}
+                className={`relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-full shadow-2xl shadow-black/20 transition-all duration-500 ease-out ${isHovered ? "scale-100" : "scale-95"
+                  }`}
                 onMouseEnter={() => {
                   document
                     .querySelector(".current-page-text")
@@ -66,18 +65,16 @@ const Navbar = () => {
                 }}
               >
                 <div
-                  className={`flex items-center transition-all duration-500 ease-out ${
-                    isHovered
+                  className={`flex items-center transition-all duration-500 ease-out ${isHovered
                       ? "justify-between px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2.5"
                       : "justify-center px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2.5"
-                  }`}
+                    }`}
                 >
                   <div
-                    className={`flex items-center space-x-3 transition-all duration-500 ease-out ${
-                      isHovered
+                    className={`flex items-center space-x-3 transition-all duration-500 ease-out ${isHovered
                         ? "opacity-100 scale-100"
                         : "opacity-100 scale-100"
-                    }`}
+                      }`}
                   >
                     <div className="small-round-circle-div w-3 h-3 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full animate-pulse shadow-lg shadow-blue-400/50" />
                     <span className="text-xl current-page-text text-black font-bold tracking-wide drop-shadow-lg">
@@ -86,11 +83,10 @@ const Navbar = () => {
                   </div>
 
                   <div
-                    className={`flex items-center space-x-1 transition-all duration-500 ease-out ${
-                      isHovered
+                    className={`flex items-center space-x-1 transition-all duration-500 ease-out ${isHovered
                         ? "opacity-100 translate-x-0 pointer-events-auto w-auto ml-4"
                         : "opacity-0 translate-x-8 pointer-events-none w-0 overflow-hidden"
-                    }`}
+                      }`}
                   >
                     {[
                       ["HOME", "/"],
@@ -102,22 +98,20 @@ const Navbar = () => {
                       <Link
                         key={href}
                         to={href}
-                        className={`relative px-3 py-1.5 text-xl font-bold transition-all duration-300 rounded-full hover:bg-white/10 group ${
-                          location.pathname === href
+                        className={`relative px-3 py-1.5 text-xl font-bold transition-all duration-300 rounded-full hover:bg-white/10 group ${location.pathname === href
                             ? "text-black bg-white/10 shadow-lg"
                             : "text-black/90 hover:text-black"
-                        }`}
+                          }`}
                         style={{
                           transitionDelay: `${index * 50}ms`,
                         }}
                       >
                         <span className="relative z-10">{label}</span>
                         <div
-                          className={`absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 transition-opacity duration-300 ${
-                            location.pathname === href
+                          className={`absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 transition-opacity duration-300 ${location.pathname === href
                               ? "opacity-100"
                               : "opacity-0 group-hover:opacity-100"
-                          }`}
+                            }`}
                         />
                       </Link>
                     ))}
@@ -146,23 +140,20 @@ const Navbar = () => {
             >
               <div className="w-5 h-5 flex flex-col justify-center items-center">
                 <span
-                  className={`block h-0.5 w-4 bg-white transition-all duration-300 ${
-                    isMenuOpen
+                  className={`block h-0.5 w-4 bg-white transition-all duration-300 ${isMenuOpen
                       ? "rotate-45 translate-y-[1px]"
                       : "-translate-y-1"
-                  }`}
+                    }`}
                 />
                 <span
-                  className={`block h-0.5 w-4 bg-white transition-all duration-300 ${
-                    isMenuOpen ? "opacity-0" : "opacity-100"
-                  }`}
+                  className={`block h-0.5 w-4 bg-white transition-all duration-300 ${isMenuOpen ? "opacity-0" : "opacity-100"
+                    }`}
                 />
                 <span
-                  className={`block h-0.5 w-4 bg-white transition-all duration-300 ${
-                    isMenuOpen
+                  className={`block h-0.5 w-4 bg-white transition-all duration-300 ${isMenuOpen
                       ? "-rotate-45 -translate-y-[1px]"
                       : "translate-y-1"
-                  }`}
+                    }`}
                 />
               </div>
             </button>
@@ -170,11 +161,10 @@ const Navbar = () => {
         </div>
 
         <div
-          className={`md:hidden absolute top-full left-0 right-0 mt-2 transition-all duration-300 ${
-            isMenuOpen
+          className={`md:hidden absolute top-full left-0 right-0 mt-2 transition-all duration-300 ${isMenuOpen
               ? "opacity-100 translate-y-0 pointer-events-auto"
               : "opacity-0 -translate-y-4 pointer-events-none"
-          }`}
+            }`}
         >
           <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl shadow-2xl shadow-black/20 overflow-hidden">
             {[
@@ -188,26 +178,25 @@ const Navbar = () => {
                 key={href}
                 to={href}
                 onClick={closeMenu}
-                className={`block px-5 py-3 text-base font-bold transition-all duration-300 ${
-                  location.pathname === href
-                    ? "text-black bg-white/10 border-l-4 border-blue-400"
-                    : "text-black/90 hover:text-black hover:bg-white/10"
-                } ${index !== 4 ? "border-b border-white/10" : ""}`}
+                className={`block px-5 py-3 text-base font-bold transition-all duration-300 ${location.pathname === href
+                    ? "text-white bg-white/20 border-l-4 border-blue-400"
+                    : "text-white/90 hover:text-white hover:bg-white/10"
+                  } ${index !== 4 ? "border-b border-white/10" : ""}`}
                 style={{
                   transitionDelay: `${index * 50}ms`,
                 }}
               >
                 <span className="flex items-center space-x-3">
                   <span
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      location.pathname === href ? "bg-blue-400" : "bg-white/50"
-                    }`}
+                    className={`w-1.5 h-1.5 rounded-full ${location.pathname === href ? "bg-blue-400" : "bg-white/50"
+                      }`}
                   />
                   <span>{label}</span>
                 </span>
               </Link>
             ))}
           </div>
+
         </div>
       </div>
 

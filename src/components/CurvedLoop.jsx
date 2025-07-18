@@ -137,7 +137,7 @@ const CurvedLoop = ({
           />
         </defs>
         {ready && (
-          <text xmlSpace="preserve" className={`fill-black ${className ?? ""}`}>
+          <text xmlSpace="preserve" className={`fill-white ${className ?? ""}`}>
             <textPath href={`#${pathId}`} xmlSpace="preserve">
               {Array.from({ length: repeats }).map((_, i) => (
                 <tspan
