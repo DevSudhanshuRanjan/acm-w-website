@@ -1,16 +1,16 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Hyperspeed from "../components/Hyperspeed";
-import { div } from "framer-motion/client";
 import SplitText from "../components/SplitText";
-import { contain } from "three/src/extras/TextureUtils.js";
 import CurvedLoop from "../components/CurvedLoop";
 import BlurText from "../components/BlurText";
 import groupImage from "../assets/img/group_image.webp";
 import { Link } from "react-router-dom";
+import './Home.css';
 
 const Home = () => {
   const aboutRef = useRef(null);
   const initiativesRef = useRef(null);
+  const achievementsRef = useRef(null);
 
   useEffect(() => {
     // Smooth scrolling behavior
@@ -41,54 +41,56 @@ const Home = () => {
     };
   }, []);
 
+  <Hyperspeed
+    effectOptions={{
+      onSpeedUp: () => { },
+      onSlowDown: () => { },
+      distortion: "turbulentDistortion",
+      length: 100,
+      roadWidth: 10,
+      islandWidth: 2,
+      lanesPerRoad: 4,
+      fov: 90,
+      fovSpeedUp: 150,
+      speedUp: 2,
+      carLightsFade: 0.4,
+      totalSideLightSticks: 20,
+      lightPairsPerRoadWay: 40,
+      shoulderLinesWidthPercentage: 0.05,
+      brokenLinesWidthPercentage: 0.1,
+      brokenLinesLengthPercentage: 0.5,
+      lightStickWidth: [0.12, 0.5],
+      lightStickHeight: [1.3, 1.7],
+      movingAwaySpeed: [60, 80],
+      movingCloserSpeed: [-120, -160],
+      carLightsLength: [400 * 0.03, 400 * 0.2],
+      carLightsRadius: [0.05, 0.14],
+      carWidthPercentage: [0.3, 0.5],
+      carShiftX: [-0.8, 0.8],
+      carFloorSeparation: [0, 5],
+      colors: {
+        roadColor: 0x080808,
+        islandColor: 0x0a0a0a,
+        background: 0x000000,
+        shoulderLines: 0xffffff,
+        brokenLines: 0xffffff,
+        leftCars: [0xd856bf, 0x6750a2, 0xc247ac],
+        rightCars: [0x03b3c3, 0x0e5ea5, 0x324555],
+        sticks: 0x03b3c3,
+      },
+    }}
+  />;
+
   return (
     <>
       {/* home page section start */}
       <div className="main-div w-full h-screen relative bg-black flex items-center justify-center text-white">
-        <Hyperspeed
-          effectOptions={{
-            onSpeedUp: () => { },
-            onSlowDown: () => { },
-            distortion: "turbulentDistortion",
-            length: 100,
-            roadWidth: 10,
-            islandWidth: 2,
-            lanesPerRoad: 4,
-            fov: 90,
-            fovSpeedUp: 150,
-            speedUp: 2,
-            carLightsFade: 0.4,
-            totalSideLightSticks: 20,
-            lightPairsPerRoadWay: 40,
-            shoulderLinesWidthPercentage: 0.05,
-            brokenLinesWidthPercentage: 0.1,
-            brokenLinesLengthPercentage: 0.5,
-            lightStickWidth: [0.12, 0.5],
-            lightStickHeight: [1.3, 1.7],
-            movingAwaySpeed: [60, 80],
-            movingCloserSpeed: [-120, -160],
-            carLightsLength: [400 * 0.03, 400 * 0.2],
-            carLightsRadius: [0.05, 0.14],
-            carWidthPercentage: [0.3, 0.5],
-            carShiftX: [-0.8, 0.8],
-            carFloorSeparation: [0, 5],
-            colors: {
-              roadColor: 0x080808,
-              islandColor: 0x0a0a0a,
-              background: 0x000000,
-              shoulderLines: 0xffffff,
-              brokenLines: 0xffffff,
-              leftCars: [0xd856bf, 0x6750a2, 0xc247ac],
-              rightCars: [0x03b3c3, 0x0e5ea5, 0x324555],
-              sticks: 0x03b3c3,
-            },
-          }}
-        />
+        <Hyperspeed />
         <div className="home-intro z-10 flex flex-col justify-center items-center">
           <div className="welcome-text">
             <SplitText
               text="Welcome to"
-              className="text-4xl md:text-6xl font-semibold text-center"
+              className="text-6xl font-semibold text-center"
               delay={100}
               duration={0.6}
               ease="power3.out"
@@ -106,7 +108,7 @@ const Home = () => {
               delay={150}
               animateBy="words"
               direction="top"
-              className="text-3xl sm:text-5xl md:text-8xl mt-4 md:mt-8 font-bold text-[#9a82f3]"
+              className="text-5xl sm:text-8xl mt-8 font-bold text-[#9a82f3]"
             />
           </div>
 
@@ -235,14 +237,11 @@ const Home = () => {
           </div>
         </div>
       </div>
-
       {/* about section end */}
 
       {/* initiatives section start */}
       <div ref={initiativesRef} className="initiatives-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden fade-in-section">
         <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
-
-        
 
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           {/* Section Header */}
@@ -256,9 +255,8 @@ const Home = () => {
           {/* Initiatives Grid */}
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             {/* 21 Days of Code */}
-            <div className="initiative-card group relative overflow-hidden bg-gradient-to-br from-purple-900/20 to-pink-900/20 backdrop-blur-md border border-purple-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-om-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
-
-        <div className="relative z-10 max-w-7xl mx-auto pxto-pink-600/0 group-hover:from-purple-600/20 group-hover:to-pink-600/20 transition-all duration-500 rounded-2xl"></div>
+            <div className="initiative-card group relative overflow-hidden bg-gradient-to-br from-purple-900/20 to-pink-900/20 backdrop-blur-md border border-purple-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1">
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/20 group-hover:to-pink-600/20 transition-all duration-500 rounded-2xl"></div>
               <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
 
               <div className="relative z-10">
@@ -356,143 +354,256 @@ const Home = () => {
       </div>
       {/* initiatives section end */}
 
-      <style>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
+      {/* achievements section start */}
+      <div ref={achievementsRef} className="achievements-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden fade-in-section">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
 
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px) rotate(0deg);
-          }
-          50% {
-            transform: translateY(-20px) rotate(180deg);
-          }
-        }
+        <div className="relative z-10 max-w-7xl mx-auto px-6">
+          {/* Section Header */}
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent mb-4">
+              ACHIEVEMENTS
+            </h2>
+            <div className="w-32 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
+          </div>
 
-        @keyframes fadeInSection {
-          from {
-            opacity: 0;
-            transform: translateY(50px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
+          {/* Awards Grid */}
+          <div className="grid lg:grid-cols-2 gap-6 md:gap-8 mb-16">
+            {/* Outstanding Chapter Award - 2023 */}
+            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-yellow-900/20 to-orange-900/20 backdrop-blur-md border border-yellow-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1"
+              style={{
+                animation: 'fadeInUp 0.8s ease-out 0s both'
+              }}>
+              <div className="absolute inset-0 bg-gradient-to-br from-yellow-600/0 to-orange-600/0 group-hover:from-yellow-600/20 group-hover:to-orange-600/20 transition-all duration-500 rounded-3xl"></div>
+              <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
-        .floating-particles .particle {
-          position: absolute;
-          width: 4px;
-          height: 4px;
-          background: linear-gradient(45deg, #8b5cf6, #ec4899, #06b6d4);
-          border-radius: 50%;
-          animation: float infinite ease-in-out;
-          opacity: 0.6;
-        }
+              <div className="relative z-10">
+                <div className="flex items-start mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-2xl flex items-center justify-center mr-4 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 shadow-lg">
+                    <span className="text-white text-2xl">🏆</span>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-yellow-300 transition-colors duration-300 leading-tight">
+                      Outstanding Chapter Award - 2023
+                    </h3>
+                    <p className="text-gray-400 text-sm md:text-base mt-2 group-hover:text-gray-300 transition-colors duration-300">
+                      Awarded by ACM India
+                    </p>
+                  </div>
+                </div>
 
-        .floating-particles .particle:nth-child(odd) {
-          background: linear-gradient(45deg, #06b6d4, #8b5cf6);
-        }
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:scale-100 scale-75">
+                  <div className="w-8 h-8 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center animate-pulse">
+                    <span className="text-white text-xs font-bold">✓</span>
+                  </div>
+                </div>
+              </div>
 
-        .floating-particles .particle:nth-child(3n) {
-          background: linear-gradient(45deg, #ec4899, #06b6d4);
-          width: 6px;
-          height: 6px;
-        }
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+              </div>
+            </div>
 
-        .initiative-card {
-          position: relative;
-          backdrop-filter: blur(10px);
-          -webkit-backdrop-filter: blur(10px);
-        }
+            {/* Best Student Chapter Award - 2021 */}
+            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-emerald-900/20 to-teal-900/20 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:-rotate-1"
+              style={{
+                animation: 'fadeInUp 0.8s ease-out 0.2s both'
+              }}>
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-600/0 to-teal-600/0 group-hover:from-emerald-600/20 group-hover:to-teal-600/20 transition-all duration-500 rounded-3xl"></div>
+              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
-        .initiative-card::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
-          opacity: 0;
-          transition: opacity 0.3s ease;
-          border-radius: 1rem;
-        }
+              <div className="relative z-10">
+                <div className="flex items-start mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center mr-4 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 shadow-lg">
+                    <span className="text-white text-2xl">🌟</span>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors duration-300 leading-tight">
+                      Best Student Chapter Award for Outstanding Community Service - 2021
+                    </h3>
+                    <p className="text-gray-400 text-sm md:text-base mt-2 group-hover:text-gray-300 transition-colors duration-300">
+                      Awarded by ACM India
+                    </p>
+                  </div>
+                </div>
 
-        .initiative-card:hover::before {
-          opacity: 1;
-        }
-        
-        .nbutton {
-          position: relative;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          min-width: 180px;
-          font-weight: 600;
-          letter-spacing: 0.5px;
-          cursor: pointer;
-        }
-        
-        .nbutton:hover {
-          text-decoration: none;
-          color: white;
-        }
-        
-        .nbutton::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          border-radius: 12px;
-          background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
-          opacity: 0;
-          transition: opacity 0.3s ease;
-        }
-        
-        .nbutton:hover::before {
-          opacity: 1;
-        }
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:scale-100 scale-75">
+                  <div className="w-8 h-8 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full flex items-center justify-center animate-pulse">
+                    <span className="text-white text-xs font-bold">✓</span>
+                  </div>
+                </div>
+              </div>
 
-        .fade-in-section {
-          opacity: 0;
-          transform: translateY(50px);
-          transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+              </div>
+            </div>
 
-        .fade-in-section.animate-in {
-          opacity: 1;
-          transform: translateY(0);
-        }
+            {/* Excellence Award - 2020 */}
+            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-violet-900/20 to-indigo-900/20 backdrop-blur-md border border-violet-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1"
+              style={{
+                animation: 'fadeInUp 0.8s ease-out 0.4s both'
+              }}>
+              <div className="absolute inset-0 bg-gradient-to-br from-violet-600/0 to-indigo-600/0 group-hover:from-violet-600/20 group-hover:to-indigo-600/20 transition-all duration-500 rounded-3xl"></div>
+              <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-violet-500/20 to-indigo-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
-        /* Smooth scrolling */
-        html {
-          scroll-behavior: smooth;
-        }
+              <div className="relative z-10">
+                <div className="flex items-start mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-r from-violet-500 to-indigo-500 rounded-2xl flex items-center justify-center mr-4 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 shadow-lg">
+                    <span className="text-white text-2xl">🎯</span>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-violet-300 transition-colors duration-300 leading-tight">
+                      Student Chapter Excellence Award Winners for Outstanding Chapter Activities - 2020
+                    </h3>
+                    <p className="text-gray-400 text-sm md:text-base mt-2 group-hover:text-gray-300 transition-colors duration-300">
+                      Awarded by ACM International
+                    </p>
+                  </div>
+                </div>
 
-        /* Mobile responsive fixes */
-        @media (max-width: 768px) {
-          .nbutton {
-            min-width: 160px;
-            padding: 12px 16px;
-          }
-          
-          .initiative-card {
-            margin-bottom: 1rem;
-          }
-        }
-      `}</style>
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:scale-100 scale-75">
+                  <div className="w-8 h-8 bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full flex items-center justify-center animate-pulse">
+                    <span className="text-white text-xs font-bold">✓</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+              </div>
+            </div>
+
+            {/* Runner Up Award - 2016 */}
+            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-slate-900/20 to-gray-900/20 backdrop-blur-md border border-slate-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:-rotate-1"
+              style={{
+                animation: 'fadeInUp 0.8s ease-out 0.6s both'
+              }}>
+              <div className="absolute inset-0 bg-gradient-to-br from-slate-600/0 to-gray-600/0 group-hover:from-slate-600/20 group-hover:to-gray-600/20 transition-all duration-500 rounded-3xl"></div>
+              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-br from-slate-500/20 to-gray-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+
+              <div className="relative z-10">
+                <div className="flex items-start mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-r from-slate-500 to-gray-500 rounded-2xl flex items-center justify-center mr-4 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 shadow-lg">
+                    <span className="text-white text-2xl">🥈</span>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-slate-300 transition-colors duration-300 leading-tight">
+                      Best Student Chapter Award (Runner Up) - 2016
+                    </h3>
+                    <p className="text-gray-400 text-sm md:text-base mt-2 group-hover:text-gray-300 transition-colors duration-300">
+                      Awarded by ACM India
+                    </p>
+                  </div>
+                </div>
+
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:scale-100 scale-75">
+                  <div className="w-8 h-8 bg-gradient-to-r from-slate-500 to-gray-500 rounded-full flex items-center justify-center animate-pulse">
+                    <span className="text-white text-xs font-bold">✓</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+              </div>
+            </div>
+          </div>
+
+          {/* Stats Section */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            {/* Year Established */}
+            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-cyan-900/20 to-blue-900/20 backdrop-blur-md border border-cyan-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
+              style={{
+                animation: 'fadeInUp 0.8s ease-out 0.5s both'
+              }}>
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 group-hover:bg-gradient-to-br group-hover:from-cyan-500/20 transition-all duration-500 rounded-2xl"></div>
+              <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
+                <span className="text-4xl">📅</span>
+              </div>
+
+              <div className="relative z-10 text-center">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-cyan-500 to-blue-500 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
+                  2014
+                </div>
+                <p className="text-gray-400 text-xs md:text-sm font-semibold tracking-wider group-hover:text-white transition-colors duration-300">
+                  YEAR OF ESTB.
+                </p>
+              </div>
+
+              <div className="absolute inset-0 border-2 border-transparent group-hover:border-cyan-500/30 rounded-2xl group-hover:animate-pulse transition-all duration-500"></div>
+            </div>
+
+            {/* Awards Won */}
+            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-pink-900/20 to-rose-900/20 backdrop-blur-md border border-pink-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
+              style={{
+                animation: 'fadeInUp 0.8s ease-out 0.6s both'
+              }}>
+              <div className="absolute inset-0 bg-gradient-to-br from-pink-500/10 group-hover:bg-gradient-to-br group-hover:from-pink-500/20 transition-all duration-500 rounded-2xl"></div>
+              <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
+                <span className="text-4xl">🏅</span>
+              </div>
+
+              <div className="relative z-10 text-center">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
+                  3
+                </div>
+                <p className="text-gray-400 text-xs md:text-sm font-semibold tracking-wider group-hover:text-white transition-colors duration-300">
+                  AWARDS WON
+                </p>
+              </div>
+
+              <div className="absolute inset-0 border-2 border-transparent group-hover:border-pink-500/30 rounded-2xl group-hover:animate-pulse transition-all duration-500"></div>
+            </div>
+
+            {/* Happy Members */}
+            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-green-900/20 to-emerald-900/20 backdrop-blur-md border border-green-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
+              style={{
+                animation: 'fadeInUp 0.8s ease-out 0.7s both'
+              }}>
+              <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 group-hover:bg-gradient-to-br group-hover:from-green-500/20 transition-all duration-500 rounded-2xl"></div>
+              <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
+                <span className="text-4xl">👥</span>
+              </div>
+
+              <div className="relative z-10 text-center">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-green-500 to-emerald-500 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
+                  550
+                </div>
+                <p className="text-gray-400 text-xs md:text-sm font-semibold tracking-wider group-hover:text-white transition-colors duration-300">
+                  HAPPY MEMBERS
+                </p>
+              </div>
+
+              <div className="absolute inset-0 border-2 border-transparent group-hover:border-green-500/30 rounded-2xl group-hover:animate-pulse transition-all duration-500"></div>
+            </div>
+
+            {/* Cups of Coffee */}
+            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-amber-900/20 to-yellow-900/20 backdrop-blur-md border border-amber-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
+              style={{
+                animation: 'fadeInUp 0.8s ease-out 0.8s both'
+              }}>
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 group-hover:bg-gradient-to-br group-hover:from-amber-500/20 transition-all duration-500 rounded-2xl"></div>
+              <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
+                <span className="text-4xl">☕</span>
+              </div>
+
+              <div className="relative z-10 text-center">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
+                  900
+                </div>
+                <p className="text-gray-400 text-xs md:text-sm font-semibold tracking-wider group-hover:text-white transition-colors duration-300">
+                  CUPS OF COFFEE
+                </p>
+              </div>
+
+              <div className="absolute inset-0 border-2 border-transparent group-hover:border-amber-500/30 rounded-2xl group-hover:animate-pulse transition-all duration-500"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* achievements section end */}
+
     </>
   );
 };
