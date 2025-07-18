@@ -27,16 +27,7 @@ const Gallery = () => {
         </div>
       </div>
       {/* gallery-text-gridmotion container end */}
-
-      {/* Prodigy-24 start */}
-      <div className="w-full">
-        {/* prodigy-text-container */}
-        <div className="prodigy-text-container h-[30vh] flex items-center justify-center text-6xl font-bold">
-          Prodigy 24
-        </div>
-        {/* prodigy-photo-container */}
-      </div>
-      {/* Prodigy-24 end */}
+      
     </div>
   );
 };

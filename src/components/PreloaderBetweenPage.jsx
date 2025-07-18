@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import logo from '../assets/img/acm_and_acm-w_logo.png';
+import logo from '../assets/img/acm_w.png';
 
 const PreloaderBetweenPage = ({ fadeOut }) => {
   const fgRef = useRef(null);
@@ -164,7 +164,7 @@ const PreloaderBetweenPage = ({ fadeOut }) => {
 
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="flex flex-col items-center space-y-6">
-          <img src={logo} alt="Logo" className="w-28 md:w-36 logo-glow" />
+          <img src={logo} alt="Logo" className="w-48 md:w-64 logo-glow" />
           <div className="text-white text-lg md:text-xl tracking-widest">Loading...</div>
 
 
