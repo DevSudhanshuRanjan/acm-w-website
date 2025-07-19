@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGithub, faLinkedin, faInstagram } from "@fortawesome/free-brands-svg-icons";
+import { faI } from "@fortawesome/free-solid-svg-icons";
 
 const Footer = () => {
     const [showBackToTop, setShowBackToTop] = useState(false);
@@ -28,27 +31,27 @@ const Footer = () => {
     ];
 
     const socialLinks = [
-        { name: 'Instagram', icon: '📷', url: 'https://instagram.com/upesacmw', color: 'from-pink-500 to-purple-500', hoverColor: 'hover:shadow-pink-500/25' },
-        { name: 'LinkedIn', icon: '💼', url: 'https://linkedin.com/company/upesacmw', color: 'from-blue-500 to-cyan-500', hoverColor: 'hover:shadow-blue-500/25' },
-        { name: 'Twitter', icon: '🐦', url: 'https://twitter.com/upesacmw', color: 'from-cyan-500 to-blue-500', hoverColor: 'hover:shadow-cyan-500/25' },
-        { name: 'GitHub', icon: '💻', url: 'https://github.com/upesacmw', color: 'from-gray-500 to-slate-500', hoverColor: 'hover:shadow-gray-500/25' },
-        { name: 'Facebook', icon: '📘', url: 'https://facebook.com/upesacmw', color: 'from-blue-600 to-indigo-600', hoverColor: 'hover:shadow-blue-600/25' }
+        { name: 'Instagram', icon: faInstagram, url: 'https://instagram.com/upesacmw', },
+        { name: 'LinkedIn', icon: faLinkedin, url: 'https://linkedin.com/company/upesacmw', },
+        { name: 'GitHub', icon: faGithub, url: 'https://github.com/upesacmw', },
     ];
 
     return (
-        <footer className="relative text-white pt-20 overflow-hidden">
+        <footer className="relative text-white pt-10 pb-5 overflow-hidden ">
             {/* Background Gradient */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000]" />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-6 pb-8 text-center">
+            <div className="relative z-10 max-w-7xl mx-auto px-6 pb-8 text-center sm:flex sm:justify-between sm:items-center">
 
-                <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent mb-4 inline-block">
+                <div className="acmw-text">
+                    <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent mb-4 inline-block">
                     UPES ACM-W
                 </h2>
 
                 <p className="max-w-2xl mx-auto text-gray-300 text-base leading-relaxed mb-8">
                     Empowering women in technology. Building the future, one coder at a time.
                 </p>
+                </div>
 
                 <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10">
                     {navigationLinks.map((link, index) => (
@@ -69,23 +72,24 @@ const Footer = () => {
                             key={index}
                             href={social.url}
                             target="_blank"
-                            rel="noopener noreferrer"
-                            className={`group relative w-12 h-12 bg-gradient-to-r ${social.color} rounded-xl flex items-center justify-center transform transition-all duration-300 hover:scale-110 hover:rotate-12 ${social.hoverColor} hover:shadow-2xl`}
+                            className="relative group"
+                            
                         >
-                            <span className="text-xl">{social.icon}</span>
+                            <span className="text-2xl"><FontAwesomeIcon icon={social.icon} /></span>
                             <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
                                 {social.name}
                             </div>
                         </a>
                     ))}
                 </div>
-
+            </div>
+            <div className="relative z-10 max-w-7xl mx-auto px-6 pb-8 text-center">
                 <div className="border-t border-purple-500/30 pt-8">
                     <p className="text-gray-400 text-sm leading-relaxed">
-                        Copyright © {new Date().getFullYear()} UPES ACM-W | All Rights Reserved
+                        Copyright © {new Date().getFullYear()} All Rights Reserved | 
                         <br className="sm:hidden" />
-                        <span className="hidden sm:inline"> | </span>
-                        <a href="mailto:upesacmw@gmail.com" className="hover:text-white transition-colors">upesacmw@gmail.com</a>
+                        <span> </span>
+                        Designed and Developed by UPES ACM-W Web Development Team
                     </p>
                 </div>
             </div>
@@ -97,10 +101,7 @@ const Footer = () => {
                     }`}
             >
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <span className="relative z-10 text-white text-2xl group-hover:scale-110 transition-transform duration-300">↑</span>
-                <div className="absolute -top-12 right-0 bg-gray-800 text-white text-xs px-3 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                    Back to Top
-                </div>
+                <span className="relative z-10 text-white text-4xl group-hover:scale-110 transition-transform duration-300">↑</span>
             </button>
         </footer>
     );
