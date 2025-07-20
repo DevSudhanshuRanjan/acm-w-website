@@ -2,7 +2,6 @@ import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Preloader from './components/Preloader';
-import RouteChangeLoaderWrapper from './components/RouteChangeLoaderWrapper';
 
 import Home from './pages/Home';
 import Team from './pages/Team';
@@ -15,7 +14,6 @@ const App = () => {
   return (
     <>
       <Preloader />
-      <RouteChangeLoaderWrapper>
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
@@ -25,7 +23,6 @@ const App = () => {
           <Route path="/contact" element={<Contact />} />
         </Routes>
         <Footer />
-      </RouteChangeLoaderWrapper>
     </>
   );
 };
