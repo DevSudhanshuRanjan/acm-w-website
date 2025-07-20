@@ -349,26 +349,26 @@ const Team = () => {
   return (
     <div className="overflow-hidden">
       {/* Hero section start */}
-      <div className="w-full h-[90vh] relative overflow-hidden bg-gradient-to-r from-purple-400 to-pink-400">
+      <div className="relative w-full h-auto md:h-[100vh] bg-gradient-to-r from-purple-400 to-pink-400">
         <img
           src={TeamBanner}
           alt="Team Banner"
-          className="w-full h-full"
+          className="w-full h-auto md:h-full object-cover"
         />
 
         {/* Particles overlay */}
         <div className="absolute inset-0 z-10">
           <Particles
-            particleCount={150}
-            particleSpread={20}
+            particleCount={200}
+            particleSpread={25}
             speed={0.08}
             particleColors={["#8B5CF6", "#EC4899", "#06B6D4", "#F59E0B", "#10B981"]}
             moveParticlesOnHover={true}
             particleHoverFactor={3}
             alphaParticles={true}
             particleBaseSize={800}
-            sizeRandomness={0.6}
-            cameraDistance={20}
+            sizeRandomness={0.5}
+            cameraDistance={15}
             disableRotation={false}
           />
         </div>
@@ -469,7 +469,6 @@ const Team = () => {
           </div>
         </div>
         {/* office_bearers section end */}
-
       </div>
     </div>
   );
