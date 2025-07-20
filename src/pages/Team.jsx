@@ -4,6 +4,8 @@ import FuzzyText from "../components/FuzzyText";
 import ChromaGrid from "../components/ChromaGrid";
 import img from "../assets/img/acm_team/img";
 import SplitText from "../components/SplitText";
+import Particles from "../components/Particles";
+import TeamBanner from "../assets/img/Team_Banner.webp";
 
 const boe = [
   {
@@ -347,31 +349,31 @@ const Team = () => {
   return (
     <div className="overflow-hidden">
       {/* Hero section start */}
-      <div className="w-full h-[50vh] relative">
-        {/* Background layer - LetterGlitch */}
-        <div className="absolute inset-0 z-0">
-          <LetterGlitch
-            glitchSpeed={50}
-            centerVignette={true}
-            outerVignette={false}
-            smooth={true}
+      <div className="w-full h-[90vh] relative overflow-hidden bg-gradient-to-r from-purple-400 to-pink-400">
+        <img
+          src={TeamBanner}
+          alt="Team Banner"
+          className="w-full h-full"
+        />
+
+        {/* Particles overlay */}
+        <div className="absolute inset-0 z-10">
+          <Particles
+            particleCount={150}
+            particleSpread={20}
+            speed={0.08}
+            particleColors={["#8B5CF6", "#EC4899", "#06B6D4", "#F59E0B", "#10B981"]}
+            moveParticlesOnHover={true}
+            particleHoverFactor={3}
+            alphaParticles={true}
+            particleBaseSize={800}
+            sizeRandomness={0.6}
+            cameraDistance={20}
+            disableRotation={false}
           />
         </div>
-
-        {/* Foreground layer - FuzzyText */}
-        <div className="absolute inset-0 z-10 flex items-center justify-center">
-          <FuzzyText
-            baseIntensity={0}
-            hoverIntensity={0.1}
-            enableHover={true}
-            fontSize="clamp(4rem, 8vw, 6rem)"
-            color="#fff"
-          >
-            Team
-          </FuzzyText>
-        </div>
       </div>
-      {/* Hero section start */}
+      {/* Hero section end */}
 
       {/* Team section start */}
       <div className="team-section-start-container w-full bg-[#271549] flex flex-col items-center">
@@ -405,7 +407,7 @@ const Team = () => {
           </div>
         </div>
         {/* boe section end */}
-        
+
         {/* executives section start */}
         <div className="executives-section-start">
           <div className="executives-text w-full flex items-center justify-center h-[20vh] bg-white ">
@@ -436,7 +438,7 @@ const Team = () => {
           </div>
         </div>
         {/* executives section end */}
-        
+
         {/* office_bearers section start */}
         <div className="office_bearers-section-start">
           <div className="office_bearers-text w-full flex items-center justify-center h-[20vh] bg-white ">
