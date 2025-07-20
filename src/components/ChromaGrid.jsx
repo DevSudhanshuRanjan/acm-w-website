@@ -170,7 +170,7 @@ const ChromaGrid = ({
       />
       <div
         ref={fadeRef}
-        className="none md:absolute inset-0 pointer-events-none transition-opacity duration-[250ms] z-40"
+        className="none md:absolute inset-0 pointer-events-none duration-[0ms] z-40"
         style={{
           backdropFilter: "grayscale(1) brightness(0.78)",
           WebkitBackdropFilter: "grayscale(1) brightness(0.78)",

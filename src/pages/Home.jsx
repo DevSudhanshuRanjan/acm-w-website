@@ -2,15 +2,16 @@ import Hyperspeed from "../components/Hyperspeed";
 import SplitText from "../components/SplitText";
 import CurvedLoop from "../components/CurvedLoop";
 import BlurText from "../components/BlurText";
+import CountUp from "../components/CountUp";
 import groupImage from "../assets/img/group_image.webp";
 import groupImageGhibli from "../assets/img/group_image_ghibli.webp";
 import { Link } from "react-router-dom";
-import './Home.css';
+import "./Home.css";
 
 <Hyperspeed
   effectOptions={{
-    onSpeedUp: () => { },
-    onSlowDown: () => { },
+    onSpeedUp: () => {},
+    onSlowDown: () => {},
     distortion: "turbulentDistortion",
     length: 100,
     roadWidth: 10,
@@ -86,10 +87,11 @@ const Home = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="nbutton group relative overflow-hidden px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-purple-600/20 to-pink-600/20 backdrop-blur-md border border-purple-400/30 rounded-xl text-white font-semibold transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/25 flex items-center justify-center gap-2"
-
             >
               <div className="absolute inset-0 bg-gradient-to-r from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/40 group-hover:to-pink-600/40 transition-all duration-500"></div>
-              <span className="relative z-10 text-sm md:text-base">Become a Member →</span>
+              <span className="relative z-10 text-sm md:text-base">
+                Become a Member →
+              </span>
               <i className="ti-angle-right relative z-10 transform transition-transform duration-300 group-hover:translate-x-1"></i>
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
@@ -101,10 +103,11 @@ const Home = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="nbutton group relative overflow-hidden px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 backdrop-blur-md border border-blue-400/30 rounded-xl text-white font-semibold transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25 flex items-center justify-center gap-2"
-
             >
               <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 to-cyan-600/0 group-hover:from-blue-600/40 group-hover:to-cyan-600/40 transition-all duration-500"></div>
-              <span className="relative z-10 text-sm md:text-base">Visit UPES ACM →</span>
+              <span className="relative z-10 text-sm md:text-base">
+                Visit UPES ACM →
+              </span>
               <i className="ti-angle-right relative z-10 transform transition-transform duration-300 group-hover:translate-x-1"></i>
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
@@ -137,12 +140,15 @@ const Home = () => {
                   className="w-full max-w-sm md:max-w-md h-auto rounded-3xl shadow-2xl transform transition-all duration-500 group-hover:scale-105 group-hover:shadow-purple-500/25 border-2 border-purple-400/30 aspect-[4/3] bg-cover bg-center"
                   style={{
                     backgroundImage: `url(${groupImage})`,
-                    transition: 'background-image 0.5s ease-in-out'
+                    transition: "background-image 0.5s ease-in-out",
                   }}
-                  onMouseEnter={(e) => e.target.style.backgroundImage = `url(${groupImageGhibli})`}
-                  onMouseLeave={(e) => e.target.style.backgroundImage = `url(${groupImage})`}
-                >
-                </div>
+                  onMouseEnter={(e) =>
+                    (e.target.style.backgroundImage = `url(${groupImageGhibli})`)
+                  }
+                  onMouseLeave={(e) =>
+                    (e.target.style.backgroundImage = `url(${groupImage})`)
+                  }
+                ></div>
               </div>
 
               {/* Text container - right side */}
@@ -155,15 +161,17 @@ const Home = () => {
                   </div>
 
                   <p className="text-gray-300 text-base md:text-lg leading-relaxed">
-                    UPES ACM-W is an associated student chapter established 5 years after UPES ACM,
-                    with the prime objective of empowering women in technology while promoting
-                    practical technological knowledge in young university students.
+                    UPES ACM-W is an associated student chapter established 5
+                    years after UPES ACM, with the prime objective of empowering
+                    women in technology while promoting practical technological
+                    knowledge in young university students.
                   </p>
 
                   <p className="text-gray-300 text-base md:text-lg leading-relaxed">
-                    We work round-the-clock to hone the adroit programmer in our girl members
-                    through many events, workshops, fests, contests, and talks all year long.
-                    Our student body is headed by confident and proficient members who work
+                    We work round-the-clock to hone the adroit programmer in our
+                    girl members through many events, workshops, fests,
+                    contests, and talks all year long. Our student body is
+                    headed by confident and proficient members who work
                     seamlessly for this cause.
                   </p>
                 </div>
@@ -176,12 +184,11 @@ const Home = () => {
             <Link
               to="/about"
               className="nbutton group relative overflow-hidden px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-purple-600/20 to-pink-600/20 backdrop-blur-md border border-purple-400/30 rounded-xl text-white font-semibold transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/25 flex items-center justify-center gap-2"
-
-
-
             >
               <div className="absolute inset-0 bg-gradient-to-r from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/40 group-hover:to-pink-600/40 transition-all duration-500"></div>
-              <span className="relative z-10 text-sm md:text-base">Know More →</span>
+              <span className="relative z-10 text-sm md:text-base">
+                Know More →
+              </span>
               <i className="ti-angle-right relative z-10 transform transition-transform duration-300 group-hover:translate-x-1"></i>
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
@@ -234,7 +241,11 @@ const Home = () => {
                   </h3>
                 </div>
                 <p className="text-gray-300 text-sm md:text-base leading-relaxed group-hover:text-white transition-colors duration-300">
-                  We launched 21 Days of Code to promote the environment for competitive programming and instil coding as second nature and a daily habit for 21 regular days. Every year, we witness active programmers come along with the spirit to learn, code and practice.
+                  We launched 21 Days of Code to promote the environment for
+                  competitive programming and instil coding as second nature and
+                  a daily habit for 21 regular days. Every year, we witness
+                  active programmers come along with the spirit to learn, code
+                  and practice.
                 </p>
               </div>
 
@@ -258,7 +269,9 @@ const Home = () => {
                   </h3>
                 </div>
                 <p className="text-gray-300 text-sm md:text-base leading-relaxed group-hover:text-white transition-colors duration-300">
-                  Code Anytime is our round-the-year initiative to encourage free-spirited coding among beginners to amplify their passion for programming.
+                  Code Anytime is our round-the-year initiative to encourage
+                  free-spirited coding among beginners to amplify their passion
+                  for programming.
                 </p>
               </div>
 
@@ -282,7 +295,10 @@ const Home = () => {
                   </h3>
                 </div>
                 <p className="text-gray-300 text-sm md:text-base leading-relaxed group-hover:text-white transition-colors duration-300">
-                  SPY-C is an initiative to build the core foundation of programming and aid students in overcoming their dread of programming by perfecting their knowledge of the C language through the help of their seniors.
+                  SPY-C is an initiative to build the core foundation of
+                  programming and aid students in overcoming their dread of
+                  programming by perfecting their knowledge of the C language
+                  through the help of their seniors.
                 </p>
               </div>
 
@@ -306,7 +322,10 @@ const Home = () => {
                   </h3>
                 </div>
                 <p className="text-gray-300 text-sm md:text-base leading-relaxed group-hover:text-white transition-colors duration-300">
-                  The CSR team puts their words to action, and brings smiles across the faces of the underprivileged society. The team parts education in the most exciting manner and makes the activities as interactive and intriguing as possible.
+                  The CSR team puts their words to action, and brings smiles
+                  across the faces of the underprivileged society. The team
+                  parts education in the most exciting manner and makes the
+                  activities as interactive and intriguing as possible.
                 </p>
               </div>
 
@@ -335,8 +354,7 @@ const Home = () => {
           {/* Awards Grid */}
           <div className="grid lg:grid-cols-2 gap-6 md:gap-8 mb-16">
             {/* Outstanding Chapter Award - 2023 */}
-            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-yellow-900/20 to-orange-900/20 backdrop-blur-md border border-yellow-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1"
-            >
+            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-yellow-900/20 to-orange-900/20 backdrop-blur-md border border-yellow-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1">
               <div className="absolute inset-0 bg-gradient-to-br from-yellow-600/0 to-orange-600/0 group-hover:from-yellow-600/20 group-hover:to-orange-600/20 transition-all duration-500 rounded-3xl"></div>
               <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
@@ -368,8 +386,7 @@ const Home = () => {
             </div>
 
             {/* Best Student Chapter Award - 2021 */}
-            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-emerald-900/20 to-teal-900/20 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:-rotate-1"
-            >
+            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-emerald-900/20 to-teal-900/20 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:-rotate-1">
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-600/0 to-teal-600/0 group-hover:from-emerald-600/20 group-hover:to-teal-600/20 transition-all duration-500 rounded-3xl"></div>
               <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
@@ -380,7 +397,8 @@ const Home = () => {
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-emerald-300 transition-colors duration-300 leading-tight">
-                      Best Student Chapter Award for Outstanding Community Service - 2021
+                      Best Student Chapter Award for Outstanding Community
+                      Service - 2021
                     </h3>
                     <p className="text-gray-400 text-sm md:text-base mt-2 group-hover:text-gray-300 transition-colors duration-300">
                       Awarded by ACM India
@@ -401,8 +419,7 @@ const Home = () => {
             </div>
 
             {/* Excellence Award - 2020 */}
-            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-violet-900/20 to-indigo-900/20 backdrop-blur-md border border-violet-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1"
-            >
+            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-violet-900/20 to-indigo-900/20 backdrop-blur-md border border-violet-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1">
               <div className="absolute inset-0 bg-gradient-to-br from-violet-600/0 to-indigo-600/0 group-hover:from-violet-600/20 group-hover:to-indigo-600/20 transition-all duration-500 rounded-3xl"></div>
               <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-violet-500/20 to-indigo-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
@@ -413,7 +430,8 @@ const Home = () => {
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-violet-300 transition-colors duration-300 leading-tight">
-                      Student Chapter Excellence Award Winners for Outstanding Chapter Activities - 2020
+                      Student Chapter Excellence Award Winners for Outstanding
+                      Chapter Activities - 2020
                     </h3>
                     <p className="text-gray-400 text-sm md:text-base mt-2 group-hover:text-gray-300 transition-colors duration-300">
                       Awarded by ACM International
@@ -434,8 +452,7 @@ const Home = () => {
             </div>
 
             {/* Runner Up Award - 2016 */}
-            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-slate-900/20 to-gray-900/20 backdrop-blur-md border border-slate-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:-rotate-1"
-            >
+            <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-slate-900/20 to-gray-900/20 backdrop-blur-md border border-slate-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:-rotate-1">
               <div className="absolute inset-0 bg-gradient-to-br from-slate-600/0 to-gray-600/0 group-hover:from-slate-600/20 group-hover:to-gray-600/20 transition-all duration-500 rounded-3xl"></div>
               <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-br from-slate-500/20 to-gray-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
@@ -470,8 +487,7 @@ const Home = () => {
           {/* Stats Section */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {/* Year Established */}
-            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-cyan-900/20 to-blue-900/20 backdrop-blur-md border border-cyan-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
-            >
+            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-cyan-900/20 to-blue-900/20 backdrop-blur-md border border-cyan-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3">
               <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 group-hover:bg-gradient-to-br group-hover:from-cyan-500/20 transition-all duration-500 rounded-2xl"></div>
               <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
                 <span className="text-4xl">📅</span>
@@ -490,8 +506,7 @@ const Home = () => {
             </div>
 
             {/* Awards Won */}
-            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-pink-900/20 to-rose-900/20 backdrop-blur-md border border-pink-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
-            >
+            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-pink-900/20 to-rose-900/20 backdrop-blur-md border border-pink-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3">
               <div className="absolute inset-0 bg-gradient-to-br from-pink-500/10 group-hover:bg-gradient-to-br group-hover:from-pink-500/20 transition-all duration-500 rounded-2xl"></div>
               <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
                 <span className="text-4xl">🏅</span>
@@ -499,7 +514,14 @@ const Home = () => {
 
               <div className="relative z-10 text-center">
                 <div className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
-                  3
+                  <CountUp
+                    from={0}
+                    to={3}
+                    separator=","
+                    direction="up"
+                    duration={1}
+                    className="count-up-text"
+                  /> 
                 </div>
                 <p className="text-gray-400 text-xs md:text-sm font-semibold tracking-wider group-hover:text-white transition-colors duration-300">
                   AWARDS WON
@@ -510,8 +532,7 @@ const Home = () => {
             </div>
 
             {/* Happy Members */}
-            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-green-900/20 to-emerald-900/20 backdrop-blur-md border border-green-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
-            >
+            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-green-900/20 to-emerald-900/20 backdrop-blur-md border border-green-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3">
               <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 group-hover:bg-gradient-to-br group-hover:from-green-500/20 transition-all duration-500 rounded-2xl"></div>
               <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
                 <span className="text-4xl">👥</span>
@@ -519,7 +540,14 @@ const Home = () => {
 
               <div className="relative z-10 text-center">
                 <div className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-green-500 to-emerald-500 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
-                  550
+                  <CountUp
+                    from={0}
+                    to={600}
+                    separator=","
+                    direction="up"
+                    duration={1}
+                    className="count-up-text"
+                  /> +
                 </div>
                 <p className="text-gray-400 text-xs md:text-sm font-semibold tracking-wider group-hover:text-white transition-colors duration-300">
                   HAPPY MEMBERS
@@ -530,8 +558,7 @@ const Home = () => {
             </div>
 
             {/* Cups of Coffee */}
-            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-amber-900/20 to-yellow-900/20 backdrop-blur-md border border-amber-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
-            >
+            <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-amber-900/20 to-yellow-900/20 backdrop-blur-md border border-amber-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3">
               <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 group-hover:bg-gradient-to-br group-hover:from-amber-500/20 transition-all duration-500 rounded-2xl"></div>
               <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
                 <span className="text-4xl">☕</span>
@@ -539,7 +566,15 @@ const Home = () => {
 
               <div className="relative z-10 text-center">
                 <div className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
-                  900
+                  <CountUp
+                    from={0}
+                    to={1000}
+                    separator=","
+                    direction="up"
+                    duration={1}
+                    className="count-up-text"
+                  />
+                  +
                 </div>
                 <p className="text-gray-400 text-xs md:text-sm font-semibold tracking-wider group-hover:text-white transition-colors duration-300">
                   CUPS OF COFFEE
@@ -552,7 +587,6 @@ const Home = () => {
         </div>
       </div>
       {/* achievements section end */}
-
     </>
   );
 };
