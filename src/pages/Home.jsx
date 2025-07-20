@@ -3,54 +3,51 @@ import SplitText from "../components/SplitText";
 import CurvedLoop from "../components/CurvedLoop";
 import BlurText from "../components/BlurText";
 import groupImage from "../assets/img/group_image.webp";
+import groupImageGhibli from "../assets/img/group_image_ghibli.webp";
 import { Link } from "react-router-dom";
 import './Home.css';
 
-
-
 <Hyperspeed
-    effectOptions={{
-      onSpeedUp: () => { },
-      onSlowDown: () => { },
-      distortion: "turbulentDistortion",
-      length: 100,
-      roadWidth: 10,
-      islandWidth: 2,
-      lanesPerRoad: 4,
-      fov: 90,
-      fovSpeedUp: 150,
-      speedUp: 2,
-      carLightsFade: 0.4,
-      totalSideLightSticks: 20,
-      lightPairsPerRoadWay: 40,
-      shoulderLinesWidthPercentage: 0.05,
-      brokenLinesWidthPercentage: 0.1,
-      brokenLinesLengthPercentage: 0.5,
-      lightStickWidth: [0.12, 0.5],
-      lightStickHeight: [1.3, 1.7],
-      movingAwaySpeed: [60, 80],
-      movingCloserSpeed: [-120, -160],
-      carLightsLength: [400 * 0.03, 400 * 0.2],
-      carLightsRadius: [0.05, 0.14],
-      carWidthPercentage: [0.3, 0.5],
-      carShiftX: [-0.8, 0.8],
-      carFloorSeparation: [0, 5],
-      colors: {
-        roadColor: 0x080808,
-        islandColor: 0x0a0a0a,
-        background: 0x000000,
-        shoulderLines: 0xffffff,
-        brokenLines: 0xffffff,
-        leftCars: [0xd856bf, 0x6750a2, 0xc247ac],
-        rightCars: [0x03b3c3, 0x0e5ea5, 0x324555],
-        sticks: 0x03b3c3,
-      },
-    }}
-  />;
+  effectOptions={{
+    onSpeedUp: () => { },
+    onSlowDown: () => { },
+    distortion: "turbulentDistortion",
+    length: 100,
+    roadWidth: 10,
+    islandWidth: 2,
+    lanesPerRoad: 4,
+    fov: 90,
+    fovSpeedUp: 150,
+    speedUp: 2,
+    carLightsFade: 0.4,
+    totalSideLightSticks: 20,
+    lightPairsPerRoadWay: 40,
+    shoulderLinesWidthPercentage: 0.05,
+    brokenLinesWidthPercentage: 0.1,
+    brokenLinesLengthPercentage: 0.5,
+    lightStickWidth: [0.12, 0.5],
+    lightStickHeight: [1.3, 1.7],
+    movingAwaySpeed: [60, 80],
+    movingCloserSpeed: [-120, -160],
+    carLightsLength: [400 * 0.03, 400 * 0.2],
+    carLightsRadius: [0.05, 0.14],
+    carWidthPercentage: [0.3, 0.5],
+    carShiftX: [-0.8, 0.8],
+    carFloorSeparation: [0, 5],
+    colors: {
+      roadColor: 0x080808,
+      islandColor: 0x0a0a0a,
+      background: 0x000000,
+      shoulderLines: 0xffffff,
+      brokenLines: 0xffffff,
+      leftCars: [0xd856bf, 0x6750a2, 0xc247ac],
+      rightCars: [0x03b3c3, 0x0e5ea5, 0x324555],
+      sticks: 0x03b3c3,
+    },
+  }}
+/>;
 
 const Home = () => {
-  
-
   return (
     <>
       {/* home page section start */}
@@ -89,7 +86,7 @@ const Home = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="nbutton group relative overflow-hidden px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-purple-600/20 to-pink-600/20 backdrop-blur-md border border-purple-400/30 rounded-xl text-white font-semibold transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/25 flex items-center justify-center gap-2"
-              
+
             >
               <div className="absolute inset-0 bg-gradient-to-r from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/40 group-hover:to-pink-600/40 transition-all duration-500"></div>
               <span className="relative z-10 text-sm md:text-base">Become a Member →</span>
@@ -104,7 +101,7 @@ const Home = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="nbutton group relative overflow-hidden px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 backdrop-blur-md border border-blue-400/30 rounded-xl text-white font-semibold transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/25 flex items-center justify-center gap-2"
-              
+
             >
               <div className="absolute inset-0 bg-gradient-to-r from-blue-600/0 to-cyan-600/0 group-hover:from-blue-600/40 group-hover:to-cyan-600/40 transition-all duration-500"></div>
               <span className="relative z-10 text-sm md:text-base">Visit UPES ACM →</span>
@@ -136,13 +133,15 @@ const Home = () => {
             <div className="container grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               {/* Photo container - left side */}
               <div className="photo-container order-2 md:order-1 flex justify-center">
-                <div className="relative group">
-                  <img
-                    src={groupImage}
-                    alt="UPES ACM-W Team"
-                    className="w-full max-w-sm md:max-w-md h-auto rounded-3xl shadow-2xl transform transition-all duration-500 group-hover:scale-105 group-hover:shadow-purple-500/25 border-2 border-purple-400/30"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-purple-600/20 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div
+                  className="w-full max-w-sm md:max-w-md h-auto rounded-3xl shadow-2xl transform transition-all duration-500 group-hover:scale-105 group-hover:shadow-purple-500/25 border-2 border-purple-400/30 aspect-[4/3] bg-cover bg-center"
+                  style={{
+                    backgroundImage: `url(${groupImage})`,
+                    transition: 'background-image 0.5s ease-in-out'
+                  }}
+                  onMouseEnter={(e) => e.target.style.backgroundImage = `url(${groupImageGhibli})`}
+                  onMouseLeave={(e) => e.target.style.backgroundImage = `url(${groupImage})`}
+                >
                 </div>
               </div>
 
@@ -337,7 +336,7 @@ const Home = () => {
           <div className="grid lg:grid-cols-2 gap-6 md:gap-8 mb-16">
             {/* Outstanding Chapter Award - 2023 */}
             <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-yellow-900/20 to-orange-900/20 backdrop-blur-md border border-yellow-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1"
-              >
+            >
               <div className="absolute inset-0 bg-gradient-to-br from-yellow-600/0 to-orange-600/0 group-hover:from-yellow-600/20 group-hover:to-orange-600/20 transition-all duration-500 rounded-3xl"></div>
               <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
@@ -370,7 +369,7 @@ const Home = () => {
 
             {/* Best Student Chapter Award - 2021 */}
             <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-emerald-900/20 to-teal-900/20 backdrop-blur-md border border-emerald-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:-rotate-1"
-              >
+            >
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-600/0 to-teal-600/0 group-hover:from-emerald-600/20 group-hover:to-teal-600/20 transition-all duration-500 rounded-3xl"></div>
               <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
@@ -403,7 +402,7 @@ const Home = () => {
 
             {/* Excellence Award - 2020 */}
             <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-violet-900/20 to-indigo-900/20 backdrop-blur-md border border-violet-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1"
-              >
+            >
               <div className="absolute inset-0 bg-gradient-to-br from-violet-600/0 to-indigo-600/0 group-hover:from-violet-600/20 group-hover:to-indigo-600/20 transition-all duration-500 rounded-3xl"></div>
               <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-violet-500/20 to-indigo-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
@@ -436,7 +435,7 @@ const Home = () => {
 
             {/* Runner Up Award - 2016 */}
             <div className="achievement-card group relative overflow-hidden bg-gradient-to-br from-slate-900/20 to-gray-900/20 backdrop-blur-md border border-slate-500/30 rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:-rotate-1"
-              >
+            >
               <div className="absolute inset-0 bg-gradient-to-br from-slate-600/0 to-gray-600/0 group-hover:from-slate-600/20 group-hover:to-gray-600/20 transition-all duration-500 rounded-3xl"></div>
               <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-br from-slate-500/20 to-gray-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
@@ -472,7 +471,7 @@ const Home = () => {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {/* Year Established */}
             <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-cyan-900/20 to-blue-900/20 backdrop-blur-md border border-cyan-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
-              >
+            >
               <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 group-hover:bg-gradient-to-br group-hover:from-cyan-500/20 transition-all duration-500 rounded-2xl"></div>
               <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
                 <span className="text-4xl">📅</span>
@@ -492,7 +491,7 @@ const Home = () => {
 
             {/* Awards Won */}
             <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-pink-900/20 to-rose-900/20 backdrop-blur-md border border-pink-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
-              >
+            >
               <div className="absolute inset-0 bg-gradient-to-br from-pink-500/10 group-hover:bg-gradient-to-br group-hover:from-pink-500/20 transition-all duration-500 rounded-2xl"></div>
               <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
                 <span className="text-4xl">🏅</span>
@@ -512,7 +511,7 @@ const Home = () => {
 
             {/* Happy Members */}
             <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-green-900/20 to-emerald-900/20 backdrop-blur-md border border-green-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
-              >
+            >
               <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 group-hover:bg-gradient-to-br group-hover:from-green-500/20 transition-all duration-500 rounded-2xl"></div>
               <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
                 <span className="text-4xl">👥</span>
@@ -532,7 +531,7 @@ const Home = () => {
 
             {/* Cups of Coffee */}
             <div className="stat-card group relative overflow-hidden bg-gradient-to-br from-amber-900/20 to-yellow-900/20 backdrop-blur-md border border-amber-500/30 rounded-2xl p-6 md:p-8 transform transition-all duration-700 hover:scale-110 hover:rotate-3"
-              >
+            >
               <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 group-hover:bg-gradient-to-br group-hover:from-amber-500/20 transition-all duration-500 rounded-2xl"></div>
               <div className="absolute -top-2 -right-2 opacity-20 group-hover:opacity-40 transition-opacity duration-500 transform group-hover:scale-125">
                 <span className="text-4xl">☕</span>
