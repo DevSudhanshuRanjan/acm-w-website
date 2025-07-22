@@ -11,8 +11,9 @@ const Preloader = () => {
     useEffect(() => {
         document.body.style.overflow = 'hidden';
 
-        setTimeout(() => setLogoVisible(true), 200);
-        setTimeout(() => setTextVisible(true), 800);
+        setTimeout(() => setLogoVisible(true), 100);
+        setTimeout(() => setTextVisible(true), 300);
+
         const interval = setInterval(() => {
             setProgress(prev => {
                 if (prev >= 100) {
@@ -25,17 +26,17 @@ const Preloader = () => {
                             const el = document.getElementById('preloader');
                             if (el) el.style.display = "none";
                             document.body.style.overflow = 'auto';
-                        }, 1500);
-                    }, 800);
+                        }, 600);
+                    }, 300);
                     return 100;
                 }
-                return prev + Math.random() * 2.5;
+                return prev + Math.random() * 4.5;
             });
-        }, 60);
+        }, 40);
 
         return () => {
             clearInterval(interval);
-            document.body.style.overflow = 'auto'; 
+            document.body.style.overflow = 'auto';
         };
     }, []);
 
@@ -97,7 +98,7 @@ const Preloader = () => {
                     </div>
                     <div className="relative w-full h-[6px] bg-white/5 overflow-hidden rounded-full backdrop-blur-sm">
                         <div className="absolute inset-0 progress-shimmer"></div>
-                        <div className={`h-full bg-gradient-to-r from-[#660099] via-[#09357A] to-[#ff00ff] bg-[length:300%_100%] animate-waveProgress transition-all duration-300 ${phase === 'complete' ? 'animate-completionBurst' : ''}`} style={{ width: `${progress}%`, filter: 'drop-shadow(0 0 8px rgba(102, 0, 153, 0.8))' }} role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin="0" aria-valuemax="100"></div>
+                        <div className={`h-full bg-gradient-to-r from-[#660099] via-[#09357A] to-[#ff00ff] bg-[length:300%_100%] animate-waveProgress transition-all duration-100 ${phase === 'complete' ? 'animate-completionBurst' : ''}`} style={{ width: `${progress}%`, filter: 'drop-shadow(0 0 8px rgba(102, 0, 153, 0.8))' }} role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                     <div className="text-white text-lg font-mono tracking-wider animate-hologramFlicker">
                         <span className="text-2xl">{Math.round(progress)}</span><span className="text-sm opacity-70">%</span>
