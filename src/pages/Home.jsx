@@ -7,6 +7,14 @@ import groupImage from "../assets/img/group_image.webp";
 import groupImageGhibli from "../assets/img/group_image_ghibli.webp";
 import { Link } from "react-router-dom";
 import "./Home.css";
+import outputVideo from "../assets/video/output.mp4";
+import { gsap } from "gsap";
+    
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
 
 <Hyperspeed
   effectOptions={{
@@ -49,6 +57,50 @@ import "./Home.css";
 />;
 
 const Home = () => {
+
+  const videoRef = useRef();
+
+  useGSAP(() => {
+  const video = videoRef.current;
+  
+  if (!video) return;
+
+  // Wait for video to load metadata
+  const setupAnimation = () => {
+    const videoDuration = video.duration;
+    
+    // Single ScrollTrigger for both pinning and video scrubbing
+    ScrollTrigger.create({
+      trigger: ".main-div", // ✅ Use class selector or containerRef
+      start: "top top",
+      end: `+=${window.innerHeight * 2}`, // ✅ Extend scroll distance
+      pin: true, // ✅ Pin the main-div
+      scrub: 1, // ✅ Smooth scrubbing
+      onUpdate: (self) => {
+        // ✅ Map scroll progress to video time
+        const targetTime = self.progress * videoDuration;
+        video.currentTime = targetTime;
+      },
+      onEnter: () => {
+        video.pause(); // ✅ Ensure manual control
+      }
+    });
+  };
+
+  // ✅ Proper event listener approach
+  if (video.readyState >= 1) {
+    setupAnimation();
+  } else {
+    video.addEventListener('loadedmetadata', setupAnimation);
+  }
+
+  // ✅ Cleanup
+  return () => {
+    video.removeEventListener('loadedmetadata', setupAnimation);
+  };
+}, []);
+  
+  
   return (
     <>
       {/* home page section start */}
@@ -114,6 +166,15 @@ const Home = () => {
               </div>
             </a>
           </div>
+        </div>
+        <div className="video z-10 w-1/2">
+          <video
+          src={outputVideo}
+          muted
+          playsInline
+          preload="auto"
+          ref={videoRef}
+          />
         </div>
       </div>
       {/* home page section end */}
