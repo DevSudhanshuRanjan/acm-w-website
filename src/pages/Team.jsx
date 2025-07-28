@@ -6,6 +6,15 @@ import img from "../assets/img/acm_team/img";
 import SplitText from "../components/SplitText";
 import Particles from "../components/Particles";
 import TeamBanner from "../assets/img/Team_Banner.webp";
+import team_video from "../assets/video/team_output.mp4";
+
+import { gsap } from "gsap";
+
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
 
 const boe = [
   {
@@ -346,10 +355,54 @@ const office_bearers = [
 ];
 
 const Team = () => {
+  const videoRef = useRef();
+  const heroSectionRef = useRef(); // Add a ref for your hero-section
+
+  useGSAP(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let scrollTriggerInstance; // Declare a variable to hold the ScrollTrigger instance
+
+    const setupAnimation = () => {
+      const videoDuration = video.duration;
+
+      scrollTriggerInstance = ScrollTrigger.create({
+        // Assign the instance
+        trigger: heroSectionRef.current, // Use the ref for the trigger
+        start: "top top",
+        end: `+=${window.innerHeight * 2}`,
+        pin: true,
+        scrub: 5,
+        onUpdate: (self) => {
+          const targetTime = self.progress * videoDuration;
+          video.currentTime = targetTime;
+        },
+        onEnter: () => {
+          video.pause();
+        },
+      });
+    };
+
+    if (video.readyState >= 1) {
+      setupAnimation();
+    } else {
+      video.addEventListener("loadedmetadata", setupAnimation);
+    }
+
+    // Cleanup function for useGSAP
+    return () => {
+      video.removeEventListener("loadedmetadata", setupAnimation);
+      if (scrollTriggerInstance) {
+        scrollTriggerInstance.kill(); // IMPORTANT: Kill the ScrollTrigger instance
+      }
+    };
+  }, []);
+
   return (
-    <div className="overflow-hidden">
+    <div ref={heroSectionRef} className="hero-section overflow-hidden">
       {/* Hero section start */}
-      <div className="relative w-full h-auto md:h-[100vh] bg-gradient-to-r from-purple-400 to-pink-400">
+      <div className="sm:hidden relative w-full h-auto md:h-[100vh] bg-gradient-to-r from-purple-400 to-pink-400">
         <img
           src={TeamBanner}
           alt="Team Banner"
@@ -362,7 +415,13 @@ const Team = () => {
             particleCount={200}
             particleSpread={25}
             speed={0.08}
-            particleColors={["#8B5CF6", "#EC4899", "#06B6D4", "#F59E0B", "#10B981"]}
+            particleColors={[
+              "#8B5CF6",
+              "#EC4899",
+              "#06B6D4",
+              "#F59E0B",
+              "#10B981",
+            ]}
             moveParticlesOnHover={true}
             particleHoverFactor={3}
             alphaParticles={true}
@@ -373,6 +432,19 @@ const Team = () => {
           />
         </div>
       </div>
+      <div className="hidden sm:block video relative w-full h-[75vh]">
+        <video
+          src={team_video}
+          muted
+          playsInline
+          preload="auto"
+          ref={videoRef}
+          className="w-full h-full object-cover"
+          style={{ display: "block" }}
+        />
+      </div>
+
+      <div />
       {/* Hero section end */}
 
       {/* Team section start */}

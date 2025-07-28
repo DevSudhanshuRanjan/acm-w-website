@@ -59,52 +59,53 @@ import { useRef } from "react";
 const Home = () => {
 
   const videoRef = useRef();
+  const mainDivRef = useRef(); // Add a ref for your main-div
 
   useGSAP(() => {
-  const video = videoRef.current;
-  
-  if (!video) return;
+    const video = videoRef.current;
+    if (!video) return;
 
-  // Wait for video to load metadata
-  const setupAnimation = () => {
-    const videoDuration = video.duration;
-    
-    // Single ScrollTrigger for both pinning and video scrubbing
-    ScrollTrigger.create({
-      trigger: ".main-div", // ✅ Use class selector or containerRef
-      start: "top top",
-      end: `+=${window.innerHeight * 2}`, // ✅ Extend scroll distance
-      pin: true, // ✅ Pin the main-div
-      scrub: 1, // ✅ Smooth scrubbing
-      onUpdate: (self) => {
-        // ✅ Map scroll progress to video time
-        const targetTime = self.progress * videoDuration;
-        video.currentTime = targetTime;
-      },
-      onEnter: () => {
-        video.pause(); // ✅ Ensure manual control
+    let scrollTriggerInstance; // Declare a variable to hold the ScrollTrigger instance
+
+    const setupAnimation = () => {
+      const videoDuration = video.duration;
+
+      scrollTriggerInstance = ScrollTrigger.create({ // Assign the instance
+        trigger: mainDivRef.current, // Use the ref for the trigger
+        start: "top top",
+        end: `+=${window.innerHeight * 2}`,
+        pin: true,
+        scrub: 5,
+        onUpdate: (self) => {
+          const targetTime = self.progress * videoDuration;
+          video.currentTime = targetTime;
+        },
+        onEnter: () => {
+          video.pause();
+        },
+      });
+    };
+
+    if (video.readyState >= 1) {
+      setupAnimation();
+    } else {
+      video.addEventListener('loadedmetadata', setupAnimation);
+    }
+
+    // Cleanup function for useGSAP
+    return () => {
+      video.removeEventListener('loadedmetadata', setupAnimation);
+      if (scrollTriggerInstance) {
+        scrollTriggerInstance.kill(); // IMPORTANT: Kill the ScrollTrigger instance
       }
-    });
-  };
-
-  // ✅ Proper event listener approach
-  if (video.readyState >= 1) {
-    setupAnimation();
-  } else {
-    video.addEventListener('loadedmetadata', setupAnimation);
-  }
-
-  // ✅ Cleanup
-  return () => {
-    video.removeEventListener('loadedmetadata', setupAnimation);
-  };
-}, []);
+    };
+  }, []);
   
   
   return (
     <>
       {/* home page section start */}
-      <div className="main-div w-full h-screen relative bg-black flex items-center justify-center text-white">
+      <div ref={mainDivRef} className="main-div w-full h-screen relative bg-black flex items-center justify-center text-white overflow-y-hidden">
         <Hyperspeed />
         <div className="home-intro z-10 flex flex-col justify-center items-center">
           <div className="welcome-text">
