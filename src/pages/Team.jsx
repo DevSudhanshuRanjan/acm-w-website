@@ -1,20 +1,8 @@
-import React from "react";
-import LetterGlitch from "../components/LetterGlitch";
-import FuzzyText from "../components/FuzzyText";
 import ChromaGrid from "../components/ChromaGrid";
 import img from "../assets/img/acm_team/img";
 import SplitText from "../components/SplitText";
-import Particles from "../components/Particles";
-import TeamBanner from "../assets/img/Team_Banner.webp";
-import team_video from "../assets/video/team_output.mp4";
-
-import { gsap } from "gsap";
-
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
+import LightRays from '../components/LightRays';
+import groupImage from "../assets/img/grp_photo.webp";
 
 const boe = [
   {
@@ -354,107 +342,132 @@ const office_bearers = [
   },
 ];
 
+import React, { useRef } from "react";
+
 const Team = () => {
-  const videoRef = useRef();
-  const heroSectionRef = useRef(); // Add a ref for your hero-section
-
-  useGSAP(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    let scrollTriggerInstance; // Declare a variable to hold the ScrollTrigger instance
-
-    const setupAnimation = () => {
-      const videoDuration = video.duration;
-
-      scrollTriggerInstance = ScrollTrigger.create({
-        // Assign the instance
-        trigger: heroSectionRef.current, // Use the ref for the trigger
-        start: "top top",
-        end: `+=${window.innerHeight * 2}`,
-        pin: true,
-        scrub: 5,
-        onUpdate: (self) => {
-          const targetTime = self.progress * videoDuration;
-          video.currentTime = targetTime;
-        },
-        onEnter: () => {
-          video.pause();
-        },
-      });
-    };
-
-    if (video.readyState >= 1) {
-      setupAnimation();
-    } else {
-      video.addEventListener("loadedmetadata", setupAnimation);
-    }
-
-    // Cleanup function for useGSAP
-    return () => {
-      video.removeEventListener("loadedmetadata", setupAnimation);
-      if (scrollTriggerInstance) {
-        scrollTriggerInstance.kill(); // IMPORTANT: Kill the ScrollTrigger instance
-      }
-    };
-  }, []);
+  const heroSectionRef = useRef(null);
 
   return (
     <div ref={heroSectionRef} className="hero-section overflow-hidden">
-      {/* Hero section start */}
-      <div className="sm:hidden relative w-full h-auto md:h-[100vh] bg-gradient-to-r from-purple-400 to-pink-400">
-        <img
-          src={TeamBanner}
-          alt="Team Banner"
-          className="w-full h-auto md:h-full object-cover"
-        />
+      {/* Hero Section Start */}
+      <div className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-8">
+        {/* Background Layer */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0a0015] via-[#1a0033] via-[#0d1b2a] to-black z-[-3]" />
 
-        {/* Particles overlay */}
-        <div className="absolute inset-0 z-10">
-          <Particles
-            particleCount={200}
-            particleSpread={25}
-            speed={0.08}
-            particleColors={[
-              "#8B5CF6",
-              "#EC4899",
-              "#06B6D4",
-              "#F59E0B",
-              "#10B981",
-            ]}
-            moveParticlesOnHover={true}
-            particleHoverFactor={3}
-            alphaParticles={true}
-            particleBaseSize={800}
-            sizeRandomness={0.5}
-            cameraDistance={15}
-            disableRotation={false}
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-purple-900/30 z-[-2]" />
+
+        {/* Particles */}
+        <div className="absolute inset-0 opacity-30 z-[-1]">
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-cyan-400 rounded-full animate-ping" />
+          <div className="absolute top-1/3 right-1/3 w-1 h-1 bg-pink-300 rounded-full animate-bounce delay-1000" />
+          <div className="absolute bottom-1/4 left-1/3 w-1.5 h-1.5 bg-blue-300 rounded-full animate-pulse delay-2000" />
+          <div className="absolute top-2/3 right-1/4 w-1 h-1 bg-purple-300 rounded-full animate-bounce delay-500" />
+        </div>
+
+        {/* Light Rays */}
+        <div className="absolute inset-0 w-full h-full pointer-events-none">
+          <LightRays
+            raysOrigin="top-center"
+            raysColor="#ffffff"
+            raysSpeed={1.5}
+            lightSpread={0.9}
+            rayLength={2.5}
+            followMouse={true}
+            mouseInfluence={0.3}
+            noiseAmount={0.15}
+            distortion={0.18}
+            pulsating={true}
+            className="opacity-60"
           />
         </div>
-      </div>
-      <div className="hidden sm:block video relative w-full h-[75vh]">
-        <video
-          src={team_video}
-          muted
-          playsInline
-          preload="auto"
-          ref={videoRef}
-          className="w-full h-full object-cover"
-          style={{ display: "block" }}
-        />
-      </div>
 
-      <div />
-      {/* Hero section end */}
+        {/* Blur Overlay */}
+        <div className="absolute inset-0 backdrop-blur-sm z-0" />
+
+        {/* Floating Gradient Blobs */}
+        <div className="absolute -top-24 -left-24 w-48 h-48 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-full blur-2xl animate-pulse z-0" />
+        <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-gradient-to-r from-pink-500/10 to-purple-500/10 rounded-full blur-2xl animate-pulse delay-2000 z-0" />
+
+        {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto text-center">
+          {/* Heading */}
+          <h1 className="text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-tight tracking-tight text-center">
+            {/* Line 1: "Meet Our" */}
+            <div className="block mb-4">
+              <SplitText
+                text="Meet Our"
+                charClassName="inline-block"
+                delay={100}
+                duration={0.8}
+                ease="power3.out"
+                splitType="chars"
+                from={{ opacity: 0, y: 100, scale: 0.7 }}
+                to={{ opacity: 1, y: 0, scale: 1 }}
+              />
+            </div>
+
+            {/* Line 2: "Exceptional Team" */}
+            <div className="block">
+              <span className="mr-8">
+                <SplitText
+                  text="Exceptional"
+                  charClassName="inline-block bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400"
+                  delay={300}
+                  duration={0.8}
+                  ease="power3.out"
+                  splitType="chars"
+                  from={{ opacity: 0, y: 100, scale: 0.7 }}
+                  to={{ opacity: 1, y: 0, scale: 1 }}
+                />
+              </span>
+              <SplitText
+                text="Team"
+                charClassName="inline-block bg-clip-text text-transparent bg-gradient-to-r from-purple-300 to-blue-300"
+                delay={500}
+                duration={0.8}
+                ease="power3.out"
+                splitType="chars"
+                from={{ opacity: 0, y: 100, scale: 0.7 }}
+                to={{ opacity: 1, y: 0, scale: 1 }}
+              />
+            </div>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="mt-8 text-white/80 text-lg sm:text-xl md:text-2xl font-light max-w-2xl mx-auto">
+            Discover the brilliant minds behind our success
+          </p>
+
+          {/* CTA Button */}
+          <div className="mt-12">
+            <button className="relative group px-8 py-4 rounded-full border border-white/20 bg-gradient-to-r from-cyan-500/20 to-pink-500/20 text-white text-lg font-medium hover:scale-105 hover:shadow-xl transition-all duration-500">
+              <span className="z-10 relative">Meet the Team</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-pink-500/10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            </button>
+          </div>
+        </div>
+
+        {/* Scroll Down Indicator */}
+        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
+          <div className="flex flex-col items-center animate-bounce">
+            <span className="text-white/70 text-sm tracking-wider uppercase mb-2">Scroll</span>
+            <div className="w-6 h-10 border-2 border-white/40 rounded-full flex justify-center items-start relative overflow-hidden group">
+              <div className="w-1.5 h-3 bg-white/70 rounded-full mt-2 animate-ping" />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* Hero Section End */}
 
       {/* Team section start */}
-      <div className="team-section-start-container w-full bg-[#271549] flex flex-col items-center">
-        {/* boe section start */}
-        <div className="boe-section-start">
-          <div className="boe-text w-full flex items-center justify-center h-[20vh] bg-white ">
+      <div className="bg-gradient-to-br from-[#0a0015] via-[#1a0033] via-[#0d1b2a] to-[#000000]">
+        <div className="boe-section-start bg-gradient-to-br from-[#0a0015] via-[#1a0033] via-[#0d1b2a] to-[#000000]">
+          <div className="boe-text w-full flex items-center justify-center h-[20vh]">
             <SplitText
               text="Board Of Executives"
-              className="text-[#271549] text-4xl md:text-6xl font-semibold"
+              className="text-white text-4xl md:text-6xl font-semibold"
               delay={100}
               duration={0.6}
               ease="power3.out"
@@ -478,14 +491,13 @@ const Team = () => {
             </div>
           </div>
         </div>
-        {/* boe section end */}
 
         {/* executives section start */}
-        <div className="executives-section-start">
-          <div className="executives-text w-full flex items-center justify-center h-[20vh] bg-white ">
+        <div className="executives-section-start bg-gradient-to-br from-[#0a0015] via-[#1a0033] via-[#0d1b2a] to-[#000000]">
+          <div className="executives-text w-full flex items-center justify-center h-[20vh]">
             <SplitText
               text="Executives"
-              className="text-[#271549] text-4xl md:text-6xl font-semibold"
+              className="text-white text-4xl md:text-6xl font-semibold"
               delay={100}
               duration={0.6}
               ease="power3.out"
@@ -512,11 +524,11 @@ const Team = () => {
         {/* executives section end */}
 
         {/* office_bearers section start */}
-        <div className="office_bearers-section-start">
-          <div className="office_bearers-text w-full flex items-center justify-center h-[20vh] bg-white ">
+        <div className="office_bearers-section-start bg-gradient-to-br from-[#0a0015] via-[#1a0033] via-[#0d1b2a] to-[#000000]">
+          <div className="office_bearers-text w-full flex items-center justify-center h-[20vh]">
             <SplitText
-              text="office Bearers"
-              className="text-[#271549] text-4xl md:text-6xl font-semibold"
+              text="Office Bearers"
+              className="text-white text-4xl md:text-6xl font-semibold"
               delay={100}
               duration={0.6}
               ease="power3.out"
@@ -541,6 +553,7 @@ const Team = () => {
           </div>
         </div>
         {/* office_bearers section end */}
+
       </div>
     </div>
   );

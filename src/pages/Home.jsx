@@ -1,113 +1,42 @@
-import Hyperspeed from "../components/Hyperspeed";
+import Galaxy from "../components/Galaxy";
 import SplitText from "../components/SplitText";
-import CurvedLoop from "../components/CurvedLoop";
 import BlurText from "../components/BlurText";
 import CountUp from "../components/CountUp";
 import groupImage from "../assets/img/group_image.webp";
 import groupImageGhibli from "../assets/img/group_image_ghibli.webp";
 import { Link } from "react-router-dom";
 import "./Home.css";
-import outputVideo from "../assets/video/output.mp4";
-import { gsap } from "gsap";
-    
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
-
-<Hyperspeed
-  effectOptions={{
-    onSpeedUp: () => {},
-    onSlowDown: () => {},
-    distortion: "turbulentDistortion",
-    length: 100,
-    roadWidth: 10,
-    islandWidth: 2,
-    lanesPerRoad: 4,
-    fov: 90,
-    fovSpeedUp: 150,
-    speedUp: 2,
-    carLightsFade: 0.4,
-    totalSideLightSticks: 20,
-    lightPairsPerRoadWay: 40,
-    shoulderLinesWidthPercentage: 0.05,
-    brokenLinesWidthPercentage: 0.1,
-    brokenLinesLengthPercentage: 0.5,
-    lightStickWidth: [0.12, 0.5],
-    lightStickHeight: [1.3, 1.7],
-    movingAwaySpeed: [60, 80],
-    movingCloserSpeed: [-120, -160],
-    carLightsLength: [400 * 0.03, 400 * 0.2],
-    carLightsRadius: [0.05, 0.14],
-    carWidthPercentage: [0.3, 0.5],
-    carShiftX: [-0.8, 0.8],
-    carFloorSeparation: [0, 5],
-    colors: {
-      roadColor: 0x080808,
-      islandColor: 0x0a0a0a,
-      background: 0x000000,
-      shoulderLines: 0xffffff,
-      brokenLines: 0xffffff,
-      leftCars: [0xd856bf, 0x6750a2, 0xc247ac],
-      rightCars: [0x03b3c3, 0x0e5ea5, 0x324555],
-      sticks: 0x03b3c3,
-    },
-  }}
-/>;
 
 const Home = () => {
-
-  const videoRef = useRef();
-  const mainDivRef = useRef(); // Add a ref for your main-div
-
-  useGSAP(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    let scrollTriggerInstance; // Declare a variable to hold the ScrollTrigger instance
-
-    const setupAnimation = () => {
-      const videoDuration = video.duration;
-
-      scrollTriggerInstance = ScrollTrigger.create({ // Assign the instance
-        trigger: mainDivRef.current, // Use the ref for the trigger
-        start: "top top",
-        end: `+=${window.innerHeight * 2}`,
-        pin: true,
-        scrub: 5,
-        onUpdate: (self) => {
-          const targetTime = self.progress * videoDuration;
-          video.currentTime = targetTime;
-        },
-        onEnter: () => {
-          video.pause();
-        },
-      });
-    };
-
-    if (video.readyState >= 1) {
-      setupAnimation();
-    } else {
-      video.addEventListener('loadedmetadata', setupAnimation);
-    }
-
-    // Cleanup function for useGSAP
-    return () => {
-      video.removeEventListener('loadedmetadata', setupAnimation);
-      if (scrollTriggerInstance) {
-        scrollTriggerInstance.kill(); // IMPORTANT: Kill the ScrollTrigger instance
-      }
-    };
-  }, []);
-  
-  
   return (
     <>
       {/* home page section start */}
-      <div ref={mainDivRef} className="main-div w-full h-screen relative bg-black flex items-center justify-center text-white overflow-y-hidden">
-        <Hyperspeed />
-        <div className="home-intro z-10 flex flex-col justify-center items-center">
+      <div className="main-div w-full h-screen relative bg-black flex items-center justify-center text-white overflow-hidden">
+        {/* Galaxy background layer */}
+        <div className="absolute inset-0 z-0">
+          <Galaxy
+            focal={[0.5, 0.5]}
+            rotation={[1.0, 0.0]}
+            starSpeed={1.2}
+            density={0.5}
+            hueShift={285}               
+            saturation={1.0}             
+            glowIntensity={0.5}          
+            twinkleIntensity={0.4}
+            speed={1.0}
+            rotationSpeed={0.08}
+            mouseRepulsion={true}
+            repulsionStrength={2.0}
+            autoCenterRepulsion={0.0}
+            transparent={true}
+            disableAnimation={false}
+            mouseInteraction={true}
+          />
+
+        </div>
+
+        {/* Foreground content */}
+        <div className="home-intro relative z-10 flex flex-col justify-center items-center">
           <div className="welcome-text">
             <SplitText
               text="Welcome to"
@@ -123,6 +52,7 @@ const Home = () => {
               textAlign="center"
             />
           </div>
+
           <div className="upes-acm-text flex justify-center items-center gap-3 cursor-pointer">
             <BlurText
               text="UPES ACM - W"
@@ -167,15 +97,6 @@ const Home = () => {
               </div>
             </a>
           </div>
-        </div>
-        <div className="video z-10 w-1/2">
-          <video
-          src={outputVideo}
-          muted
-          playsInline
-          preload="auto"
-          ref={videoRef}
-          />
         </div>
       </div>
       {/* home page section end */}
@@ -256,18 +177,6 @@ const Home = () => {
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
               </div>
             </Link>
-          </div>
-
-          {/* curved loop section */}
-          <div className="curve-text-container w-full mt-16 md:mt-20">
-            <CurvedLoop
-              marqueeText="Largest ✦ Computer ✦ Society, ✦ at ✦ UPES ✦"
-              speed={2}
-              curveAmount={200}
-              direction="right"
-              interactive={true}
-              className="custom-text-style text-white"
-            />
           </div>
         </div>
       </div>
@@ -583,7 +492,7 @@ const Home = () => {
                     direction="up"
                     duration={1}
                     className="count-up-text"
-                  /> 
+                  />
                 </div>
                 <p className="text-gray-400 text-xs md:text-sm font-semibold tracking-wider group-hover:text-white transition-colors duration-300">
                   AWARDS WON

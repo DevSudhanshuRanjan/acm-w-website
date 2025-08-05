@@ -1,30 +1,14 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedin, faInstagram } from "@fortawesome/free-brands-svg-icons";
 
 const Footer = () => {
-    const [footerOpacity, setFooterOpacity] = useState(1);
     const [showScrollTop, setShowScrollTop] = useState(false);
-    const footerRef = useRef(null);
 
     useEffect(() => {
         const handleScroll = () => {
-            const scrollY = window.scrollY;
-            const windowHeight = window.innerHeight;
-            const documentHeight = document.documentElement.scrollHeight;
-
-            setShowScrollTop(scrollY > 0);
-
-            const distanceFromBottom = documentHeight - windowHeight - scrollY;
-            const fadeDistance = 200;
-
-            if (distanceFromBottom <= fadeDistance) {
-                const opacity = Math.max(0.3, distanceFromBottom / fadeDistance);
-                setFooterOpacity(1 - opacity + 0.3);
-            } else {
-                setFooterOpacity(0);
-            }
+            setShowScrollTop(window.scrollY > 0);
         };
 
         window.addEventListener('scroll', handleScroll);
@@ -34,10 +18,7 @@ const Footer = () => {
     }, []);
 
     const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const navigationLinks = [
@@ -57,11 +38,9 @@ const Footer = () => {
     return (
         <>
             <footer
-                ref={footerRef}
-                className="relative text-white pt-6 sm:pt-10 pb-5 z-10 transition-opacity duration-300"
-                style={{ opacity: footerOpacity }}
+                className="relative text-white pt-6 sm:pt-10 pb-5 z-10 bg-[#0a0015] animate-fadeIn"
             >
-                <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000]">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-0">
                     <div
                         className="absolute inset-0 opacity-30"
                         style={{

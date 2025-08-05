@@ -116,7 +116,7 @@ const Contact = () => {
               <div className="group relative overflow-hidden bg-gradient-to-br from-blue-900/20 to-cyan-900/20 backdrop-blur-md border border-blue-500/30 rounded-2xl p-6 transform transition-all duration-500 hover:scale-105 hover:-rotate-1">
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-600/0 to-cyan-600/0 group-hover:from-blue-600/10 group-hover:to-cyan-600/10 transition-all duration-500 rounded-2xl"></div>
                 <div className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
-                
+
                 <div className="relative z-10 flex items-center space-x-4">
                   <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center group-hover:rotate-180 transition-transform duration-500">
                     <Mail className="h-6 w-6 text-white" />
@@ -124,7 +124,7 @@ const Contact = () => {
                   <div>
                     <h3 className="text-xl font-bold text-white group-hover:text-blue-300 transition-colors duration-300">Email Us</h3>
                     <a href="mailto:info@acm-w.org" className="text-gray-300 hover:text-cyan-400 transition-colors duration-300 group-hover:text-white">
-                      info@acm-w.org
+                      info.upesacm@gmail.com
                     </a>
                   </div>
                 </div>
@@ -134,7 +134,7 @@ const Contact = () => {
               <div className="group relative overflow-hidden bg-gradient-to-br from-orange-900/20 to-red-900/20 backdrop-blur-md border border-orange-500/30 rounded-2xl p-6 transform transition-all duration-500 hover:scale-105 hover:-rotate-1">
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-600/0 to-red-600/0 group-hover:from-orange-600/10 group-hover:to-red-600/10 transition-all duration-500 rounded-2xl"></div>
                 <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
-                
+
                 <div className="relative z-10 flex items-center space-x-4">
                   <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center group-hover:rotate-180 transition-transform duration-500">
                     <MapPin className="h-6 w-6 text-white" />
@@ -149,17 +149,17 @@ const Contact = () => {
 
             {/* Interactive Map */}
             <div className="group relative overflow-hidden rounded-3xl shadow-2xl transform transition-all duration-700 hover:scale-105 hover:rotate-1">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-pink-500/20 to-blue-500/20 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-red-500/20 via-orange-500/20 to-yellow-500/20 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <div className="relative z-10 rounded-3xl overflow-hidden">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.8901234567!2d77.961021!3d30.417466!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390929c356c888af%3A0x22c9a8e5b5c5e57c!2sThapar%20Institute%20of%20Engineering%20and%20Technology!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3440.714976957089!2d77.96213191512393!3d30.415827581748665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3908d4890d7c1735%3A0x22d3ae324c238e3c!2sUniversity+of+Petroleum+and+Energy+Studies!5e1!3m2!1sen!2sin!4v1561397082415!5m2!1sen!2sin"
                   width="100%"
                   height="300"
                   style={{ border: 0 }}
                   allowFullScreen=""
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Thapar University Location"
+                  title="UPES Dehradun Location"
                   className="transition-all duration-500 group-hover:brightness-110 group-hover:contrast-110"
                 ></iframe>
               </div>
