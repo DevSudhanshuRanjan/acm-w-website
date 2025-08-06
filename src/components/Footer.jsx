@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedin, faInstagram } from "@fortawesome/free-brands-svg-icons";
+import acmLogo from "../assets/img/acm_w.png";
 
 const Footer = () => {
     const [showScrollTop, setShowScrollTop] = useState(false);
@@ -51,13 +52,11 @@ const Footer = () => {
 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-6 sm:pb-8 text-center sm:flex sm:justify-between sm:items-center">
                     <div className="acmw-text mb-6 sm:mb-0">
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent mb-3 sm:mb-4 inline-block">
-                            UPES ACM-W
-                        </h2>
-
-                        <p className="max-w-2xl mx-auto text-gray-300 text-sm sm:text-base leading-relaxed mb-6 sm:mb-8 px-2 sm:px-0">
-                            Empowering women in technology. Building the future, one coder at a time.
-                        </p>
+                        <img
+                            src={acmLogo}
+                            alt="UPES ACM-W Logo"
+                            className="h-[150px] w-auto transition-all duration-300 hover:scale-110 object-cover"
+                        />
                     </div>
 
                     <nav className="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-2 mb-8 sm:mb-10">
@@ -65,7 +64,7 @@ const Footer = () => {
                             <Link
                                 key={index}
                                 to={link.path}
-                                className="relative text-gray-300 hover:text-white transition-colors duration-300 font-medium text-sm sm:text-base px-1 group"
+                                className="relative text-gray-300 hover:text-white transition-colors duration-300 font-medium text-lg px-1 group"
                             >
                                 {link.name}
                                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400 transition-all duration-300 group-hover:w-full"></span>
