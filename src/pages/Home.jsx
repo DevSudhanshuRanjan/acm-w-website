@@ -36,41 +36,10 @@ const HeroSection = lazy(() =>
   })
 );
 
-// Lazy load other sections with priority levels
-const AboutSection = lazy(() => 
-  new Promise(resolve => {
-    // Load About section after main content is visible
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting) {
-            import('../components/home/AboutSection').then(resolve);
-            observer.disconnect();
-          }
-        },
-        { rootMargin: '100px' }
-      );
-      observer.observe(document.body);
-    } else {
-      // Fallback for browsers without IntersectionObserver
-      setTimeout(() => import('../components/home/AboutSection').then(resolve), 200);
-    }
-  })
-);
+// Lazy load other sections
+const AboutSection = lazy(() => import('../components/home/AboutSection'));
 
-const InitiativesSection = lazy(() => 
-  new Promise(resolve => {
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(() => 
-        import('../components/home/InitiativesSection').then(resolve)
-      );
-    } else {
-      setTimeout(() => 
-        import('../components/home/InitiativesSection').then(resolve), 400
-      );
-    }
-  })
-);
+const InitiativesSection = lazy(() => import('../components/home/InitiativesSection'));
 
 const AchievementsSection = lazy(() => 
   new Promise(resolve => {

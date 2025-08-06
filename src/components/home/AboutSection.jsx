@@ -27,7 +27,11 @@ const AboutSection = () => {
                 <img 
                   src={groupImageGhibli}
                   alt="ACM-W Group Ghibli Style"
-                  className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                    typeof window !== 'undefined' && window.innerWidth > 768 
+                      ? 'opacity-0 group-hover:opacity-100' 
+                      : 'hidden'
+                  }`}
                   loading="lazy"
                   decoding="async"
                 />
