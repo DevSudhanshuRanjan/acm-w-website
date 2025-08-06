@@ -4,7 +4,7 @@ const StatsCard = ({
   title, 
   value, 
   icon, 
-  colorScheme = 'cyan', // cyan, pink, green, amber
+  colorScheme = 'cyan', // cyan, violet
   hasCounter = false,
   suffix = ''
 }) => {
@@ -15,23 +15,11 @@ const StatsCard = ({
       hover: 'from-cyan-500/20',
       gradient: 'from-cyan-500 to-blue-500'
     },
-    pink: {
-      bg: 'from-pink-900/20 to-rose-900/20',
-      border: 'border-pink-500/30',
-      hover: 'from-pink-500/20',
-      gradient: 'from-pink-500 to-rose-500'
-    },
-    green: {
-      bg: 'from-green-900/20 to-emerald-900/20',
-      border: 'border-green-500/30',
-      hover: 'from-green-500/20',
-      gradient: 'from-green-500 to-emerald-500'
-    },
-    amber: {
-      bg: 'from-amber-900/20 to-yellow-900/20',
-      border: 'border-amber-500/30',
-      hover: 'from-amber-500/20',
-      gradient: 'from-amber-500 to-yellow-500'
+    violet: {
+      bg: 'from-violet-900/20 to-indigo-900/20',
+      border: 'border-violet-500/30',
+      hover: 'from-violet-500/20',
+      gradient: 'from-violet-500 to-indigo-500'
     }
   };
 

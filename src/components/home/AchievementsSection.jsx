@@ -7,13 +7,13 @@ const achievements = [
     title: 'Outstanding Chapter Award - 2023',
     description: 'Awarded by ACM India',
     icon: '🏆',
-    colorScheme: 'yellow'
+    colorScheme: 'cyan'
   },
   {
     title: 'Best Student Chapter Award for Outstanding Community Service - 2021',
     description: 'Awarded by ACM India',
     icon: '🌟',
-    colorScheme: 'emerald'
+    colorScheme: 'violet'
   },
   {
     title: 'Student Chapter Excellence Award Winners for Outstanding Chapter Activities - 2020',
@@ -40,14 +40,14 @@ const stats = [
     title: 'AWARDS WON',
     value: 3,
     icon: '🏅',
-    colorScheme: 'pink',
+    colorScheme: 'violet',
     hasCounter: true
   },
   {
     title: 'HAPPY MEMBERS',
     value: 600,
     icon: '👥',
-    colorScheme: 'green',
+    colorScheme: 'violet',
     hasCounter: true,
     suffix: '+'
   },
@@ -55,7 +55,7 @@ const stats = [
     title: 'CUPS OF COFFEE',
     value: 1000,
     icon: '☕',
-    colorScheme: 'amber',
+    colorScheme: 'cyan',
     hasCounter: true,
     suffix: '+'
   }

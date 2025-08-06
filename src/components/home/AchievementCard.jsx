@@ -2,22 +2,15 @@ const AchievementCard = ({
   title,
   description,
   icon,
-  colorScheme = 'yellow' // yellow, emerald, violet, slate
+  colorScheme = 'cyan' // cyan, violet, slate
 }) => {
   const colorMap = {
-    yellow: {
-      bg: 'from-yellow-900/20 to-orange-900/20',
-      border: 'border-yellow-500/30',
-      hover: 'from-yellow-600/20 to-orange-600/20',
-      gradient: 'from-yellow-500 to-orange-500',
-      text: 'text-yellow-300'
-    },
-    emerald: {
-      bg: 'from-emerald-900/20 to-teal-900/20',
-      border: 'border-emerald-500/30',
-      hover: 'from-emerald-600/20 to-teal-600/20',
-      gradient: 'from-emerald-500 to-teal-500',
-      text: 'text-emerald-300'
+    cyan: {
+      bg: 'from-cyan-900/20 to-blue-900/20',
+      border: 'border-cyan-500/30',
+      hover: 'from-cyan-600/20 to-blue-600/20',
+      gradient: 'from-cyan-500 to-blue-500',
+      text: 'text-cyan-300'
     },
     violet: {
       bg: 'from-violet-900/20 to-indigo-900/20',
@@ -40,7 +33,7 @@ const AchievementCard = ({
   return (
     <div className={`achievement-card group relative overflow-hidden bg-gradient-to-br ${colors.bg} backdrop-blur-md border ${colors.border} rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1`}>
       <div className={`absolute inset-0 bg-gradient-to-br from-transparent to-transparent group-hover:${colors.hover} transition-all duration-500 rounded-3xl`}></div>
-      <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+      <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-violet-500/20 to-cyan-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
       <div className="relative z-10">
         <div className="flex items-start mb-6">

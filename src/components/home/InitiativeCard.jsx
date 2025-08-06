@@ -2,36 +2,22 @@ const InitiativeCard = ({
   title, 
   description, 
   icon, 
-  colorScheme = 'purple' // purple, blue, green, orange
+  colorScheme = 'cyan' // cyan, violet
 }) => {
   const colorMap = {
-    purple: {
-      bg: 'from-purple-900/20 to-pink-900/20',
-      border: 'border-purple-500/30',
-      hover: 'from-purple-600/20 to-pink-600/20',
-      gradient: 'from-purple-500 to-pink-500',
-      text: 'text-purple-300'
+    cyan: {
+      bg: 'from-cyan-900/20 to-blue-900/20',
+      border: 'border-cyan-500/30',
+      hover: 'from-cyan-600/20 to-blue-600/20',
+      gradient: 'from-cyan-500 to-blue-500',
+      text: 'text-cyan-300'
     },
-    blue: {
-      bg: 'from-blue-900/20 to-cyan-900/20',
-      border: 'border-blue-500/30',
-      hover: 'from-blue-600/20 to-cyan-600/20',
-      gradient: 'from-blue-500 to-cyan-500',
-      text: 'text-blue-300'
-    },
-    green: {
-      bg: 'from-green-900/20 to-teal-900/20',
-      border: 'border-green-500/30',
-      hover: 'from-green-600/20 to-teal-600/20',
-      gradient: 'from-green-500 to-teal-500',
-      text: 'text-green-300'
-    },
-    orange: {
-      bg: 'from-orange-900/20 to-red-900/20',
-      border: 'border-orange-500/30',
-      hover: 'from-orange-600/20 to-red-600/20',
-      gradient: 'from-orange-500 to-red-500',
-      text: 'text-orange-300'
+    violet: {
+      bg: 'from-violet-900/20 to-indigo-900/20',
+      border: 'border-violet-500/30',
+      hover: 'from-violet-600/20 to-indigo-600/20',
+      gradient: 'from-violet-500 to-indigo-500',
+      text: 'text-violet-300'
     }
   };
 

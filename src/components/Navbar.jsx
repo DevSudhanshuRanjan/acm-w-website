@@ -9,12 +9,8 @@ const Navbar = () => {
 
   const getCurrentPageName = () => {
     const path = location.pathname;
-    if (path === "/") return "Home";
-    if (path === "/about") return "About";
-    if (path === "/team") return "Team";
-    if (path === "/gallery") return "Gallery";
-    if (path === "/contact") return "Contact";
-    return "Home";
+    const name = path === "/" ? "home" : path.slice(1);
+    return name.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
   };
 
   const currentPage = getCurrentPageName();
@@ -41,7 +37,7 @@ const Navbar = () => {
               <img
                 src={acmLogo}
                 alt="UPES ACM-W Logo"
-                className="h-[100px] w-auto transition-all duration-300 hover:scale-110 object-cover"
+                className="h-[50px] w-auto transition-all duration-300 hover:scale-110 object-contain"
               />
             </Link>
           </div>
@@ -89,11 +85,11 @@ const Navbar = () => {
                       }`}
                   >
                     {[
-                      ["HOME", "/"],
-                      ["ABOUT", "/about"],
-                      ["TEAM", "/team"],
-                      ["GALLERY", "/gallery"],
-                      ["CONTACT", "/contact"],
+                      ["home", "/"],
+                      ["about", "/about"],
+                      ["team", "/team"],
+                      ["gallery", "/gallery"],
+                      ["contact", "/contact"],
                     ].map(([label, href], index) => (
                       <Link
                         key={href}
@@ -106,7 +102,7 @@ const Navbar = () => {
                           transitionDelay: `${index * 50}ms`,
                         }}
                       >
-                        <span className="relative z-10">{label}</span>
+                        <span className="relative z-10">{label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()}</span>
                         <div
                           className={`absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 transition-opacity duration-300 ${location.pathname === href
                               ? "opacity-100"
@@ -166,32 +162,32 @@ const Navbar = () => {
               : "opacity-0 -translate-y-4 pointer-events-none"
             }`}
         >
-          <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl shadow-2xl shadow-black/20 overflow-hidden">
+          <div className="bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] border-none rounded-2xl shadow-xl shadow-black/40 overflow-hidden">
             {[
-              ["HOME", "/"],
-              ["ABOUT", "/about"],
-              ["TEAM", "/team"],
-              ["GALLERY", "/gallery"],
-              ["CONTACT", "/contact"],
+              ["home", "/"],
+              ["about", "/about"],
+              ["team", "/team"],
+              ["gallery", "/gallery"],
+              ["contact", "/contact"],
             ].map(([label, href], index) => (
               <Link
                 key={href}
                 to={href}
                 onClick={closeMenu}
                 className={`block px-5 py-3 text-base font-bold transition-all duration-300 ${location.pathname === href
-                    ? "text-white bg-white/20 border-l-4 border-blue-400"
-                    : "text-white/90 hover:text-white hover:bg-white/10"
-                  } ${index !== 4 ? "border-b border-white/10" : ""}`}
+                    ? "text-white bg-white/5 border-l-4 border-violet-400"
+                    : "text-white/80 hover:text-white hover:bg-white/5"
+                  } ${index !== 4 ? "border-b border-white/5" : ""}`}
                 style={{
                   transitionDelay: `${index * 50}ms`,
                 }}
               >
                 <span className="flex items-center space-x-3">
                   <span
-                    className={`w-1.5 h-1.5 rounded-full ${location.pathname === href ? "bg-blue-400" : "bg-white/50"
+                    className={`w-1.5 h-1.5 rounded-full ${location.pathname === href ? "bg-violet-400" : "bg-white/20"
                       }`}
                   />
-                  <span>{label}</span>
+                  <span>{label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()}</span>
                 </span>
               </Link>
             ))}
@@ -202,7 +198,7 @@ const Navbar = () => {
 
       {isMenuOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-black/20 backdrop-blur-sm -z-10"
+          className="md:hidden fixed inset-0 -z-10"
           onClick={closeMenu}
         />
       )}

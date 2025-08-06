@@ -111,7 +111,7 @@ const FooterComponent = () => {
                             <img
                                 src={acmLogo}
                                 alt="UPES ACM-W Logo"
-                                className="h-32 w-auto transform transition-transform duration-300 hover:scale-105"
+                                className="h-18 w-auto transform transition-transform duration-300 hover:scale-105"
                                 loading="lazy"
                                 decoding="async"
                                 width="128"
