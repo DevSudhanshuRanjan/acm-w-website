@@ -2,7 +2,6 @@ import ChromaGrid from "../components/ChromaGrid";
 import img from "../assets/img/acm_team/img";
 import SplitText from "../components/SplitText";
 import LightRays from '../components/LightRays';
-import groupImage from "../assets/img/grp_photo.webp";
 
 const boe = [
   {

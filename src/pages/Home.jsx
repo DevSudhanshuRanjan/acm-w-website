@@ -6,7 +6,6 @@ import groupImage from "../assets/img/group_image.webp";
 import groupImageGhibli from "../assets/img/group_image_ghibli.webp";
 import { Link } from "react-router-dom";
 import "./Home.css";
-import { Point } from "@react-three/drei";
 
 const Home = () => {
   return (
