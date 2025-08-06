@@ -5,10 +5,10 @@ import SectionHeader from "./SectionHeader";
 
 const AboutSection = () => {
   return (
-    <div className="about-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
+    <div className="about-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden content-visibility-auto contain-paint">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1] translate-z-0" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 transform-gpu">
         <SectionHeader title="ABOUT" />
 
         {/* About content */}
@@ -16,25 +16,28 @@ const AboutSection = () => {
           <div className="container grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             {/* Photo container - left side */}
             <div className="photo-container order-2 md:order-1 flex justify-center">
-              <div className="group w-full max-w-sm md:max-w-md h-auto rounded-3xl shadow-2xl transform transition-all duration-300 hover:scale-105 hover:shadow-purple-500/25 border-2 border-purple-400/30 aspect-[4/3] overflow-hidden relative">
+              <div className="group w-full max-w-sm md:max-w-md h-auto rounded-3xl shadow-2xl transform-gpu transition-transform duration-300 hover:scale-105 hover:shadow-purple-500/25 border-2 border-purple-400/30 aspect-[4/3] overflow-hidden relative will-change-transform contain-paint">
                 <img 
                   src={groupImage} 
                   alt="ACM-W Group"
-                  className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
-                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 will-change-opacity transform-gpu"
+                  loading="eager"
                   decoding="async"
+                  width="640"
+                  height="480"
+                  fetchpriority="high"
                 />
-                <img 
-                  src={groupImageGhibli}
-                  alt="ACM-W Group Ghibli Style"
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
-                    typeof window !== 'undefined' && window.innerWidth > 768 
-                      ? 'opacity-0 group-hover:opacity-100' 
-                      : 'hidden'
-                  }`}
-                  loading="lazy"
-                  decoding="async"
-                />
+                {typeof window !== 'undefined' && window.innerWidth > 768 && (
+                  <img 
+                    src={groupImageGhibli}
+                    alt="ACM-W Group Ghibli Style"
+                    className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 will-change-opacity opacity-0 group-hover:opacity-100 transform-gpu"
+                    loading="lazy"
+                    decoding="async"
+                    width="640"
+                    height="480"
+                  />
+                )}
               </div>
             </div>
 
@@ -70,9 +73,9 @@ const AboutSection = () => {
         <div className="flex justify-center mt-12">
           <Link
             to="/about"
-            className="nbutton group relative overflow-hidden px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-purple-600/20 to-pink-600/20 backdrop-blur-md border border-purple-400/30 rounded-xl text-white font-semibold transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/25 flex items-center justify-center gap-2"
+            className="nbutton group relative overflow-hidden px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-purple-600/20 to-pink-600/20 backdrop-blur-md border border-purple-400/30 rounded-xl text-white font-semibold transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/25 flex items-center justify-center gap-2 transform-gpu will-change-transform"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/40 group-hover:to-pink-600/40 transition-all duration-500"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/40 group-hover:to-pink-600/40 transition-colors duration-300"></div>
             <span className="relative z-10 text-sm md:text-base">
               Know More →
             </span>
