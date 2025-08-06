@@ -6,6 +6,7 @@ import groupImage from "../assets/img/group_image.webp";
 import groupImageGhibli from "../assets/img/group_image_ghibli.webp";
 import { Link } from "react-router-dom";
 import "./Home.css";
+import { Point } from "@react-three/drei";
 
 const Home = () => {
   return (
@@ -18,12 +19,12 @@ const Home = () => {
             focal={[0.5, 0.5]}
             rotation={[1.0, 0.0]}
             starSpeed={1.2}
-            density={0.5}
+            density={0.7}
             hueShift={285}               
             saturation={1.0}             
-            glowIntensity={0.5}          
+            glowIntensity={0.7}          
             twinkleIntensity={0.4}
-            speed={1.0}
+            speed={3.0}
             rotationSpeed={0.08}
             mouseRepulsion={true}
             repulsionStrength={2.0}
@@ -32,7 +33,6 @@ const Home = () => {
             disableAnimation={false}
             mouseInteraction={true}
           />
-
         </div>
 
         {/* Foreground content */}
