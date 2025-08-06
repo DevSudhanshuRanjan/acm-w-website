@@ -1,7 +1,34 @@
 /*start For Home.jsx*/
 
-@keyframes float {
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out forwards;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.animation-delay-300 {
+  animation-delay: 150ms; /* Reduced delay for better performance */
+}
+
+/* Optimize paint and composite operations */
+.initiative-card, .nbutton, .particle {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@keyframes float {
     0%,
     100% {
         transform: translateY(0px) rotate(0deg);
@@ -16,43 +43,34 @@
     position: absolute;
     width: 4px;
     height: 4px;
-    background: linear-gradient(45deg, #8b5cf6, #ec4899, #06b6d4);
+    background-color: #8b5cf6; /* Solid color instead of gradient */
     border-radius: 50%;
-    animation: float infinite ease-in-out;
-    opacity: 0.6;
+    animation: float 3s infinite ease-in-out;
+    opacity: 0.4;
+    pointer-events: none; /* Prevent unnecessary hit testing */
 }
 
 .floating-particles .particle:nth-child(odd) {
-    background: linear-gradient(45deg, #06b6d4, #8b5cf6);
+    background-color: #06b6d4;
 }
 
 .floating-particles .particle:nth-child(3n) {
-    background: linear-gradient(45deg, #ec4899, #06b6d4);
+    background-color: #ec4899;
     width: 6px;
     height: 6px;
 }
 
 .initiative-card {
     position: relative;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(8px); /* Reduced blur for better performance */
+    -webkit-backdrop-filter: blur(8px);
+    transform: translateZ(0); /* Promote to GPU layer */
+    transition: transform 0.3s ease;
 }
 
-.initiative-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    border-radius: 1rem;
-}
-
-.initiative-card:hover::before {
-    opacity: 1;
+/* Simplified hover effect for better performance */
+.initiative-card:hover {
+    transform: translateZ(0) scale(1.02);
 }
 
 .nbutton {
@@ -65,28 +83,15 @@
     font-weight: 600;
     letter-spacing: 0.5px;
     cursor: pointer;
+    transform: translateZ(0);
+    transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
 .nbutton:hover {
     text-decoration: none;
     color: white;
-}
-
-.nbutton::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-radius: 12px;
-    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.nbutton:hover::before {
-    opacity: 1;
+    transform: translateZ(0) scale(1.05);
+    background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* Mobile responsive fixes */

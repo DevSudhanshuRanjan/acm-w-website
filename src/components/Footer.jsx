@@ -1,114 +1,166 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, memo } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedin, faInstagram } from "@fortawesome/free-brands-svg-icons";
 import acmLogo from "../assets/img/acm_w.png";
 
-const Footer = () => {
-    const [showScrollTop, setShowScrollTop] = useState(false);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setShowScrollTop(window.scrollY > 0);
-        };
-
-        window.addEventListener('scroll', handleScroll);
-        handleScroll();
-
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    const navigationLinks = [
+// Configuration for navigation and social links
+const LINKS = {
+    navigation: [
         { name: 'Home', path: '/' },
         { name: 'About', path: '/about' },
         { name: 'Gallery', path: '/gallery' },
         { name: 'Team', path: '/team' },
         { name: 'Contact', path: '/contact' }
-    ];
-
-    const socialLinks = [
+    ],
+    social: [
         { name: 'Instagram', icon: faInstagram, url: 'https://instagram.com/upesacmw' },
         { name: 'LinkedIn', icon: faLinkedin, url: 'https://linkedin.com/company/upesacmw' },
-        { name: 'GitHub', icon: faGithub, url: 'https://github.com/upesacmw' },
-    ];
+        { name: 'GitHub', icon: faGithub, url: 'https://github.com/upesacmw' }
+    ]
+};
+// Optimized components
+const ScrollToTopButton = memo(({ show, onClick }) => (
+    <button
+        onClick={onClick}
+        className={`fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 group w-12 h-12 sm:w-14 sm:h-14 
+            bg-gradient-to-r from-purple-500 to-pink-500 rounded-full shadow-lg 
+            flex items-center justify-center transform transition-transform duration-300 
+            hover:scale-110 hover:shadow-xl ${show ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'}`}
+        aria-label="Scroll to top"
+    >
+        <span className="text-white text-2xl sm:text-3xl transform transition-transform group-hover:scale-110">↑</span>
+    </button>
+));
+
+const NavLink = memo(({ to, children }) => (
+    <Link
+        to={to}
+        className="relative text-gray-300 hover:text-white transition-colors duration-300 text-lg px-2 py-1 group"
+    >
+        <span className="relative z-10">{children}</span>
+        <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400 transition-all duration-300 group-hover:w-full"></span>
+    </Link>
+));
+
+const SocialLink = memo(({ url, icon, name }) => (
+    <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-gray-300 hover:text-purple-400 transform transition-all duration-300 hover:scale-110"
+        aria-label={`Visit our ${name}`}
+    >
+        <FontAwesomeIcon icon={icon} className="text-2xl" />
+    </a>
+));
+
+const FooterComponent = () => {
+    const [showScrollTop, setShowScrollTop] = useState(false);
+
+    useEffect(() => {
+        let frameId;
+        let lastScrollY = window.scrollY;
+        const minScrollThreshold = 100;
+
+        const handleScroll = () => {
+            if (frameId) {
+                cancelAnimationFrame(frameId);
+            }
+
+            frameId = requestAnimationFrame(() => {
+                const currentScrollY = window.scrollY;
+                if (Math.abs(currentScrollY - lastScrollY) > minScrollThreshold) {
+                    setShowScrollTop(currentScrollY > minScrollThreshold);
+                    lastScrollY = currentScrollY;
+                }
+            });
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            if (frameId) {
+                cancelAnimationFrame(frameId);
+            }
+        };
+    }, []);
 
     return (
         <>
-            <footer
-                className="relative text-white pt-6 sm:pt-10 pb-5 z-10 bg-[#0a0015] animate-fadeIn"
-            >
-                <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-0">
+            <footer className="relative text-white pt-8 sm:pt-12 pb-6 z-10 bg-[#0a0015]">
+                <div 
+                    className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-0"
+                    style={{ transform: 'translateZ(0)' }}
+                >
                     <div
-                        className="absolute inset-0 opacity-30"
-                        style={{
-                            background: 'linear-gradient(45deg, transparent 30%, rgba(147, 51, 234, 0.1) 50%, transparent 70%)'
+                        className="absolute inset-0 opacity-20"
+                        style={{ 
+                            backgroundImage: 'linear-gradient(45deg, transparent 30%, rgba(147,51,234,0.1) 50%, transparent 70%)',
+                            transform: 'translateZ(0)'
                         }}
                     />
                 </div>
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-6 sm:pb-8 text-center sm:flex sm:justify-between sm:items-center">
-                    <div className="acmw-text mb-6 sm:mb-0">
-                        <img
-                            src={acmLogo}
-                            alt="UPES ACM-W Logo"
-                            className="h-[150px] w-auto transition-all duration-300 hover:scale-110 object-cover"
-                        />
+                <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+                    {/* Main footer content with responsive layout */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center mb-8">
+                        {/* Logo Section - Center on mobile, left on desktop */}
+                        <div className="flex justify-center md:justify-start">
+                            <img
+                                src={acmLogo}
+                                alt="UPES ACM-W Logo"
+                                className="h-32 w-auto transform transition-transform duration-300 hover:scale-105"
+                                loading="lazy"
+                                decoding="async"
+                                width="128"
+                                height="128"
+                            />
+                        </div>
+
+                        {/* Navigation Links - Center aligned */}
+                        <nav className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+                            {LINKS.navigation.map((link, index) => (
+                                <NavLink key={index} to={link.path}>
+                                    {link.name}
+                                </NavLink>
+                            ))}
+                        </nav>
+
+                        {/* Social Links - Center on mobile, right on desktop */}
+                        <div className="flex justify-center md:justify-end gap-6">
+                            {LINKS.social.map((social, index) => (
+                                <SocialLink 
+                                    key={index}
+                                    url={social.url}
+                                    icon={social.icon}
+                                    name={social.name}
+                                />
+                            ))}
+                        </div>
                     </div>
 
-                    <nav className="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-2 mb-8 sm:mb-10">
-                        {navigationLinks.map((link, index) => (
-                            <Link
-                                key={index}
-                                to={link.path}
-                                className="relative text-gray-300 hover:text-white transition-colors duration-300 font-medium text-lg px-1 group"
-                            >
-                                {link.name}
-                                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400 transition-all duration-300 group-hover:w-full"></span>
-                            </Link>
-                        ))}
-                    </nav>
-
-                    <div className="flex justify-center flex-wrap gap-6 sm:gap-4 mb-8 sm:mb-12">
-                        {socialLinks.map((social, index) => (
-                            <a
-                                key={index}
-                                href={social.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-gray-300 hover:text-purple-400 transition-all duration-300 hover:scale-110"
-                            >
-                                <span className="text-2xl sm:text-2xl"><FontAwesomeIcon icon={social.icon} /></span>
-                            </a>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-6 sm:pb-8 text-center">
-                    <div className="border-t border-purple-500/30 pt-6 sm:pt-8">
-                        <p className="text-gray-400 text-xs sm:text-sm leading-relaxed px-2 sm:px-0">
-                            Copyright © {new Date().getFullYear()} All Rights Reserved |
+                    {/* Copyright Section */}
+                    <div className="mt-12 pt-8 border-t border-purple-500/30">
+                        <p className="text-gray-400 text-sm text-center">
+                            © {new Date().getFullYear()} UPES ACM-W. All rights reserved.
                             <br className="sm:hidden" />
-                            <span> </span>
-                            Designed and Developed by UPES ACM-W Web Development Team
+                            <span className="hidden sm:inline"> | </span>
+                            Designed with 💜 by Web Development Team
                         </p>
                     </div>
                 </div>
             </footer>
 
-            <button
-                onClick={scrollToTop}
-                className={`fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 group w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full shadow-2xl flex items-center justify-center transform transition-all duration-300 hover:scale-110 hover:shadow-purple-500/50 ${showScrollTop ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                    }`}
-            >
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <span className="relative z-10 text-white text-3xl sm:text-4xl group-hover:scale-110 transition-transform duration-300">↑</span>
-            </button>
+            <ScrollToTopButton 
+                show={showScrollTop} 
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
+            />
         </>
     );
 };
 
+// Export memoized component for better performance
+const Footer = memo(FooterComponent);
 export default Footer;
