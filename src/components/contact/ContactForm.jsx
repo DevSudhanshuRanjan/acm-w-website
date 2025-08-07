@@ -79,6 +79,7 @@ const ContactForm = () => {
       id="contact-form"
       onSubmit={handleSubmit} 
       className={`relative group overflow-hidden bg-gradient-to-br from-violet-900/40 to-cyan-900/40 backdrop-blur-md border border-violet-500/30 rounded-3xl p-8 transform transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-8 opacity-0 scale-95'} hover:scale-105 hover:rotate-1`}
+      style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}
     >
       {/* Animated background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-violet-600/0 to-cyan-600/0 group-hover:from-violet-600/10 group-hover:to-cyan-600/10 transition-all duration-500 rounded-3xl"></div>

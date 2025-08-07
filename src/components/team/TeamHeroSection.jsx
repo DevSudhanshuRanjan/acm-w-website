@@ -4,7 +4,7 @@ import LightRays from "../LightRays";
 
 const TeamHeroSection = ({ onScrollToTeam }) => {
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-8">
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-8" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       {/* Background Layer */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#0a0015] via-[#1a0033] to-black z-[-3]" />
 

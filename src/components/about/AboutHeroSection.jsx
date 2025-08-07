@@ -31,7 +31,7 @@ const AboutHeroSection = () => {
   return (
     <div className="about-hero w-full h-screen relative overflow-hidden flex items-center justify-center">
       {/* Background Layer - Matching Team Page */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0a0015] via-[#1a0033] to-black z-0" />
+      <div className="absolute inset-0 bg-primary-gradient z-0" />
       
       {/* Gradient Overlay - Matching Team Page */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-purple-900/30 z-1" />

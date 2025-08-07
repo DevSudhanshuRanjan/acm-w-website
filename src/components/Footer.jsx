@@ -89,7 +89,7 @@ const FooterComponent = () => {
 
     return (
         <>
-            <footer className="relative text-white pt-8 sm:pt-12 pb-6 z-10 bg-[#0a0015]">
+            <footer className="relative text-white pt-8 sm:pt-12 pb-6 z-10 bg-[#0a0015]" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
                 <div 
                     className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-0"
                     style={{ transform: 'translateZ(0)' }}

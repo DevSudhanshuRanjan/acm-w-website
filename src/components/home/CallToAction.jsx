@@ -1,6 +1,6 @@
 const CallToAction = () => {
   return (
-    <div className="button-container mt-8 md:mt-12 flex flex-col sm:flex-row gap-4 z-20 px-4">
+    <div className="button-container mt-8 md:mt-12 flex flex-col sm:flex-row gap-4 z-20 px-4" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       <a
         href="https://konfhub.com/upes-acm-acm-w-member-registration"
         target="_blank"

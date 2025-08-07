@@ -4,7 +4,7 @@ import './Home.css' // Import for animation classes
 
 const About = () => {
   return (
-    <div className="about-page">
+    <div className="about-page bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] min-h-screen text-white" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       <AboutHeroSection />
       {/* Future sections can be added here */}
     </div>

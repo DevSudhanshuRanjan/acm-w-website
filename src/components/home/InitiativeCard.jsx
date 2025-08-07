@@ -24,26 +24,28 @@ const InitiativeCard = ({
   const colors = colorMap[colorScheme];
 
   return (
-    <div className={`initiative-card group relative overflow-hidden bg-gradient-to-br ${colors.bg} backdrop-blur-md border ${colors.border} rounded-2xl p-6 md:p-8 transform transition-all duration-300 hover:scale-105 hover:rotate-1`}>
-      <div className={`absolute inset-0 bg-gradient-to-br from-transparent to-transparent group-hover:${colors.hover} transition-all duration-500 rounded-2xl`}></div>
-      <div className={`absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br ${colors.gradient}/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500`}></div>
+    <div className={`initiative-card group relative overflow-hidden bg-gradient-to-br ${colors.bg} backdrop-blur-md border ${colors.border} rounded-3xl p-6 md:p-8 transform transition-all duration-700 hover:scale-105 hover:rotate-1`}>
+      <div className={`absolute inset-0 bg-gradient-to-br from-transparent to-transparent group-hover:${colors.hover} transition-all duration-500 rounded-3xl`}></div>
+      <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-violet-500/20 to-cyan-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 
       <div className="relative z-10">
-        <div className="flex items-center mb-4">
-          <div className={`w-12 h-12 bg-gradient-to-r ${colors.gradient} rounded-lg flex items-center justify-center mr-4 group-hover:rotate-180 transition-transform duration-500`}>
-            <span className="text-white font-bold text-xl">{icon}</span>
+        <div className="flex items-start mb-6">
+          <div className={`w-16 h-16 bg-gradient-to-r ${colors.gradient} rounded-2xl flex items-center justify-center mr-4 group-hover:rotate-12 group-hover:scale-110 transition-all duration-500 shadow-lg`}>
+            <span className="text-white text-2xl">{icon}</span>
           </div>
-          <h3 className={`text-xl md:text-2xl font-bold text-white group-hover:${colors.text} transition-colors duration-300`}>
-            {title}
-          </h3>
+          <div className="flex-1">
+            <h3 className={`text-lg md:text-xl font-bold text-white group-hover:${colors.text} transition-colors duration-300 leading-tight`}>
+              {title}
+            </h3>
+            <p className="text-gray-400 text-sm md:text-base mt-2 group-hover:text-gray-300 transition-colors duration-300">
+              {description}
+            </p>
+          </div>
         </div>
-        <p className="text-gray-300 text-sm md:text-base leading-relaxed group-hover:text-white transition-colors duration-300">
-          {description}
-        </p>
       </div>
 
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
       </div>
     </div>
   );

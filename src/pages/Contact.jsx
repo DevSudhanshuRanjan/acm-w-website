@@ -15,7 +15,7 @@ const Contact = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] text-white relative overflow-hidden" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       {/* Hero Section */}
       <ContactHero />
 

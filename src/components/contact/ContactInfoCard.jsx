@@ -12,6 +12,7 @@ const ContactInfoCard = ({ icon: Icon, title, children, href }) => {
   return (
     <div 
       className={`relative group overflow-hidden bg-gradient-to-br from-blue-900/40 to-cyan-900/40 backdrop-blur-md border border-blue-500/30 rounded-2xl p-6 transform transition-all duration-500 ${isVisible ? 'translate-x-0 opacity-100 scale-100' : 'translate-x-8 opacity-0 scale-95'} hover:scale-105 hover:-rotate-1`}
+      style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

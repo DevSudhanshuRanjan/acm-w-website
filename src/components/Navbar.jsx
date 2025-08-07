@@ -29,7 +29,7 @@ const Navbar = () => {
   }, [isMenuOpen]);
 
   return (
-    <nav className="mx-5 sm:w-3/4 sm:mx-auto navbar-container fixed inset-x-0 top-2 z-50 px-4 py-1 pt-safe-area-inset-top backdrop-blur-xl bg-[#d9c5f3]/10 border border-white/20 rounded-full shadow-xl shadow-black/20 font-black">
+    <nav className="mx-5 sm:w-3/4 sm:mx-auto navbar-container fixed inset-x-0 top-2 z-50 px-4 py-1 pt-safe-area-inset-top backdrop-blur-xl bg-[#d9c5f3]/10 border border-white/20 rounded-full shadow-xl shadow-black/20 font-black" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       <div className="relative w-full max-w-7xl mx-auto">
         <div className="flex items-center justify-between h-16 sm:h-20 pt-2 sm:pt-0">
           <div className="flex-shrink-0 z-10 relative w-[100px] sm:w-[140px]">

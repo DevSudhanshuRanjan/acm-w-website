@@ -28,7 +28,7 @@ const ContactHero = () => {
   };
 
   return (
-    <section className="relative h-screen bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] text-white overflow-hidden">
+    <section className="relative h-screen bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] text-white overflow-hidden" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       {/* Animated Background */}
       <div className="absolute inset-0 z-0 opacity-80">
         <AnimatedBackground />

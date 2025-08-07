@@ -38,7 +38,7 @@ const hourOfCode = [
 
 const Gallery = () => {
   return (
-    <div className="w-full">
+    <div className="w-full min-h-screen bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] text-white" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       {/* gallery-text-gridmotion container start */}
       <div className="h-[30vh] sm:h-[50vh] relative overflow-hidden">
         <div className="h-[30vh] sm:h-[50vh] relative overflow-hidden">
@@ -65,18 +65,19 @@ const Gallery = () => {
 
       {/* Prodigy section start */}
       <div className="prodigy-section-start w-full">
-        <div className="prodigy-text-container h-[30vh] sm:h-[50vh] flex justify-center items-center">
+        <div className="prodigy-text-container h-[30vh] sm:h-[50vh] flex justify-center items-center bg-gradient-to-br from-[#1a0033]/80 via-[#0d1b2a]/80 to-[#000000]/80">
           <BlurText
             text="Prodigy 24"
             delay={150}
             animateBy="words"
             direction="top"
             className="text-5xl sm:text-8xl mt-8 font-bold text-[#9a82f3]"
+            style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}
           />
         </div>
         
         {/* Prodigy Images with Morphing Dialog */}
-        <div className="prodigy-image-container w-full bg-[#9a82f3] p-4 sm:p-8">
+        <div className="prodigy-image-container w-full bg-gradient-to-br from-purple-600/30 via-[#9a82f3]/40 to-pink-600/30 p-4 sm:p-8">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-6">
             {prodigy.map((item, index) => (
               <MorphingDialog key={item.id}>
@@ -115,18 +116,19 @@ const Gallery = () => {
 
       {/* Hour of Code section start */}
       <div className="Hour-of-Code-section-start w-full">
-        <div className="Hour-of-Code-text-container h-[30vh] sm:h-[50vh] flex justify-center items-center">
+        <div className="Hour-of-Code-text-container h-[30vh] sm:h-[50vh] flex justify-center items-center bg-gradient-to-br from-[#1a0033]/80 via-[#0d1b2a]/80 to-[#000000]/80">
           <BlurText
             text="Hour of Code"
             delay={150}
             animateBy="words"
             direction="top"
             className="text-5xl sm:text-8xl mt-8 font-bold text-[#9a82f3]"
+            style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}
           />
         </div>
         
         {/* Hour of Code Images with Morphing Dialog */}
-        <div className="Hour-of-Code-image-container w-full bg-[#9a82f3] p-4 sm:p-8">
+        <div className="Hour-of-Code-image-container w-full bg-gradient-to-br from-purple-600/30 via-[#9a82f3]/40 to-pink-600/30 p-4 sm:p-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
             {hourOfCode.map((item, index) => (
               <MorphingDialog key={item.id}>

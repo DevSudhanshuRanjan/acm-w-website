@@ -28,7 +28,7 @@ const Team = () => {
   };
 
   return (
-    <div ref={heroSectionRef} className="hero-section overflow-hidden">
+    <div ref={heroSectionRef} className="hero-section overflow-hidden bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] min-h-screen text-white" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       {/* Hero Section */}
       <TeamHeroSection onScrollToTeam={scrollToBOE} />
 

@@ -22,7 +22,7 @@ const ScrollToTop = () => {
 
 const App = () => {
   return (
-    <>
+    <div style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       <ScrollToTop />
       <Navbar />
       <Routes>
@@ -33,7 +33,7 @@ const App = () => {
         <Route path="/contact" element={<Contact />} />
       </Routes>
       <Footer />
-    </>
+    </div>
   );
 };
 

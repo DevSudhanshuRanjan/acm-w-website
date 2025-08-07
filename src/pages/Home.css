@@ -23,7 +23,7 @@
 }
 
 /* Optimize paint and composite operations */
-.initiative-card, .nbutton, .particle {
+.initiative-card, .achievement-card, .nbutton, .particle {
   will-change: transform;
   transform: translateZ(0);
 }
@@ -60,17 +60,13 @@
     height: 6px;
 }
 
-.initiative-card {
+/* Enhanced card styling for both initiative and achievement cards */
+.initiative-card, .achievement-card {
     position: relative;
-    backdrop-filter: blur(8px); /* Reduced blur for better performance */
+    backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    transform: translateZ(0); /* Promote to GPU layer */
-    transition: transform 0.3s ease;
-}
-
-/* Simplified hover effect for better performance */
-.initiative-card:hover {
-    transform: translateZ(0) scale(1.02);
+    transform: translateZ(0);
+    /* Remove conflicting transitions - let Tailwind handle them */
 }
 
 .nbutton {
