@@ -16,47 +16,14 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-// Prefetch function for components
-const prefetchComponent = (path) => {
-  const componentPromise = import(path);
-  // Start loading but don't wait for it
-  componentPromise.catch(() => {}); // Ignore any errors during prefetch
-};
-
 // Eager load HeroSection for fastest initial render
-const HeroSection = lazy(() => 
-  import('../components/home/HeroSection').then(module => {
-    // Preload images used in HeroSection
-    const images = Array.from(document.querySelectorAll('img')).map(img => img.src);
-    return Promise.all(images.map(src => {
-      const img = new Image();
-      img.src = src;
-      return new Promise(resolve => img.onload = resolve);
-    })).then(() => module);
-  })
-);
+const HeroSection = lazy(() => import('../components/home/HeroSection'));
 
 // Lazy load other sections
 const AboutSection = lazy(() => import('../components/home/AboutSection'));
-
 const InitiativesSection = lazy(() => import('../components/home/InitiativesSection'));
-
 const TestimonialsSection = lazy(() => import('../components/home/TestimonialsSection'));
-
-const AchievementsSection = lazy(() => 
-  new Promise(resolve => {
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(() => 
-        import('../components/home/AchievementsSection').then(resolve),
-        { timeout: 1000 }
-      );
-    } else {
-      setTimeout(() => 
-        import('../components/home/AchievementsSection').then(resolve), 600
-      );
-    }
-  })
-);
+const AchievementsSection = lazy(() => import('../components/home/AchievementsSection'));
 
 // Loading fallback component
 const SectionFallback = () => (
@@ -72,37 +39,6 @@ const Home = () => {
     const timer = setTimeout(() => {
       document.body.style.opacity = '1';
     }, 0);
-
-    // Preload remaining components based on network speed
-    if ('connection' in navigator) {
-      const connection = navigator.connection;
-      if (connection.effectiveType === '4g' && !connection.saveData) {
-        // Fast connection - preload all
-        requestIdleCallback(() => {
-          prefetchComponent('../components/home/AboutSection');
-          prefetchComponent('../components/home/InitiativesSection');
-          prefetchComponent('../components/home/TestimonialsSection');
-          prefetchComponent('../components/home/AchievementsSection');
-        });
-      } else {
-        // Slower connection - load on demand
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                const section = entry.target.getAttribute('data-section');
-                if (section) {
-                  prefetchComponent(`../components/home/${section}`);
-                }
-              }
-            });
-          },
-          { rootMargin: '50px' }
-        );
-
-        document.querySelectorAll('[data-section]').forEach(el => observer.observe(el));
-      }
-    }
 
     return () => clearTimeout(timer);
   }, []);

@@ -3,7 +3,7 @@
 /* Import custom font */
 @font-face {
     font-family: 'Figtree';
-    src: url('../public/assets/fonts/figtreeblack.ttf') format('truetype');
+    src: url('/assets/fonts/figtreeblack.ttf') format('truetype');
     font-weight: 900;
     font-style: normal;
     font-display: swap;
