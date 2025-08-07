@@ -1,0 +1,293 @@
+import { useState, useEffect } from 'react';
+import SectionHeader from './SectionHeader';
+import TestimonialCard from './TestimonialCard';
+
+// Import images
+import sachiImage from '../../assets/img/acm_team/executives/sachi_choudhary.webp';
+import devanshiImage from '../../assets/img/acm_team/executives/devanshi_raghav.webp';
+import kavyaImage from '../../assets/img/acm_team/boe/kavya_chugh.webp';
+
+// Simple floating animation component
+const FloatingElement = ({ delay = 0, size = 'small', color = 'purple' }) => {
+  const sizeClasses = {
+    small: 'w-2 h-2',
+    medium: 'w-3 h-3',
+    large: 'w-4 h-4'
+  };
+
+  const colorClasses = {
+    purple: 'bg-purple-500',
+    cyan: 'bg-cyan-500',
+    pink: 'bg-pink-500',
+    violet: 'bg-violet-500'
+  };
+
+  return (
+    <div 
+      className={`${sizeClasses[size]} ${colorClasses[color]} rounded-full animate-gentle-float opacity-60`}
+      style={{ 
+        animationDelay: `${delay}ms`,
+        animationDuration: '4s'
+      }}
+    />
+  );
+};
+
+// Moving inspirational words
+const MovingWords = () => {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-8">
+      <div className="absolute top-1/6 left-0 w-full">
+        <div className="animate-words-right text-purple-400/30 font-light text-lg whitespace-nowrap">
+          ✦ Leadership ✦ Innovation ✦ Empowerment ✦ Excellence ✦
+        </div>
+      </div>
+      <div className="absolute top-3/6 right-0 w-full">
+        <div className="animate-words-left text-cyan-400/30 font-light text-lg whitespace-nowrap text-right">
+          ◇ Vision ◇ Passion ◇ Growth ◇ Impact ◇ Future ◇
+        </div>
+      </div>
+      <div className="absolute bottom-1/6 left-0 w-full">
+        <div className="animate-words-right-slow text-pink-400/30 font-light text-lg whitespace-nowrap">
+          ❋ Inspiration ❋ Dedication ❋ Success ❋ Community ❋
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Orbiting quote symbols
+const OrbitingQuotes = () => {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <div className="absolute top-1/4 left-1/4 animate-orbit-slow">
+        <span className="text-6xl text-purple-500/20">&ldquo;</span>
+      </div>
+      <div className="absolute bottom-1/4 right-1/4 animate-orbit-reverse">
+        <span className="text-5xl text-cyan-500/20">&rdquo;</span>
+      </div>
+      <div className="absolute top-3/4 left-1/6 animate-orbit-medium">
+        <span className="text-4xl text-pink-500/20">&ldquo;</span>
+      </div>
+      <div className="absolute top-1/6 right-1/6 animate-orbit-fast">
+        <span className="text-4xl text-violet-500/20">&rdquo;</span>
+      </div>
+    </div>
+  );
+};
+
+// Animated quote marks component
+const AnimatedQuotes = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    const element = document.querySelector('.testimonials-section');
+    if (element) observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {/* Top Left Quote */}
+      <div 
+        className={`absolute top-20 left-10 text-6xl text-purple-500/20 font-bold transition-all duration-1000 ${
+          isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
+        }`}
+      >
+        &ldquo;
+      </div>
+      
+      {/* Top Right Quote */}
+      <div 
+        className={`absolute top-32 right-16 text-5xl text-cyan-500/20 font-bold transition-all duration-1000 delay-300 ${
+          isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
+        }`}
+      >
+        &rdquo;
+      </div>
+      
+      {/* Bottom Left Quote */}
+      <div 
+        className={`absolute bottom-32 left-20 text-4xl text-pink-500/20 font-bold transition-all duration-1000 delay-500 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
+        &ldquo;
+      </div>
+      
+      {/* Bottom Right Quote */}
+      <div 
+        className={`absolute bottom-20 right-10 text-5xl text-violet-500/20 font-bold transition-all duration-1000 delay-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'
+        }`}
+      >
+        &rdquo;
+      </div>
+    </div>
+  );
+};
+
+const testimonials = [
+  {
+    name: 'Mrs. Sachi Chaudhary',
+    role: 'Faculty Sponsor, UPES ACM-W',
+    message: 'It has been 7 years since I joined UPES ACM-W, and these years have been incredibly exciting and successful. We have won several national and international awards for our dedication. Our annual flagship event, Prodigy, has been a massive success for the past five years. I\'m proud of our outstanding CSR events and meaningful collaborations that help our community grow and thrive.',
+    image: sachiImage,
+    colorScheme: 'violet'
+  },
+  {
+    name: 'Devanshi Raghav',
+    role: 'Chairperson, UPES ACM-W',
+    message: 'When I was exposed to ACM and the ACM-W student organisation at UPES, my programming career had just started. I used to frequently get confused between the fundamentals of coding. Activities like 21 Days of Code, Code Anytime, and Spy C increased my confidence significantly. That\'s when I decided to continue my journey with ACM and the ACM-W student chapter.',
+    image: devanshiImage,
+    colorScheme: 'cyan'
+  },
+  {
+    name: 'Kavya Chugh',
+    role: 'BOE, UPES ACM-W',
+    message: 'I have been associated with the chapter since my first year in college. It\'s been almost three years now, and the journey has been absolutely wonderful and rewarding. From being a core committee member to the Treasurer and now representing as Chairperson has been amazing. UPES ACM & ACM-W is not only a student chapter but a family that brings out everyone\'s best.',
+    image: kavyaImage,
+    colorScheme: 'rose'
+  }
+];
+
+const TestimonialsSection = () => {
+  return (
+    <div className="testimonials-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
+
+      {/* Animated background quotes */}
+      <AnimatedQuotes />
+      
+      {/* Moving inspirational words */}
+      <MovingWords />
+      
+      {/* Orbiting quote symbols */}
+      <OrbitingQuotes />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
+        <SectionHeader title="VOICES OF LEADERSHIP" />
+
+        {/* Testimonials Grid */}
+        <div className="grid lg:grid-cols-3 gap-6 md:gap-8">
+          {testimonials.map((testimonial, index) => (
+            <div 
+              key={index}
+              className="opacity-0 animate-fade-in-up"
+              style={{ 
+                animationDelay: `${index * 200}ms`,
+                animationFillMode: 'forwards'
+              }}
+            >
+              <TestimonialCard {...testimonial} />
+            </div>
+          ))}
+        </div>
+
+        {/* Floating decorative elements */}
+        <div className="absolute top-20 left-10">
+          <FloatingElement delay={0} size="small" color="purple" />
+        </div>
+        <div className="absolute top-32 right-20">
+          <FloatingElement delay={1000} size="medium" color="cyan" />
+        </div>
+        <div className="absolute bottom-20 left-1/4">
+          <FloatingElement delay={500} size="small" color="pink" />
+        </div>
+        <div className="absolute bottom-32 right-1/3">
+          <FloatingElement delay={1500} size="small" color="violet" />
+        </div>
+        <div className="absolute top-1/2 left-8">
+          <FloatingElement delay={800} size="medium" color="purple" />
+        </div>
+        <div className="absolute top-3/4 right-12">
+          <FloatingElement delay={1200} size="small" color="cyan" />
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes fade-in-up {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        @keyframes gentle-float {
+          0%, 100% { transform: translateY(0px) scale(1); }
+          50% { transform: translateY(-15px) scale(1.1); }
+        }
+        @keyframes words-right {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+        @keyframes words-left {
+          0% { transform: translateX(100%); }
+          100% { transform: translateX(-100%); }
+        }
+        @keyframes words-right-slow {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+        @keyframes orbit-slow {
+          0% { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+          100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+        }
+        @keyframes orbit-reverse {
+          0% { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+          100% { transform: rotate(-360deg) translateX(40px) rotate(360deg); }
+        }
+        @keyframes orbit-medium {
+          0% { transform: rotate(0deg) translateX(35px) rotate(0deg); }
+          100% { transform: rotate(360deg) translateX(35px) rotate(-360deg); }
+        }
+        @keyframes orbit-fast {
+          0% { transform: rotate(0deg) translateX(30px) rotate(0deg); }
+          100% { transform: rotate(360deg) translateX(30px) rotate(-360deg); }
+        }
+        .animate-fade-in-up {
+          animation: fade-in-up 0.6s ease-out;
+        }
+        .animate-gentle-float {
+          animation: gentle-float 4s ease-in-out infinite;
+        }
+        .animate-words-right {
+          animation: words-right 25s linear infinite;
+        }
+        .animate-words-left {
+          animation: words-left 30s linear infinite;
+        }
+        .animate-words-right-slow {
+          animation: words-right-slow 35s linear infinite;
+        }
+        .animate-orbit-slow {
+          animation: orbit-slow 20s linear infinite;
+        }
+        .animate-orbit-reverse {
+          animation: orbit-reverse 15s linear infinite;
+        }
+        .animate-orbit-medium {
+          animation: orbit-medium 25s linear infinite;
+        }
+        .animate-orbit-fast {
+          animation: orbit-fast 12s linear infinite;
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default TestimonialsSection;

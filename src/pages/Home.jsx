@@ -41,6 +41,8 @@ const AboutSection = lazy(() => import('../components/home/AboutSection'));
 
 const InitiativesSection = lazy(() => import('../components/home/InitiativesSection'));
 
+const TestimonialsSection = lazy(() => import('../components/home/TestimonialsSection'));
+
 const AchievementsSection = lazy(() => 
   new Promise(resolve => {
     if ('requestIdleCallback' in window) {
@@ -79,6 +81,7 @@ const Home = () => {
         requestIdleCallback(() => {
           prefetchComponent('../components/home/AboutSection');
           prefetchComponent('../components/home/InitiativesSection');
+          prefetchComponent('../components/home/TestimonialsSection');
           prefetchComponent('../components/home/AchievementsSection');
         });
       } else {
@@ -128,9 +131,17 @@ const Home = () => {
 
       <div data-section="AchievementsSection">
         <Suspense fallback={
-          <div className="min-h-screen bg-gradient-to-br from-[#1a0033]/20 via-[#0d1b2a]/20 to-[#000000]/20" />
+          <div className="min-h-screen bg-gradient-to-br from-[#1a0033]/25 via-[#0d1b2a]/25 to-[#000000]/25" />
         }>
           <AchievementsSection />
+        </Suspense>
+      </div>
+
+      <div data-section="TestimonialsSection">
+        <Suspense fallback={
+          <div className="min-h-screen bg-gradient-to-br from-[#1a0033]/20 via-[#0d1b2a]/20 to-[#000000]/20" />
+        }>
+          <TestimonialsSection />
         </Suspense>
       </div>
     </div>
