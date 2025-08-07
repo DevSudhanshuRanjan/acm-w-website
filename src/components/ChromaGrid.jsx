@@ -115,15 +115,17 @@ const ChromaGrid = ({
             }}
           />
           <div className="relative z-10 flex-1 p-[10px] box-border">
-            <OptimizedImage
-              src={c.image}
-              alt={c.title}
-              width={280}
-              height={300}
-              className="rounded-[10px]"
-              priority={i < 6} // Load first 6 images with priority
-              placeholder="blur"
-            />
+            <div className="w-full h-[300px] overflow-hidden rounded-[10px] bg-gray-800">
+              <OptimizedImage
+                src={c.image}
+                alt={c.title}
+                width={280}
+                height={300}
+                className="w-full h-full"
+                priority={i < 6} // Load first 6 images with priority
+                placeholder="blur"
+              />
+            </div>
           </div>
           <footer className="relative z-10 p-3 text-white font-sans grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
             <h3 className="m-0 text-[1.05rem] font-semibold">{c.title}</h3>

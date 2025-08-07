@@ -103,9 +103,13 @@ const OptimizedImage = ({
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
-          className={`w-full h-full object-cover transition-opacity duration-500 ${
+          className={`w-full h-full transition-opacity duration-500 ${
             isLoaded ? 'opacity-100' : 'opacity-0'
           }`}
+          style={{ 
+            objectFit: 'cover',
+            objectPosition: 'center 25%' // Position focus on upper-center area where faces typically are
+          }}
           onLoad={handleLoad}
           onError={handleError}
           {...props}
