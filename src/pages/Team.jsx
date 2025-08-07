@@ -2,7 +2,7 @@ import React, { useRef, useEffect } from "react";
 import TeamHeroSection from "../components/team/TeamHeroSection";
 import TeamSection from "../components/team/TeamSection";
 import { boe, executives, office_bearers } from "../data/teamData";
-import { ViewportOptimizedSection } from "../utils/performanceUtils";
+import { ViewportOptimizedSection } from "../utils/performanceUtils.jsx";
 import { preloadImages, getLoadingStrategy } from "../utils/imageOptimization";
 
 const Team = () => {
