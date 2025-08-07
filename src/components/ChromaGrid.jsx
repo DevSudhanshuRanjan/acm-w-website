@@ -2,6 +2,7 @@ import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import OptimizedImage from "./OptimizedImage";
 
 const ChromaGrid = ({
   items,
@@ -113,12 +114,15 @@ const ChromaGrid = ({
                 "radial-gradient(circle at var(--mouse-x) var(--mouse-y), var(--spotlight-color), transparent 70%)",
             }}
           />
-          <div className="relative z-10 flex-1 p-[10px] box-border ">
-            <img
+          <div className="relative z-10 flex-1 p-[10px] box-border">
+            <OptimizedImage
               src={c.image}
               alt={c.title}
-              loading="lazy"
-              className="w-full h-[300px] object-cover rounded-[10px] object-[50%_20%]"
+              width={280}
+              height={300}
+              className="rounded-[10px]"
+              priority={i < 6} // Load first 6 images with priority
+              placeholder="blur"
             />
           </div>
           <footer className="relative z-10 p-3 text-white font-sans grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
