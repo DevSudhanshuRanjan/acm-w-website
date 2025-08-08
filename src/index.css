@@ -178,7 +178,6 @@ button, input, textarea, select {
     opacity: 0;
 }
 
-<<<<<<< Updated upstream
 /* About Section Animations */
 @keyframes float-gentle {
     0%, 100% { transform: translate3d(0, 0, 0); }
@@ -441,7 +440,6 @@ button, input, textarea, select {
     flex: 1;
 }
 
-=======
 /* CTA Button styling for consistency */
 .cta-primary {
     background: linear-gradient(45deg, rgba(147, 51, 234, 0.25), rgba(236, 72, 153, 0.25));
@@ -540,7 +538,6 @@ button, input, textarea, select {
     }
 }
 
->>>>>>> Stashed changes
 /* Mobile optimizations - reduce animations on smaller screens */
 @media (max-width: 768px) {
     .animate-drift-slow {
