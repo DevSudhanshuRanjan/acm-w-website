@@ -72,9 +72,9 @@ const HeroSection = () => {
           </Suspense>
         </div>
 
-        <div className="upes-acm-text flex justify-center items-center gap-3 cursor-pointer text-center">
+        <div className="upes-acm-text flex justify-center items-center gap-3 cursor-pointer text-center w-full">
           <Suspense fallback={
-            <div className="text-5xl sm:text-6xl lg:text-8xl mt-4 md:mt-8 font-bold text-[#9a82f3] text-center">
+            <div className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl mt-4 md:mt-8 font-bold text-[#9a82f3] text-center whitespace-nowrap">
               UPES ACM - W
             </div>
           }>
@@ -84,7 +84,7 @@ const HeroSection = () => {
                 delay={150}
                 animateBy="words"
                 direction="top"
-                className="text-5xl sm:text-6xl lg:text-8xl mt-4 md:mt-8 font-bold text-[#9a82f3] text-center"
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl mt-4 md:mt-8 font-bold text-[#9a82f3] text-center whitespace-nowrap"
               />
             </div>
           </Suspense>
