@@ -314,7 +314,7 @@ const AboutSection = () => {
             >
               <div className="absolute inset-0 bg-gradient-to-r from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/40 group-hover:to-pink-600/40 transition-all duration-700 ease-out"></div>
               <span className="relative z-10 text-sm md:text-base">
-                Know More →
+                Know Our Journey →
               </span>
               <i className="ti-angle-right relative z-10 transform transition-transform duration-500 ease-out group-hover:translate-x-1"></i>
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-out">

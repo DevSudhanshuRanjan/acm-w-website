@@ -95,7 +95,7 @@ const Team = () => {
       </div>
 
       {/* Team Sections */}
-      <div className="team-sections-container bg-gradient-to-br from-[#0a0015] via-[#1a0033] to-[#000000]">
+      <div id="team-content" className="team-sections-container bg-gradient-to-br from-[#0a0015] via-[#1a0033] to-[#000000]">
         <ViewportOptimizedSection fallbackHeight="800px">
           <TeamSection 
             ref={boeSection}

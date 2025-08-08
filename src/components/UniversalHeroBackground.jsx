@@ -361,8 +361,8 @@ const ThemedEmojis = React.memo(({ pageType = 'default' }) => {
           key={index}
           className="absolute text-2xl animate-emoji-float"
           style={{
-            top: `${20 + index * 25}%`,
-            left: `${10 + index * 30}%`,
+            top: `${30 + index * 20}%`, // Start lower to avoid navbar collision
+            left: `${15 + index * 25}%`, // Better spacing
             animationDelay: `${index * 8}s`,
             animationDuration: `${25 + index * 5}s`,
             filter: 'blur(0.5px)'
@@ -372,12 +372,12 @@ const ThemedEmojis = React.memo(({ pageType = 'default' }) => {
         </div>
       ))}
       
-      {/* Additional scattered emojis */}
+      {/* Additional scattered emojis - positioned to avoid navbar collision */}
       <div
         className="absolute text-xl animate-emoji-float opacity-60"
         style={{
-          bottom: '25%',
-          right: '20%',
+          bottom: '20%', // Moved higher from bottom
+          right: '25%', // Better positioning
           animationDelay: '15s',
           animationDuration: '35s'
         }}
@@ -388,8 +388,8 @@ const ThemedEmojis = React.memo(({ pageType = 'default' }) => {
       <div
         className="absolute text-lg animate-emoji-float opacity-50"
         style={{
-          top: '70%',
-          left: '75%',
+          top: '60%', // Moved down from potential collision area
+          left: '80%', // Better horizontal positioning
           animationDelay: '20s',
           animationDuration: '40s'
         }}

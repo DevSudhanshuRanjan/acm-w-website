@@ -44,13 +44,16 @@ const ContactHero = () => {
     <section style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       <UniversalHeroSection
         title="Contact Us"
-        subtitle="Connect with ACM-W UPES for collaborations, opportunities, or just to say hello"
-        description="Every conversation matters! Whether you're looking to collaborate, explore opportunities, or simply want to connect with our community, we're here to listen and engage with you."
+        subtitle="Connect with ACM-W UPES for collaboration and opportunities"
+        description="Every conversation matters! Whether you're looking to collaborate, explore opportunities, or simply want to connect with our community, we're here to listen and engage."
         onScrollAction={scrollToForm}
         customIcons={<ContactIcons />}
         backgroundIntensity="normal"
         animationDelay={250}
         pageType="contact"
+        ctaText="Your Turn to Share"
+        showScrollIndicator={true}
+        scrollTarget="contact-form"
       />
       
       <style jsx>{`

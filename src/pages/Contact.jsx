@@ -213,7 +213,7 @@ const Contact = () => {
       <ContactHero />
 
       {/* Main Content Section */}
-      <div className="relative z-40 container mx-auto px-4 py-16 md:py-24 overflow-hidden">
+      <div id="contact-form" className="relative z-40 container mx-auto px-4 py-16 md:py-24 overflow-hidden">
         {/* Background animations */}
         <FloatingCommunicationIcons />
         <ContactGeometricShapes />

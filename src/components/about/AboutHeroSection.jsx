@@ -42,30 +42,20 @@ const AboutHeroSection = () => {
   );
 
   return (
-    <div className="about-hero w-full">
+    <div className="about-hero w-full relative">
       <UniversalHeroSection
         title="About Us"
         subtitle="Empowering Women in Technology Through Innovation & Excellence"
         description="Discover our mission, vision, and the incredible journey of UPES ACM-W Student Chapter as we continue to break barriers and build the future of technology."
+        onScrollAction={handleTeamNavigation}
         customIcons={<AboutIcons />}
         backgroundIntensity="normal"
         animationDelay={400}
-        showScrollIndicator={false}
+        showScrollIndicator={true}
+        scrollTarget="about-content"
         pageType="about"
+        ctaText="Meet the Dreamers"
       />
-      
-      {/* Custom action button */}
-      <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 z-30">
-        <div style={{ animationDelay: '1.2s', opacity: 0, fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }} className="animate-fadeIn">
-          <button 
-            onClick={handleTeamNavigation}
-            className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white transition-all duration-500 bg-gradient-to-r from-purple-600/20 to-pink-600/20 backdrop-blur-md border border-purple-400/30 rounded-full hover:scale-105 cursor-pointer"
-          >
-            <span className="relative z-10">Meet Our Team</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/10 to-pink-600/10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          </button>
-        </div>
-      </div>
 
       <style jsx>{`
         @keyframes fadeIn {

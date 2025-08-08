@@ -1,14 +1,15 @@
 import React from 'react';
 import { Camera, Images, Sparkles } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import UniversalHeroSection from '../UniversalHeroSection';
 
 const GalleryHero = React.memo(() => {
-  const scrollToGallery = React.useCallback(() => {
-    const element = document.getElementById('gallery-content');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, []);
+  const navigate = useNavigate();
+
+  const handleContactNavigation = () => {
+    navigate('/contact');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Custom icons for Gallery page
   const GalleryIcons = () => (
@@ -42,14 +43,17 @@ const GalleryHero = React.memo(() => {
 
   return (
     <UniversalHeroSection
-      title="GALLERY"
+      title="Gallery"
       subtitle="Visual Stories • Captured Moments • Shared Memories"
-      description="Immerse yourself in a curated collection of our most impactful moments, breakthrough achievements, and community celebrations that define our journey in technology and innovation."
-      onScrollAction={scrollToGallery}
+      description="Immerse yourself in a curated collection of our most impactful moments, breakthrough achievements, and community celebrations that define our journey in technology."
+      onScrollAction={handleContactNavigation}
       customIcons={<GalleryIcons />}
       backgroundIntensity="high"
       animationDelay={300}
       pageType="gallery"
+      ctaText="Start the Conversation"
+      showScrollIndicator={true}
+      scrollTarget="gallery-content"
     />
   );
 });
