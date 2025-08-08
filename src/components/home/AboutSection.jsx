@@ -149,24 +149,22 @@ const AboutSection = () => {
                   <img 
                     src={groupImage} 
                     alt="ACM-W Group"
-                    className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 will-change-opacity transform-gpu"
+                    className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 will-change-opacity transform-gpu group-hover:opacity-0"
                     loading="eager"
                     decoding="async"
                     width="640"
                     height="480"
                     fetchpriority="high"
                   />
-                  {typeof window !== 'undefined' && window.innerWidth > 768 && (
-                    <img 
-                      src={groupImageGhibli}
-                      alt="ACM-W Group Ghibli Style"
-                      className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 will-change-opacity opacity-0 group-hover:opacity-100 transform-gpu"
-                      loading="lazy"
-                      decoding="async"
-                      width="640"
-                      height="480"
-                    />
-                  )}
+                  <img 
+                    src={groupImageGhibli}
+                    alt="ACM-W Group Ghibli Style"
+                    className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 will-change-opacity opacity-0 group-hover:opacity-100 transform-gpu"
+                    loading="eager"
+                    decoding="async"
+                    width="640"
+                    height="480"
+                  />
                   
                   {/* Animated border effect */}
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">

@@ -1,41 +1,47 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import SectionHeader from './SectionHeader';
 import InitiativeCard from './InitiativeCard';
+import { createOptimizedObserver, getOptimizedAnimationDuration } from '../../utils/scrollOptimization';
 
-// Animated coding symbols for initiatives
+// Animated coding symbols for initiatives - optimized version
 const CodingSymbols = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const observerRef = useRef(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
+    const observer = createOptimizedObserver(
+      (entry) => {
+        if (entry.isIntersecting) {
           setIsVisible(true);
+          // Disconnect after triggering to avoid unnecessary checks
+          observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.1, rootMargin: '50px' }
     );
 
-    const element = document.querySelector('.initiatives-section');
-    if (element) observer.observe(element);
+    if (observerRef.current) {
+      observer.observe(observerRef.current);
+    }
 
     return () => observer.disconnect();
   }, []);
 
-  const symbols = ['{ }', '< />', '++', '--', '===', '!==', '&&', '||', '=>'];
+  const symbols = useMemo(() => ['{ }', '< />', '++', '--', '===', '!==', '&&', '||', '=>'], []);
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+    <div ref={observerRef} className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
       {symbols.map((symbol, index) => (
         <div
           key={index}
-          className={`absolute text-cyan-400/30 font-mono text-lg md:text-xl transition-all duration-1000 ${
-            isVisible ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-0 rotate-45'
+          className={`absolute text-cyan-400/30 font-mono text-lg md:text-xl transition-opacity duration-700 will-change-opacity ${
+            isVisible ? 'opacity-100' : 'opacity-0'
           }`}
           style={{
             top: `${10 + (index * 9)}%`,
             left: `${8 + (index * 11) % 75}%`,
-            animationDelay: `${index * 150}ms`
+            transform: 'translate3d(0, 0, 0)', // Force GPU acceleration
+            transitionDelay: `${index * 100}ms`
           }}
         >
           {symbol}
@@ -45,7 +51,7 @@ const CodingSymbols = () => {
   );
 };
 
-// Floating geometric shapes
+// Floating geometric shapes - optimized with pure CSS animations
 const GeometricShape = ({ type, delay, position, color }) => {
   const shapes = {
     circle: 'rounded-full',
@@ -61,77 +67,69 @@ const GeometricShape = ({ type, delay, position, color }) => {
 
   return (
     <div 
-      className={`w-4 h-4 ${shapes[type]} ${colors[color]} absolute animate-orbit`}
+      className={`w-4 h-4 ${shapes[type]} ${colors[color]} absolute animate-float-shape will-change-transform`}
       style={{ 
         ...position,
         animationDelay: `${delay}ms`,
-        animationDuration: '8s'
+        animationDuration: '6s',
+        transform: 'translate3d(0, 0, 0)' // Force GPU acceleration
       }}
     />
   );
 };
 
-// Continuous scrolling code snippets
+// Continuous scrolling code snippets - optimized with pure CSS
 const ScrollingCode = () => {
+  const codeLines = useMemo(() => [
+    { text: "for(let day = 1; day &lt;= 21; day++) &#123; code(); learn(); grow(); &#125;", color: "text-green-400/60", animation: "animate-scroll-right", duration: "15s" },
+    { text: "while(passion) &#123; innovate(); inspire(); impact++; &#125;", color: "text-blue-400/60", animation: "animate-scroll-left", duration: "18s" },
+    { text: "const spyC = students =&gt; students.map(s =&gt; s.masterC());", color: "text-purple-400/60", animation: "animate-scroll-right", duration: "20s" },
+    { text: "setInterval(() =&gt; &#123; codeAnytime(); &#125;, 0);", color: "text-cyan-400/60", animation: "animate-scroll-left", duration: "22s" },
+    { text: "// Empowering tomorrow's tech leaders through code", color: "text-pink-400/60", animation: "animate-scroll-right", duration: "25s" }
+  ], []);
+
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-15">
-      <div className="absolute top-1/6 left-0 w-full">
-        <div className="animate-scroll-right text-green-400 font-mono text-xs whitespace-nowrap">
-          for(let day = 1; day &lt;= 21; day++) &#123; code(); learn(); grow(); &#125;
+      {codeLines.map((line, index) => (
+        <div key={index} className="absolute w-full" style={{ top: `${15 + index * 15}%` }}>
+          <div 
+            className={`${line.color} font-mono text-xs whitespace-nowrap ${line.animation} will-change-transform`}
+            style={{ 
+              animationDuration: line.duration,
+              transform: 'translate3d(0, 0, 0)'
+            }}
+          >
+            {line.text}
+          </div>
         </div>
-      </div>
-      <div className="absolute top-2/6 right-0 w-full">
-        <div className="animate-scroll-left text-blue-400 font-mono text-xs whitespace-nowrap text-right">
-          while(passion) &#123; innovate(); inspire(); impact++; &#125;
-        </div>
-      </div>
-      <div className="absolute top-3/6 left-0 w-full">
-        <div className="animate-scroll-right-delayed text-purple-400 font-mono text-xs whitespace-nowrap">
-          const spyC = students =&gt; students.map(s =&gt; s.masterC());
-        </div>
-      </div>
-      <div className="absolute top-4/6 right-0 w-full">
-        <div className="animate-scroll-left-delayed text-cyan-400 font-mono text-xs whitespace-nowrap text-right">
-          setInterval(() =&gt; &#123; codeAnytime(); &#125;, 0);
-        </div>
-      </div>
-      <div className="absolute top-5/6 left-0 w-full">
-        <div className="animate-scroll-right-slow text-pink-400 font-mono text-xs whitespace-nowrap">
-          // Empowering tomorrow's tech leaders through code
-        </div>
-      </div>
+      ))}
     </div>
   );
 };
 
-// Binary rain effect
+// Binary rain effect - simplified and optimized
 const BinaryRain = () => {
-  const [drops, setDrops] = useState([]);
-
-  useEffect(() => {
-    const createDrop = () => ({
-      id: Math.random(),
-      x: Math.random() * 100,
-      delay: Math.random() * 2000,
-      duration: 3000 + Math.random() * 2000,
-      binary: Math.random() > 0.5 ? '1' : '0'
-    });
-
-    const newDrops = Array.from({ length: 15 }, createDrop);
-    setDrops(newDrops);
-  }, []);
+  // Static drops to avoid re-renders during scroll
+  const drops = useMemo(() => 
+    Array.from({ length: 8 }, (_, i) => ({ // Reduced from 15 to 8
+      id: i,
+      x: 10 + (i * 12),
+      delay: i * 800,
+      binary: i % 2 === 0 ? '1' : '0'
+    })), []
+  );
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
       {drops.map(drop => (
         <div
           key={drop.id}
-          className="absolute text-green-400 font-mono text-xs animate-pulse"
+          className="absolute text-green-400/60 font-mono text-xs animate-binary-fall will-change-transform"
           style={{
             left: `${drop.x}%`,
-            top: '-10px',
             animationDelay: `${drop.delay}ms`,
-            animationDuration: `${drop.duration}ms`
+            animationDuration: '4s',
+            transform: 'translate3d(0, 0, 0)'
           }}
         >
           {drop.binary}
@@ -169,22 +167,53 @@ const initiatives = [
 ];
 
 const InitiativesSection = () => {
+  const sectionRef = useRef(null);
+  const [cardsVisible, setCardsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = createOptimizedObserver(
+      (entry) => {
+        if (entry.isIntersecting) {
+          setCardsVisible(true);
+          observer.disconnect(); // Disconnect after triggering
+        }
+      },
+      { threshold: 0.15, rootMargin: '100px' }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Memoize geometric shapes to prevent re-renders
+  const geometricShapes = useMemo(() => [
+    { type: "circle", delay: 0, position: { top: '15%', left: '5%' }, color: "cyan" },
+    { type: "square", delay: 800, position: { top: '25%', right: '10%' }, color: "violet" },
+    { type: "diamond", delay: 400, position: { bottom: '20%', left: '15%' }, color: "pink" },
+    { type: "circle", delay: 1200, position: { bottom: '30%', right: '20%' }, color: "cyan" },
+    { type: "square", delay: 600, position: { top: '60%', left: '8%' }, color: "violet" },
+    { type: "diamond", delay: 1000, position: { top: '70%', right: '12%' }, color: "pink" }
+  ], []);
+
   return (
-    <div className="initiatives-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden">
+    <div 
+      ref={sectionRef}
+      className="initiatives-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden will-change-scroll"
+    >
       <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
 
-      {/* Animated background elements */}
+      {/* Animated background elements - only render when visible */}
       <CodingSymbols />
       <BinaryRain />
       <ScrollingCode />
 
       {/* Floating geometric shapes */}
-      <GeometricShape type="circle" delay={0} position={{ top: '15%', left: '5%' }} color="cyan" />
-      <GeometricShape type="square" delay={800} position={{ top: '25%', right: '10%' }} color="violet" />
-      <GeometricShape type="diamond" delay={400} position={{ bottom: '20%', left: '15%' }} color="pink" />
-      <GeometricShape type="circle" delay={1200} position={{ bottom: '30%', right: '20%' }} color="cyan" />
-      <GeometricShape type="square" delay={600} position={{ top: '60%', left: '8%' }} color="violet" />
-      <GeometricShape type="diamond" delay={1000} position={{ top: '70%', right: '12%' }} color="pink" />
+      {geometricShapes.map((shape, index) => (
+        <GeometricShape key={index} {...shape} />
+      ))}
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <SectionHeader title="INITIATIVES" />
@@ -194,10 +223,15 @@ const InitiativesSection = () => {
           {initiatives.map((initiative, index) => (
             <div 
               key={index}
-              className="opacity-0 animate-fade-in-up"
+              className={`transition-all ease-out will-change-transform ${
+                cardsVisible 
+                  ? 'opacity-100 translate-y-0' 
+                  : 'opacity-0 translate-y-8'
+              }`}
               style={{ 
-                animationDelay: `${index * 200}ms`,
-                animationFillMode: 'forwards'
+                transitionDelay: `${index * 120}ms`,
+                transitionDuration: `${getOptimizedAnimationDuration(600)}ms`,
+                transform: 'translate3d(0, 0, 0)' // Force GPU acceleration
               }}
             >
               <InitiativeCard {...initiative} />
@@ -207,63 +241,55 @@ const InitiativesSection = () => {
       </div>
 
       <style jsx>{`
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
+        @keyframes float-shape {
+          0%, 100% { 
+            transform: translate3d(0, 0, 0) rotate(0deg); 
           }
-          to {
-            opacity: 1;
-            transform: translateY(0);
+          25% { 
+            transform: translate3d(15px, -15px, 0) rotate(90deg); 
           }
-        }
-        @keyframes orbit {
-          0% { transform: translateX(0) translateY(0) rotate(0deg); }
-          25% { transform: translateX(30px) translateY(-30px) rotate(90deg); }
-          50% { transform: translateX(0) translateY(-60px) rotate(180deg); }
-          75% { transform: translateX(-30px) translateY(-30px) rotate(270deg); }
-          100% { transform: translateX(0) translateY(0) rotate(360deg); }
+          50% { 
+            transform: translate3d(0, -30px, 0) rotate(180deg); 
+          }
+          75% { 
+            transform: translate3d(-15px, -15px, 0) rotate(270deg); 
+          }
         }
         @keyframes scroll-right {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(100%); }
+          0% { transform: translate3d(-100%, 0, 0); }
+          100% { transform: translate3d(100%, 0, 0); }
         }
         @keyframes scroll-left {
-          0% { transform: translateX(100%); }
-          100% { transform: translateX(-100%); }
+          0% { transform: translate3d(100%, 0, 0); }
+          100% { transform: translate3d(-100%, 0, 0); }
         }
-        @keyframes scroll-right-delayed {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(100%); }
+        @keyframes binary-fall {
+          0% { 
+            transform: translate3d(0, -100vh, 0); 
+            opacity: 0; 
+          }
+          10% { 
+            opacity: 1; 
+          }
+          90% { 
+            opacity: 1; 
+          }
+          100% { 
+            transform: translate3d(0, 100vh, 0); 
+            opacity: 0; 
+          }
         }
-        @keyframes scroll-left-delayed {
-          0% { transform: translateX(100%); }
-          100% { transform: translateX(-100%); }
-        }
-        @keyframes scroll-right-slow {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(100%); }
-        }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.6s ease-out;
-        }
-        .animate-orbit {
-          animation: orbit 8s ease-in-out infinite;
+        .animate-float-shape {
+          animation: float-shape 6s ease-in-out infinite;
         }
         .animate-scroll-right {
-          animation: scroll-right 12s linear infinite;
+          animation: scroll-right linear infinite;
         }
         .animate-scroll-left {
-          animation: scroll-left 14s linear infinite;
+          animation: scroll-left linear infinite;
         }
-        .animate-scroll-right-delayed {
-          animation: scroll-right-delayed 16s linear infinite;
-        }
-        .animate-scroll-left-delayed {
-          animation: scroll-left-delayed 18s linear infinite;
-        }
-        .animate-scroll-right-slow {
-          animation: scroll-right-slow 22s linear infinite;
+        .animate-binary-fall {
+          animation: binary-fall 4s linear infinite;
         }
         .initiatives-grid {
           display: grid;
@@ -274,6 +300,16 @@ const InitiativesSection = () => {
         }
         .initiatives-grid .initiative-card {
           flex: 1;
+        }
+        /* Performance optimizations */
+        .will-change-scroll {
+          will-change: scroll-position;
+        }
+        .will-change-transform {
+          will-change: transform;
+        }
+        .will-change-opacity {
+          will-change: opacity;
         }
       `}</style>
     </div>
