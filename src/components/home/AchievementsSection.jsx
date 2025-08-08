@@ -2,20 +2,20 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import SectionHeader from './SectionHeader';
 import AchievementCard from './AchievementCard';
 import StatsCard from './StatsCard';
-import { createOptimizedObserver } from '../../utils/scrollOptimization';
+import { createOptimizedObserver, getDevicePerformance } from '../../utils/scrollOptimization';
 
-// Trophy and award icons floating animation - optimized
+// Trophy and award icons floating animation - optimized with device awareness
 const AwardIcons = () => {
   const [isVisible, setIsVisible] = useState(false);
   const observerRef = useRef(null);
+  const { isMobile, isLowEnd } = getDevicePerformance();
 
   useEffect(() => {
+    if (isLowEnd) return; // Skip on low-end devices
+    
     const observer = createOptimizedObserver(
       (entry) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
+        setIsVisible(entry.isIntersecting);
       },
       { threshold: 0.2, rootMargin: '50px' }
     );
@@ -25,9 +25,14 @@ const AwardIcons = () => {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [isLowEnd]);
 
-  const icons = useMemo(() => ['🏆', '🥇', '🎯', '⭐', '🎖️', '👑'], []); // Reduced from 8 to 6
+  const icons = useMemo(() => {
+    const allIcons = ['🏆', '🥇', '🎯', '⭐', '🎖️', '👑'];
+    return isMobile ? allIcons.slice(0, 4) : allIcons; // Reduce on mobile
+  }, [isMobile]);
+
+  if (isLowEnd) return null;
 
   return (
     <div ref={observerRef} className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -201,9 +206,9 @@ const stats = [
     suffix: '+'
   },
   {
-    title: 'CUPS OF COFFEE',
-    value: 1000,
-    icon: '☕',
+    title: 'PROJECTS COMPLETED',
+    value: 150,
+    icon: '💻',
     colorScheme: 'cyan',
     hasCounter: true,
     suffix: '+'

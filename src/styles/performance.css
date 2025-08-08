@@ -9,6 +9,18 @@
 /* Optimize scroll performance */
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden; /* Prevent horizontal scroll jank */
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch; /* iOS smooth scrolling */
+}
+
+/* Passive scroll optimization */
+.scroll-container {
+  will-change: scroll-position;
+  contain: layout style paint;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -27,19 +39,22 @@ html {
 .gpu-accelerated {
   transform: translate3d(0, 0, 0);
   will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
 }
 
 /* Optimize images for faster loading */
 img {
   content-visibility: auto;
   contain-intrinsic-size: 300px 200px;
+  backface-visibility: hidden;
 }
 
 /* Optimize sections for better scroll performance */
 section {
   contain: layout style paint;
   content-visibility: auto;
-  contain-intrinsic-size: 0 1000px;
+  contain-intrinsic-size: 0 800px; /* Reduced from 1000px */
 }
 
 /* Reduce paint operations during scroll */
@@ -48,34 +63,66 @@ section {
   perspective: 1000px;
   transform: translateZ(0);
   will-change: scroll-position;
+  contain: strict;
 }
 
-/* Optimize animations for mobile */
+/* Performance-first animation rules */
+.performance-animation {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Pause animations during scroll on mobile */
 @media (max-width: 768px) {
   .mobile-optimized {
-    animation-duration: 0.3s !important;
-    transition-duration: 0.3s !important;
+    animation-duration: 0.2s !important;
+    transition-duration: 0.2s !important;
   }
   
   /* Reduce transform complexity on mobile */
   .hover\:rotate-1:hover {
-    transform: rotate(0.5deg) !important;
+    transform: rotate(0deg) !important;
   }
   
   .hover\:scale-105:hover {
-    transform: scale(1.02) !important;
+    transform: scale(1.01) !important;
+  }
+  
+  /* Disable heavy animations on scroll */
+  .mobile-scroll-pause {
+    animation-play-state: paused;
+  }
+  
+  /* Simplify background effects on mobile */
+  .mobile-bg-simple {
+    background-attachment: scroll !important;
+    background-size: cover !important;
+  }
+}
+
+/* Low-end device optimizations */
+@media (max-width: 768px) and (max-resolution: 1.5dppx) {
+  .low-end-device {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .complex-bg {
+    display: none !important;
   }
 }
 
 /* Throttle expensive operations */
 .throttled-animation {
-  animation-timing-function: steps(10, end);
+  animation-timing-function: steps(5, end);
 }
 
 /* Optimize text rendering */
 .optimized-text {
   text-rendering: optimizeSpeed;
   font-display: swap;
+  contain: style;
 }
 
 /* Background layers optimization */
@@ -87,6 +134,9 @@ section {
   bottom: 0;
   z-index: -1;
   will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  contain: strict;
 }
 
 /* Intersection observer optimizations */
@@ -94,6 +144,7 @@ section {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.3s ease, transform 0.3s ease;
+  will-change: transform, opacity;
 }
 
 .lazy-load.loaded {
@@ -104,5 +155,45 @@ section {
 /* Reduce repaints */
 .no-repaint {
   contain: strict;
+  isolation: isolate;
+  backface-visibility: hidden;
+}
+
+/* Optimized floating animations */
+.floating-optimized {
+  animation-timing-function: ease-in-out;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Scroll-triggered animations */
+.scroll-triggered {
+  will-change: auto;
+  backface-visibility: hidden;
+}
+
+/* High performance mode for desktop */
+@media (min-width: 1024px) and (min-resolution: 1.5dppx) {
+  .desktop-enhanced {
+    will-change: transform, opacity;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Memory optimization */
+.memory-optimized {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 500px;
+}
+
+/* Disable animations during scroll */
+.scrolling .pause-on-scroll {
+  animation-play-state: paused !important;
+}
+
+/* Layer promotion for smooth compositing */
+.promote-layer {
+  transform: translateZ(0);
+  will-change: transform;
   isolation: isolate;
 }

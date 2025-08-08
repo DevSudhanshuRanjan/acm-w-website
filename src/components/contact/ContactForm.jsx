@@ -148,7 +148,7 @@ const ContactForm = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`w-full group/button relative overflow-hidden bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-700 hover:to-cyan-700 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-500/25 disabled:opacity-50 disabled:cursor-not-allowed ${isSubmitting ? 'scale-95' : 'hover:scale-105'}`}
+              className={`w-full group/button relative overflow-hidden bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-700 hover:to-cyan-700 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-600 cubic-bezier(0.4, 0, 0.2, 1) transform hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-500/25 disabled:opacity-50 disabled:cursor-not-allowed ${isSubmitting ? 'scale-95' : 'hover:scale-105'}`}
             >
               <span className="relative z-10 flex items-center justify-center">
                 {isSubmitting ? (
@@ -158,17 +158,17 @@ const ContactForm = () => {
                   </>
                 ) : (
                   <>
-                    <Send className="mr-2 h-5 w-5 group-hover/button:rotate-12 transition-transform duration-300" />
+                    <Send className="mr-2 h-5 w-5 group-hover/button:rotate-12 transition-transform duration-500 ease-out" />
                     Send Message
                   </>
                 )}
               </span>
               
               {/* Button shimmer effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover/button:translate-x-full transition-transform duration-1000"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 -translate-x-full group-hover/button:translate-x-full transition-transform duration-1200 ease-out"></div>
               
               {/* Pulsing border */}
-              <div className="absolute inset-0 rounded-xl border-2 border-white/20 opacity-0 group-hover/button:opacity-100 animate-pulse transition-opacity duration-300"></div>
+              <div className="absolute inset-0 rounded-xl border-2 border-white/20 opacity-0 group-hover/button:opacity-100 animate-pulse transition-opacity duration-500 ease-out"></div>
             </button>
           </div>
         </div>

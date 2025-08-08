@@ -266,9 +266,34 @@ export default function Galaxy({
 
         const mesh = new Mesh(gl, { geometry, program });
         let animateId;
+        let isScrolling = false;
+        let scrollTimeout = null;
+        let lastScrollY = window.scrollY;
+
+        // Performance optimization: pause during scroll
+        function handleScroll() {
+            const currentScrollY = window.scrollY;
+            const scrollDelta = Math.abs(currentScrollY - lastScrollY);
+            
+            if (scrollDelta > 2) { // Only pause for significant scroll
+                isScrolling = true;
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    isScrolling = false;
+                }, 100);
+            }
+            lastScrollY = currentScrollY;
+        }
 
         function update(t) {
             animateId = requestAnimationFrame(update);
+            
+            // Skip heavy updates during scroll on mobile/low-end devices
+            const isMobile = window.innerWidth <= 768;
+            if (isScrolling && isMobile) {
+                return;
+            }
+            
             if (!disableAnimation) {
                 program.uniforms.uTime.value = t * 0.001;
                 program.uniforms.uStarSpeed.value = (t * 0.001 * starSpeed) / 10.0;
@@ -309,9 +334,14 @@ export default function Galaxy({
             ctn.addEventListener("mouseleave", handleMouseLeave);
         }
 
+        // Add scroll listener for performance optimization
+        window.addEventListener("scroll", handleScroll, { passive: true });
+
         return () => {
             cancelAnimationFrame(animateId);
+            clearTimeout(scrollTimeout);
             window.removeEventListener("resize", resize);
+            window.removeEventListener("scroll", handleScroll);
             if (mouseInteraction) {
                 ctn.removeEventListener("mousemove", handleMouseMove);
                 ctn.removeEventListener("mouseleave", handleMouseLeave);

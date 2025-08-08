@@ -49,15 +49,15 @@ const HeroSection = () => {
       </div>
 
       {/* Foreground content */}
-      <div className="home-intro relative z-10 flex flex-col justify-center items-center">
-        <div className="welcome-text">
+      <div className="home-intro relative z-10 flex flex-col justify-center items-center w-full max-w-6xl mx-auto px-4">
+        <div className="welcome-text text-center">
           <Suspense fallback={
-            <div className="text-6xl font-semibold text-center">Welcome to</div>
+            <div className="text-4xl md:text-6xl font-semibold text-center">Welcome to</div>
           }>
             <div className="animate-fadeIn">
               <SplitText
                 text="Welcome to"
-                className="text-6xl font-semibold text-center"
+                className="text-4xl md:text-6xl font-semibold text-center"
                 delay={100}
                 duration={0.6}
                 ease="power3.out"
@@ -72,9 +72,9 @@ const HeroSection = () => {
           </Suspense>
         </div>
 
-        <div className="upes-acm-text flex justify-center items-center gap-3 cursor-pointer">
+        <div className="upes-acm-text flex justify-center items-center gap-3 cursor-pointer text-center">
           <Suspense fallback={
-            <div className="text-5xl sm:text-8xl mt-8 font-bold text-[#9a82f3]">
+            <div className="text-5xl sm:text-6xl lg:text-8xl mt-4 md:mt-8 font-bold text-[#9a82f3] text-center">
               UPES ACM - W
             </div>
           }>
@@ -84,7 +84,7 @@ const HeroSection = () => {
                 delay={150}
                 animateBy="words"
                 direction="top"
-                className="text-5xl sm:text-8xl mt-8 font-bold text-[#9a82f3]"
+                className="text-5xl sm:text-6xl lg:text-8xl mt-4 md:mt-8 font-bold text-[#9a82f3] text-center"
               />
             </div>
           </Suspense>

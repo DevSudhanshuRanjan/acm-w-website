@@ -1,21 +1,20 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import SectionHeader from './SectionHeader';
 import InitiativeCard from './InitiativeCard';
-import { createOptimizedObserver, getOptimizedAnimationDuration } from '../../utils/scrollOptimization';
+import { createOptimizedObserver, getOptimizedAnimationDuration, getDevicePerformance } from '../../utils/scrollOptimization';
 
 // Animated coding symbols for initiatives - optimized version
 const CodingSymbols = () => {
   const [isVisible, setIsVisible] = useState(false);
   const observerRef = useRef(null);
+  const { isMobile, isLowEnd } = getDevicePerformance();
 
   useEffect(() => {
+    if (isLowEnd) return; // Skip on low-end devices
+    
     const observer = createOptimizedObserver(
       (entry) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          // Disconnect after triggering to avoid unnecessary checks
-          observer.disconnect();
-        }
+        setIsVisible(entry.isIntersecting);
       },
       { threshold: 0.1, rootMargin: '50px' }
     );
@@ -25,9 +24,14 @@ const CodingSymbols = () => {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [isLowEnd]);
 
-  const symbols = useMemo(() => ['{ }', '< />', '++', '--', '===', '!==', '&&', '||', '=>'], []);
+  const symbols = useMemo(() => {
+    const allSymbols = ['{ }', '< />', '++', '--', '===', '!==', '&&', '||', '=>'];
+    return isMobile ? allSymbols.slice(0, 6) : allSymbols; // Reduce on mobile
+  }, [isMobile]);
+
+  if (isLowEnd) return null;
 
   return (
     <div ref={observerRef} className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
@@ -51,8 +55,12 @@ const CodingSymbols = () => {
   );
 };
 
-// Floating geometric shapes - optimized with pure CSS animations
-const GeometricShape = ({ type, delay, position, color }) => {
+// Floating geometric shapes - optimized with pure CSS animations and device awareness
+const GeometricShape = ({ type, delay, position, color, isVisible }) => {
+  const { isMobile, isLowEnd } = getDevicePerformance();
+  
+  if (isLowEnd) return null;
+
   const shapes = {
     circle: 'rounded-full',
     square: 'rounded-sm',
@@ -67,35 +75,66 @@ const GeometricShape = ({ type, delay, position, color }) => {
 
   return (
     <div 
-      className={`w-4 h-4 ${shapes[type]} ${colors[color]} absolute animate-float-shape will-change-transform`}
+      className={`w-4 h-4 ${shapes[type]} ${colors[color]} absolute will-change-transform ${
+        isVisible ? 'animate-float-shape' : ''
+      }`}
       style={{ 
         ...position,
         animationDelay: `${delay}ms`,
-        animationDuration: '6s',
+        animationDuration: isMobile ? '4s' : '6s', // Faster on mobile
         transform: 'translate3d(0, 0, 0)' // Force GPU acceleration
       }}
     />
   );
 };
 
-// Continuous scrolling code snippets - optimized with pure CSS
+// Continuous scrolling code snippets - optimized with device detection
 const ScrollingCode = () => {
-  const codeLines = useMemo(() => [
-    { text: "for(let day = 1; day &lt;= 21; day++) &#123; code(); learn(); grow(); &#125;", color: "text-green-400/60", animation: "animate-scroll-right", duration: "15s" },
-    { text: "while(passion) &#123; innovate(); inspire(); impact++; &#125;", color: "text-blue-400/60", animation: "animate-scroll-left", duration: "18s" },
-    { text: "const spyC = students =&gt; students.map(s =&gt; s.masterC());", color: "text-purple-400/60", animation: "animate-scroll-right", duration: "20s" },
-    { text: "setInterval(() =&gt; &#123; codeAnytime(); &#125;, 0);", color: "text-cyan-400/60", animation: "animate-scroll-left", duration: "22s" },
-    { text: "// Empowering tomorrow's tech leaders through code", color: "text-pink-400/60", animation: "animate-scroll-right", duration: "25s" }
-  ], []);
+  const [isVisible, setIsVisible] = useState(false);
+  const observerRef = useRef(null);
+  const { isMobile, isLowEnd } = getDevicePerformance();
+
+  useEffect(() => {
+    if (isLowEnd) return; // Skip on low-end devices
+    
+    const observer = createOptimizedObserver(
+      (entry) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1, rootMargin: '50px' }
+    );
+
+    if (observerRef.current) {
+      observer.observe(observerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isLowEnd]);
+
+  const codeLines = useMemo(() => {
+    const allLines = [
+      { text: "for(let day = 1; day &lt;= 21; day++) &#123; code(); learn(); grow(); &#125;", color: "text-green-400/60", animation: "animate-scroll-right", duration: "15s" },
+      { text: "while(passion) &#123; innovate(); inspire(); impact++; &#125;", color: "text-blue-400/60", animation: "animate-scroll-left", duration: "18s" },
+      { text: "const spyC = students =&gt; students.map(s =&gt; s.masterC());", color: "text-purple-400/60", animation: "animate-scroll-right", duration: "20s" },
+      { text: "setInterval(() =&gt; &#123; codeAnytime(); &#125;, 0);", color: "text-cyan-400/60", animation: "animate-scroll-left", duration: "22s" },
+      { text: "// Empowering tomorrow's tech leaders through code", color: "text-pink-400/60", animation: "animate-scroll-right", duration: "25s" }
+    ];
+    
+    return isMobile ? allLines.slice(0, 3) : allLines; // Reduce on mobile
+  }, [isMobile]);
+
+  if (isLowEnd) return null;
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-15">
+    <div ref={observerRef} className="absolute inset-0 pointer-events-none overflow-hidden opacity-15">
       {codeLines.map((line, index) => (
         <div key={index} className="absolute w-full" style={{ top: `${15 + index * 15}%` }}>
           <div 
-            className={`${line.color} font-mono text-xs whitespace-nowrap ${line.animation} will-change-transform`}
+            className={`${line.color} font-mono text-xs whitespace-nowrap will-change-transform ${
+              isVisible ? line.animation : ''
+            }`}
             style={{ 
-              animationDuration: line.duration,
+              animationDuration: isMobile ? '10s' : line.duration, // Faster on mobile
               transform: 'translate3d(0, 0, 0)'
             }}
           >
@@ -107,28 +146,53 @@ const ScrollingCode = () => {
   );
 };
 
-// Binary rain effect - simplified and optimized
+// Binary rain effect - simplified and optimized with device awareness
 const BinaryRain = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const observerRef = useRef(null);
+  const { isMobile, isLowEnd } = getDevicePerformance();
+
+  useEffect(() => {
+    if (isLowEnd) return; // Skip on low-end devices
+    
+    const observer = createOptimizedObserver(
+      (entry) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1, rootMargin: '50px' }
+    );
+
+    if (observerRef.current) {
+      observer.observe(observerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isLowEnd]);
+
   // Static drops to avoid re-renders during scroll
   const drops = useMemo(() => 
-    Array.from({ length: 8 }, (_, i) => ({ // Reduced from 15 to 8
+    Array.from({ length: isMobile ? 4 : 8 }, (_, i) => ({ // Further reduced on mobile
       id: i,
-      x: 10 + (i * 12),
+      x: 10 + (i * (isMobile ? 20 : 12)),
       delay: i * 800,
       binary: i % 2 === 0 ? '1' : '0'
-    })), []
+    })), [isMobile]
   );
 
+  if (isLowEnd) return null;
+
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
+    <div ref={observerRef} className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
       {drops.map(drop => (
         <div
           key={drop.id}
-          className="absolute text-green-400/60 font-mono text-xs animate-binary-fall will-change-transform"
+          className={`absolute text-green-400/60 font-mono text-xs will-change-transform ${
+            isVisible ? 'animate-binary-fall' : ''
+          }`}
           style={{
             left: `${drop.x}%`,
             animationDelay: `${drop.delay}ms`,
-            animationDuration: '4s',
+            animationDuration: isMobile ? '3s' : '4s', // Faster on mobile
             transform: 'translate3d(0, 0, 0)'
           }}
         >
@@ -169,16 +233,19 @@ const initiatives = [
 const InitiativesSection = () => {
   const sectionRef = useRef(null);
   const [cardsVisible, setCardsVisible] = useState(false);
+  const [backgroundVisible, setBackgroundVisible] = useState(false);
+  const { isMobile } = getDevicePerformance();
 
   useEffect(() => {
     const observer = createOptimizedObserver(
       (entry) => {
         if (entry.isIntersecting) {
           setCardsVisible(true);
+          setBackgroundVisible(true);
           observer.disconnect(); // Disconnect after triggering
         }
       },
-      { threshold: 0.15, rootMargin: '100px' }
+      { threshold: 0.15, rootMargin: isMobile ? '50px' : '100px' }
     );
 
     if (sectionRef.current) {
@@ -186,17 +253,21 @@ const InitiativesSection = () => {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
 
   // Memoize geometric shapes to prevent re-renders
-  const geometricShapes = useMemo(() => [
-    { type: "circle", delay: 0, position: { top: '15%', left: '5%' }, color: "cyan" },
-    { type: "square", delay: 800, position: { top: '25%', right: '10%' }, color: "violet" },
-    { type: "diamond", delay: 400, position: { bottom: '20%', left: '15%' }, color: "pink" },
-    { type: "circle", delay: 1200, position: { bottom: '30%', right: '20%' }, color: "cyan" },
-    { type: "square", delay: 600, position: { top: '60%', left: '8%' }, color: "violet" },
-    { type: "diamond", delay: 1000, position: { top: '70%', right: '12%' }, color: "pink" }
-  ], []);
+  const geometricShapes = useMemo(() => {
+    const allShapes = [
+      { type: "circle", delay: 0, position: { top: '15%', left: '5%' }, color: "cyan" },
+      { type: "square", delay: 800, position: { top: '25%', right: '10%' }, color: "violet" },
+      { type: "diamond", delay: 400, position: { bottom: '20%', left: '15%' }, color: "pink" },
+      { type: "circle", delay: 1200, position: { bottom: '30%', right: '20%' }, color: "cyan" },
+      { type: "square", delay: 600, position: { top: '60%', left: '8%' }, color: "violet" },
+      { type: "diamond", delay: 1000, position: { top: '70%', right: '12%' }, color: "pink" }
+    ];
+    
+    return isMobile ? allShapes.slice(0, 4) : allShapes; // Reduce on mobile
+  }, [isMobile]);
 
   return (
     <div 
@@ -212,7 +283,7 @@ const InitiativesSection = () => {
 
       {/* Floating geometric shapes */}
       {geometricShapes.map((shape, index) => (
-        <GeometricShape key={index} {...shape} />
+        <GeometricShape key={index} {...shape} isVisible={backgroundVisible} />
       ))}
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">

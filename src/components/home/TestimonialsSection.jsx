@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import SectionHeader from './SectionHeader';
 import TestimonialCard from './TestimonialCard';
+import { createOptimizedObserver, getDevicePerformance } from '../../utils/scrollOptimization';
 
 // Import images
 import sachiImage from '../../assets/img/acm_team/executives/sachi_choudhary.webp';
@@ -33,25 +34,65 @@ const FloatingElement = ({ delay = 0, size = 'small', color = 'purple' }) => {
   );
 };
 
-// Moving inspirational words
+// Moving inspirational words - optimized with device awareness
 const MovingWords = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const observerRef = useRef(null);
+  const { isMobile, isLowEnd } = getDevicePerformance();
+
+  useEffect(() => {
+    if (isLowEnd) return; // Skip on low-end devices
+    
+    const observer = createOptimizedObserver(
+      (entry) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1, rootMargin: '50px' }
+    );
+
+    if (observerRef.current) {
+      observer.observe(observerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isLowEnd]);
+
+  if (isLowEnd) return null;
+
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-8">
+    <div ref={observerRef} className="absolute inset-0 pointer-events-none overflow-hidden opacity-8">
       <div className="absolute top-1/6 left-0 w-full">
-        <div className="animate-words-right text-purple-400/30 font-light text-lg whitespace-nowrap">
+        <div className={`text-purple-400/30 font-light text-lg whitespace-nowrap will-change-transform ${
+          isVisible ? 'animate-words-right' : ''
+        }`} style={{ 
+          animationDuration: isMobile ? '15s' : '20s',
+          transform: 'translate3d(0, 0, 0)'
+        }}>
           ✦ Leadership ✦ Innovation ✦ Empowerment ✦ Excellence ✦
         </div>
       </div>
       <div className="absolute top-3/6 right-0 w-full">
-        <div className="animate-words-left text-cyan-400/30 font-light text-lg whitespace-nowrap text-right">
+        <div className={`text-cyan-400/30 font-light text-lg whitespace-nowrap text-right will-change-transform ${
+          isVisible ? 'animate-words-left' : ''
+        }`} style={{ 
+          animationDuration: isMobile ? '18s' : '25s',
+          transform: 'translate3d(0, 0, 0)'
+        }}>
           ◇ Vision ◇ Passion ◇ Growth ◇ Impact ◇ Future ◇
         </div>
       </div>
-      <div className="absolute bottom-1/6 left-0 w-full">
-        <div className="animate-words-right-slow text-pink-400/30 font-light text-lg whitespace-nowrap">
-          ❋ Inspiration ❋ Dedication ❋ Success ❋ Community ❋
+      {!isMobile && ( // Skip third line on mobile for better performance
+        <div className="absolute bottom-1/6 left-0 w-full">
+          <div className={`text-pink-400/30 font-light text-lg whitespace-nowrap will-change-transform ${
+            isVisible ? 'animate-words-right-slow' : ''
+          }`} style={{ 
+            animationDuration: '30s',
+            transform: 'translate3d(0, 0, 0)'
+          }}>
+            ★ Teamwork ★ Dedication ★ Success ★ Achievement ★
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
@@ -155,7 +196,7 @@ const testimonials = [
   {
     name: 'Kavya Chugh',
     role: 'BOE, UPES ACM-W',
-    message: 'I have been associated with the chapter since my first year in college. It\'s been almost three years now, and the journey has been absolutely wonderful and rewarding. From being a core committee member to the Treasurer and now representing as Chairperson has been amazing. UPES ACM & ACM-W is not only a student chapter but a family that brings out everyone\'s best.',
+    message: 'I have been associated with the chapter for over four years now, witnessing its incredible evolution firsthand. My journey from core committee member to Treasurer and Chairperson has been transformative. UPES ACM & ACM-W has shaped my technical skills and leadership capabilities. It\'s truly a family that empowers every member to reach their potential.',
     image: kavyaImage,
     colorScheme: 'rose'
   }
@@ -320,17 +361,17 @@ const TestimonialsSection = () => {
           <div className="hidden md:flex absolute top-1/2 -translate-y-1/2 left-0 right-0 justify-between pointer-events-none px-4">
             <button
               onClick={prevSlide}
-              className="pointer-events-auto w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 group shadow-lg"
+              className="pointer-events-auto w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-500 ease-out group shadow-lg"
             >
-              <svg className="w-6 h-6 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 transform group-hover:-translate-x-1 transition-transform duration-500 ease-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
             <button
               onClick={nextSlide}
-              className="pointer-events-auto w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 group shadow-lg"
+              className="pointer-events-auto w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-500 ease-out group shadow-lg"
             >
-              <svg className="w-6 h-6 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 transform group-hover:translate-x-1 transition-transform duration-500 ease-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
@@ -342,7 +383,7 @@ const TestimonialsSection = () => {
               <button
                 key={index}
                 onClick={() => goToSlide(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                className={`w-3 h-3 rounded-full transition-all duration-500 ease-out ${
                   currentIndex === index
                     ? 'bg-gradient-to-r from-cyan-500 to-purple-500 scale-125'
                     : 'bg-white/30 hover:bg-white/50'

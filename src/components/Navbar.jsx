@@ -45,8 +45,8 @@ const Navbar = () => {
           <div className="hidden md:block absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
             <div className="relative flex items-center">
               <div
-                className={`relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-full shadow-2xl shadow-black/20 transition-all duration-500 ease-out ${isHovered ? "scale-100" : "scale-95"
-                  }`}
+                className={`relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-full shadow-2xl shadow-black/20 transition-all duration-800 ease-out ${isHovered ? "scale-100 shadow-2xl shadow-purple-500/20" : "scale-95"
+                  } before:absolute before:inset-0 before:rounded-full before:bg-gradient-to-r before:from-blue-400/0 before:via-purple-400/20 before:to-pink-400/0 before:opacity-0 before:transition-all before:duration-800 ${isHovered ? "before:opacity-100 before:animate-pulse" : ""}`}
                 onMouseEnter={() => {
                   document
                     .querySelector(".current-page-text")
@@ -61,25 +61,25 @@ const Navbar = () => {
                 }}
               >
                 <div
-                  className={`flex items-center transition-all duration-500 ease-out ${isHovered
+                  className={`flex items-center transition-all duration-800 ease-out ${isHovered
                       ? "justify-between px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2.5"
                       : "justify-center px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2.5"
                     }`}
                 >
                   <div
-                    className={`flex items-center space-x-3 transition-all duration-500 ease-out ${isHovered
+                    className={`flex items-center space-x-3 transition-all duration-800 ease-out ${isHovered
                         ? "opacity-100 scale-100"
                         : "opacity-100 scale-100"
                       }`}
                   >
-                    <div className="small-round-circle-div w-3 h-3 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full animate-pulse shadow-lg shadow-blue-400/50" />
+                    <div className={`small-round-circle-div w-3 h-3 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full shadow-lg transition-all duration-600 ${isHovered ? "animate-pulse shadow-blue-400/50 scale-110" : "animate-pulse shadow-blue-400/50"}`} />
                     <span className="text-xl current-page-text text-black font-bold tracking-wide drop-shadow-lg">
                       {currentPage}
                     </span>
                   </div>
 
                   <div
-                    className={`flex items-center space-x-1 transition-all duration-500 ease-out ${isHovered
+                    className={`flex items-center space-x-1 transition-all duration-800 ease-out ${isHovered
                         ? "opacity-100 translate-x-0 pointer-events-auto w-auto ml-4"
                         : "opacity-0 translate-x-8 pointer-events-none w-0 overflow-hidden"
                       }`}
@@ -94,20 +94,23 @@ const Navbar = () => {
                       <Link
                         key={href}
                         to={href}
-                        className={`relative px-3 py-1.5 text-xl font-bold transition-all duration-300 rounded-full hover:bg-white/10 group ${location.pathname === href
+                        className={`relative px-3 py-1.5 text-xl font-bold transition-all duration-500 rounded-full hover:bg-white/10 group overflow-hidden ${location.pathname === href
                             ? "text-black bg-white/10 shadow-lg"
                             : "text-black/90 hover:text-black"
                           }`}
                         style={{
-                          transitionDelay: `${index * 50}ms`,
+                          transitionDelay: `${index * 120}ms`,
                         }}
                       >
                         <span className="relative z-10">{label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()}</span>
                         <div
-                          className={`absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 transition-opacity duration-300 ${location.pathname === href
+                          className={`absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 transition-all duration-500 ${location.pathname === href
                               ? "opacity-100"
                               : "opacity-0 group-hover:opacity-100"
                             }`}
+                        />
+                        <div
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
                         />
                       </Link>
                     ))}
@@ -157,7 +160,7 @@ const Navbar = () => {
         </div>
 
         <div
-          className={`md:hidden absolute top-full left-0 right-0 mt-2 transition-all duration-300 ${isMenuOpen
+          className={`md:hidden absolute top-full left-0 right-0 mt-2 transition-all duration-500 ease-out ${isMenuOpen
               ? "opacity-100 translate-y-0 pointer-events-auto"
               : "opacity-0 -translate-y-4 pointer-events-none"
             }`}
@@ -174,21 +177,22 @@ const Navbar = () => {
                 key={href}
                 to={href}
                 onClick={closeMenu}
-                className={`block px-5 py-3 text-base font-bold transition-all duration-300 ${location.pathname === href
+                className={`block px-5 py-3 text-base font-bold transition-all duration-500 relative overflow-hidden group ${location.pathname === href
                     ? "text-white bg-white/5 border-l-4 border-violet-400"
                     : "text-white/80 hover:text-white hover:bg-white/5"
                   } ${index !== 4 ? "border-b border-white/5" : ""}`}
                 style={{
-                  transitionDelay: `${index * 50}ms`,
+                  transitionDelay: `${index * 120}ms`,
                 }}
               >
-                <span className="flex items-center space-x-3">
+                <span className="flex items-center space-x-3 relative z-10">
                   <span
-                    className={`w-1.5 h-1.5 rounded-full ${location.pathname === href ? "bg-violet-400" : "bg-white/20"
+                    className={`w-1.5 h-1.5 rounded-full transition-all duration-400 ${location.pathname === href ? "bg-violet-400 shadow-lg shadow-violet-400/50" : "bg-white/20"
                       }`}
                   />
                   <span>{label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()}</span>
                 </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out" />
               </Link>
             ))}
           </div>
