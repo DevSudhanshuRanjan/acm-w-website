@@ -1,43 +1,47 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import SectionHeader from './SectionHeader';
 import AchievementCard from './AchievementCard';
 import StatsCard from './StatsCard';
+import { createOptimizedObserver } from '../../utils/scrollOptimization';
 
-// Trophy and award icons floating animation
+// Trophy and award icons floating animation - optimized
 const AwardIcons = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const observerRef = useRef(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
+    const observer = createOptimizedObserver(
+      (entry) => {
+        if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.2, rootMargin: '50px' }
     );
 
-    const element = document.querySelector('.achievements-section');
-    if (element) observer.observe(element);
+    if (observerRef.current) {
+      observer.observe(observerRef.current);
+    }
 
     return () => observer.disconnect();
   }, []);
 
-  const icons = ['🏆', '🥇', '🎯', '⭐', '🎖️', '👑', '💎', '🔥'];
+  const icons = useMemo(() => ['🏆', '🥇', '🎯', '⭐', '🎖️', '👑'], []); // Reduced from 8 to 6
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+    <div ref={observerRef} className="absolute inset-0 pointer-events-none overflow-hidden">
       {icons.map((icon, index) => (
         <div
           key={index}
-          className={`absolute text-2xl transition-all duration-1000 ${
-            isVisible ? 'opacity-30 scale-100' : 'opacity-0 scale-0'
+          className={`absolute text-2xl transition-opacity duration-500 will-change-opacity ${
+            isVisible ? 'opacity-20' : 'opacity-0'
           }`}
           style={{
-            top: `${15 + (index * 10)}%`,
-            left: `${10 + (index * 12) % 70}%`,
-            animationDelay: `${index * 200}ms`,
-            filter: 'drop-shadow(0 0 10px rgba(255, 215, 0, 0.3))'
+            top: `${15 + (index * 12)}%`,
+            left: `${10 + (index * 15) % 70}%`,
+            transform: 'translate3d(0, 0, 0)',
+            transitionDelay: `${index * 100}ms`
           }}
         >
           {icon}
@@ -47,90 +51,102 @@ const AwardIcons = () => {
   );
 };
 
-// Sparkle effects for achievements
+// Optimized sparkle effects
 const SparkleEffect = ({ delay, position }) => {
   return (
     <div 
-      className="absolute w-1 h-1 bg-yellow-400 rounded-full animate-twinkle"
+      className="absolute w-1 h-1 bg-yellow-400/60 rounded-full animate-twinkle will-change-opacity"
       style={{ 
         ...position,
         animationDelay: `${delay}ms`,
-        animationDuration: '3s'
+        animationDuration: '4s',
+        transform: 'translate3d(0, 0, 0)'
       }}
     />
   );
 };
 
-// Floating trophies animation
-const FloatingTrophies = () => {
+// Simplified floating elements - CSS only
+const FloatingElements = () => {
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
-      <div className="absolute top-1/6 left-1/6 animate-float-trophy">
-        <span className="text-4xl">🏆</span>
-      </div>
-      <div className="absolute top-2/6 right-1/6 animate-float-trophy-delayed">
-        <span className="text-3xl">🥇</span>
-      </div>
-      <div className="absolute bottom-1/6 left-1/4 animate-float-trophy-slow">
-        <span className="text-3xl">⭐</span>
-      </div>
-      <div className="absolute bottom-2/6 right-1/4 animate-float-trophy-reverse">
-        <span className="text-4xl">🎯</span>
-      </div>
+    <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-15">
+      <div className="absolute top-1/6 left-1/6 animate-float-simple text-3xl">🏆</div>
+      <div className="absolute top-2/6 right-1/6 animate-float-simple text-2xl" style={{ animationDelay: '1s' }}>🥇</div>
+      <div className="absolute bottom-1/6 left-1/4 animate-float-simple text-2xl" style={{ animationDelay: '2s' }}>⭐</div>
     </div>
   );
 };
 
-// Moving success metrics
+// Simplified moving metrics - reduced complexity
 const MovingMetrics = () => {
+  const metrics = useMemo(() => [
+    { text: "◆ Awards Won: 4+ ◆ Years of Excellence: 10+ ◆", color: "text-yellow-400/60", duration: "25s" },
+    { text: "◇ Success Rate: 100% ◇ Growth: Exponential ◇", color: "text-green-400/60", duration: "30s" }
+  ], []);
+
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
-      <div className="absolute top-1/4 left-0 w-full">
-        <div className="animate-metric-slide text-yellow-400 font-bold text-sm whitespace-nowrap">
-          ◆ Awards Won: 4+ ◆ Years of Excellence: 10+ ◆ Recognition: International ◆
+      {metrics.map((metric, index) => (
+        <div key={index} className="absolute w-full" style={{ top: `${25 + index * 50}%` }}>
+          <div 
+            className={`${metric.color} font-bold text-sm whitespace-nowrap animate-scroll-horizontal will-change-transform`}
+            style={{ 
+              animationDuration: metric.duration,
+              transform: 'translate3d(0, 0, 0)'
+            }}
+          >
+            {metric.text}
+          </div>
         </div>
-      </div>
-      <div className="absolute top-3/4 right-0 w-full">
-        <div className="animate-metric-slide-reverse text-green-400 font-bold text-sm whitespace-nowrap text-right">
-          ◇ Success Rate: 100% ◇ Growth: Exponential ◇ Impact: Nationwide ◇
-        </div>
-      </div>
+      ))}
     </div>
   );
 };
 
-// Success metrics animation
+// Simplified metrics animation
 const MetricsAnimation = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const observerRef = useRef(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
+    const observer = createOptimizedObserver(
+      (entry) => {
+        if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.disconnect();
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.3, rootMargin: '100px' }
     );
 
-    const element = document.querySelector('.achievements-section');
-    if (element) observer.observe(element);
+    if (observerRef.current) {
+      observer.observe(observerRef.current);
+    }
 
     return () => observer.disconnect();
   }, []);
 
+  const progressBars = useMemo(() => [
+    { width: 'w-16', color: 'from-yellow-400 to-orange-500', delay: '0ms', position: { top: '20%', left: '10%' } },
+    { width: 'w-12', color: 'from-green-400 to-blue-500', delay: '200ms', position: { top: '40%', right: '20%' } },
+    { width: 'w-20', color: 'from-purple-400 to-pink-500', delay: '400ms', position: { bottom: '30%', left: '25%' } }
+  ], []);
+
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
-      {/* Animated progress bars */}
-      <div className={`absolute top-20 left-10 w-16 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 transition-all duration-1000 ${
-        isVisible ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
-      }`} />
-      <div className={`absolute top-40 right-20 w-12 h-1 bg-gradient-to-r from-green-400 to-blue-500 transition-all duration-1000 delay-300 ${
-        isVisible ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
-      }`} />
-      <div className={`absolute bottom-32 left-1/4 w-20 h-1 bg-gradient-to-r from-purple-400 to-pink-500 transition-all duration-1000 delay-500 ${
-        isVisible ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
-      }`} />
+    <div ref={observerRef} className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+      {progressBars.map((bar, index) => (
+        <div 
+          key={index}
+          className={`absolute ${bar.width} h-1 bg-gradient-to-r ${bar.color} transition-all duration-700 will-change-transform ${
+            isVisible ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+          }`}
+          style={{ 
+            ...bar.position,
+            transitionDelay: bar.delay,
+            transform: 'translate3d(0, 0, 0)'
+          }}
+        />
+      ))}
     </div>
   );
 };
@@ -195,23 +211,51 @@ const stats = [
 ];
 
 const AchievementsSection = () => {
+  const sectionRef = useRef(null);
+  const [cardsVisible, setCardsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = createOptimizedObserver(
+      (entry) => {
+        if (entry.isIntersecting) {
+          setCardsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: '100px' }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Reduced sparkle effects
+  const sparklePositions = useMemo(() => [
+    { delay: 0, position: { top: '15%', left: '20%' } },
+    { delay: 800, position: { top: '30%', right: '25%' } },
+    { delay: 400, position: { bottom: '25%', left: '30%' } }
+  ], []);
+
   return (
-    <div className="achievements-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden">
+    <div 
+      ref={sectionRef}
+      className="achievements-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden will-change-scroll"
+    >
       <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
 
-      {/* Animated background elements */}
+      {/* Optimized background elements */}
       <AwardIcons />
       <MetricsAnimation />
-      <FloatingTrophies />
+      <FloatingElements />
       <MovingMetrics />
 
-      {/* Sparkle effects */}
-      <SparkleEffect delay={0} position={{ top: '15%', left: '20%' }} />
-      <SparkleEffect delay={800} position={{ top: '30%', right: '25%' }} />
-      <SparkleEffect delay={400} position={{ bottom: '25%', left: '30%' }} />
-      <SparkleEffect delay={1200} position={{ bottom: '15%', right: '35%' }} />
-      <SparkleEffect delay={600} position={{ top: '60%', left: '15%' }} />
-      <SparkleEffect delay={1000} position={{ top: '80%', right: '20%' }} />
+      {/* Reduced sparkle effects */}
+      {sparklePositions.map((sparkle, index) => (
+        <SparkleEffect key={index} {...sparkle} />
+      ))}
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <SectionHeader title="ACHIEVEMENTS" />
@@ -221,10 +265,14 @@ const AchievementsSection = () => {
           {achievements.map((achievement, index) => (
             <div 
               key={index}
-              className="opacity-0 animate-slide-in-left"
+              className={`transition-all duration-500 ease-out will-change-transform ${
+                cardsVisible 
+                  ? 'opacity-100 translate-x-0' 
+                  : 'opacity-0 -translate-x-8'
+              }`}
               style={{ 
-                animationDelay: `${index * 150}ms`,
-                animationFillMode: 'forwards'
+                transitionDelay: `${index * 100}ms`,
+                transform: 'translate3d(0, 0, 0)'
               }}
             >
               <AchievementCard {...achievement} />
@@ -237,10 +285,14 @@ const AchievementsSection = () => {
           {stats.map((stat, index) => (
             <div 
               key={index}
-              className="opacity-0 animate-bounce-in"
+              className={`transition-all duration-600 ease-out will-change-transform ${
+                cardsVisible 
+                  ? 'opacity-100 translate-y-0 scale-100' 
+                  : 'opacity-0 translate-y-4 scale-95'
+              }`}
               style={{ 
-                animationDelay: `${600 + (index * 100)}ms`,
-                animationFillMode: 'forwards'
+                transitionDelay: `${400 + (index * 80)}ms`,
+                transform: 'translate3d(0, 0, 0)'
               }}
             >
               <StatsCard {...stat} />
@@ -250,86 +302,37 @@ const AchievementsSection = () => {
       </div>
 
       <style jsx>{`
-        @keyframes slide-in-left {
-          from {
-            opacity: 0;
-            transform: translateX(-50px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-        @keyframes bounce-in {
-          0% {
-            opacity: 0;
-            transform: scale(0.3) translateY(50px);
-          }
-          50% {
-            transform: scale(1.05) translateY(-10px);
-          }
-          100% {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-          }
-        }
         @keyframes twinkle {
-          0%, 100% { opacity: 0; transform: scale(0); }
-          50% { opacity: 1; transform: scale(1); }
+          0%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(0); }
+          50% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
-        @keyframes float-trophy {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-30px) rotate(10deg); }
+        @keyframes float-simple {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -15px, 0); }
         }
-        @keyframes float-trophy-delayed {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-25px) rotate(-8deg); }
-        }
-        @keyframes float-trophy-slow {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(5deg); }
-        }
-        @keyframes float-trophy-reverse {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-35px) rotate(-12deg); }
-        }
-        @keyframes metric-slide {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(100%); }
-        }
-        @keyframes metric-slide-reverse {
-          0% { transform: translateX(100%); }
-          100% { transform: translateX(-100%); }
-        }
-        .animate-slide-in-left {
-          animation: slide-in-left 0.6s ease-out;
-        }
-        .animate-bounce-in {
-          animation: bounce-in 0.7s ease-out;
+        @keyframes scroll-horizontal {
+          0% { transform: translate3d(-100%, 0, 0); }
+          100% { transform: translate3d(100%, 0, 0); }
         }
         .animate-twinkle {
-          animation: twinkle 3s ease-in-out infinite;
+          animation: twinkle 4s ease-in-out infinite;
         }
-        .animate-float-trophy {
-          animation: float-trophy 4s ease-in-out infinite;
+        .animate-float-simple {
+          animation: float-simple 5s ease-in-out infinite;
         }
-        .animate-float-trophy-delayed {
-          animation: float-trophy-delayed 5s ease-in-out infinite;
-          animation-delay: 1s;
+        .animate-scroll-horizontal {
+          animation: scroll-horizontal linear infinite;
         }
-        .animate-float-trophy-slow {
-          animation: float-trophy-slow 6s ease-in-out infinite;
-          animation-delay: 2s;
+        
+        /* Performance optimizations */
+        .will-change-scroll {
+          will-change: scroll-position;
         }
-        .animate-float-trophy-reverse {
-          animation: float-trophy-reverse 4.5s ease-in-out infinite;
-          animation-delay: 1.5s;
+        .will-change-transform {
+          will-change: transform;
         }
-        .animate-metric-slide {
-          animation: metric-slide 20s linear infinite;
-        }
-        .animate-metric-slide-reverse {
-          animation: metric-slide-reverse 25s linear infinite;
+        .will-change-opacity {
+          will-change: opacity;
         }
         
         /* Card Grid Uniformity */

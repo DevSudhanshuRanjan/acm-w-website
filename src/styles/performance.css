@@ -1,0 +1,108 @@
+/* Global performance optimizations for smooth scrolling */
+
+/* Force hardware acceleration for better performance */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optimize scroll performance */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* GPU acceleration for transform-heavy elements */
+.gpu-accelerated {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+/* Optimize images for faster loading */
+img {
+  content-visibility: auto;
+  contain-intrinsic-size: 300px 200px;
+}
+
+/* Optimize sections for better scroll performance */
+section {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 1000px;
+}
+
+/* Reduce paint operations during scroll */
+.scroll-optimized {
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform: translateZ(0);
+  will-change: scroll-position;
+}
+
+/* Optimize animations for mobile */
+@media (max-width: 768px) {
+  .mobile-optimized {
+    animation-duration: 0.3s !important;
+    transition-duration: 0.3s !important;
+  }
+  
+  /* Reduce transform complexity on mobile */
+  .hover\:rotate-1:hover {
+    transform: rotate(0.5deg) !important;
+  }
+  
+  .hover\:scale-105:hover {
+    transform: scale(1.02) !important;
+  }
+}
+
+/* Throttle expensive operations */
+.throttled-animation {
+  animation-timing-function: steps(10, end);
+}
+
+/* Optimize text rendering */
+.optimized-text {
+  text-rendering: optimizeSpeed;
+  font-display: swap;
+}
+
+/* Background layers optimization */
+.bg-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  will-change: transform;
+}
+
+/* Intersection observer optimizations */
+.lazy-load {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.lazy-load.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduce repaints */
+.no-repaint {
+  contain: strict;
+  isolation: isolate;
+}

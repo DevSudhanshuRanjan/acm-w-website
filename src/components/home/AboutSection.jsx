@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from "react-router-dom";
 import groupImage from "../../assets/img/group_image.webp";
 import groupImageGhibli from "../../assets/img/group_image_ghibli.webp";
 import SectionHeader from "./SectionHeader";
+import { createOptimizedObserver } from '../../utils/scrollOptimization';
 
-// Floating particles component for About section
+// Floating particles component - optimized
 const FloatingParticle = ({ delay = 0, size = 'small', color = 'purple', position }) => {
   const sizeClasses = {
     small: 'w-1 h-1',
@@ -13,48 +14,53 @@ const FloatingParticle = ({ delay = 0, size = 'small', color = 'purple', positio
   };
 
   const colorClasses = {
-    purple: 'bg-purple-400',
-    cyan: 'bg-cyan-400',
-    pink: 'bg-pink-400',
-    white: 'bg-white'
+    purple: 'bg-purple-400/60',
+    cyan: 'bg-cyan-400/60',
+    pink: 'bg-pink-400/60',
+    white: 'bg-white/60'
   };
 
   return (
     <div 
-      className={`${sizeClasses[size]} ${colorClasses[color]} rounded-full absolute animate-float`}
+      className={`${sizeClasses[size]} ${colorClasses[color]} rounded-full absolute animate-float-gentle will-change-transform`}
       style={{ 
         ...position,
         animationDelay: `${delay}ms`,
-        animationDuration: '6s'
+        animationDuration: '5s',
+        transform: 'translate3d(0, 0, 0)'
       }}
     />
   );
 };
 
-// Continuously moving code lines
+// Simplified moving code lines
 const MovingCodeLines = () => {
+  const codeLines = useMemo(() => [
+    { text: "const empowerWomen = () => &#123; console.log('Building the future together'); &#125;", color: "text-cyan-400/50", duration: "20s" },
+    { text: "function inspire() &#123; return 'Technology + Passion = Innovation'; &#125;", color: "text-purple-400/50", duration: "25s" },
+    { text: "// Women in tech leading the digital revolution", color: "text-pink-400/50", duration: "30s" }
+  ], []);
+
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
-      <div className="absolute top-1/4 left-0 w-full">
-        <div className="animate-slide-right text-cyan-400 font-mono text-sm whitespace-nowrap">
-          const empowerWomen = () =&gt; &#123; console.log('Building the future together'); &#125;
+    <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-8">
+      {codeLines.map((line, index) => (
+        <div key={index} className="absolute w-full" style={{ top: `${25 + index * 25}%` }}>
+          <div 
+            className={`${line.color} font-mono text-sm whitespace-nowrap animate-slide-horizontal will-change-transform`}
+            style={{ 
+              animationDuration: line.duration,
+              transform: 'translate3d(0, 0, 0)'
+            }}
+          >
+            {line.text}
+          </div>
         </div>
-      </div>
-      <div className="absolute top-1/2 right-0 w-full">
-        <div className="animate-slide-left text-purple-400 font-mono text-sm whitespace-nowrap text-right">
-          function inspire() &#123; return 'Technology + Passion = Innovation'; &#125;
-        </div>
-      </div>
-      <div className="absolute top-3/4 left-0 w-full">
-        <div className="animate-slide-right-slow text-pink-400 font-mono text-sm whitespace-nowrap">
-          // Women in tech leading the digital revolution
-        </div>
-      </div>
+      ))}
     </div>
   );
 };
 
-// Animated text reveal component
+// Animated text reveal component - optimized
 const AnimatedText = ({ children, delay = 0 }) => {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -65,49 +71,54 @@ const AnimatedText = ({ children, delay = 0 }) => {
 
   return (
     <div 
-      className={`transition-all duration-700 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+      className={`transition-all duration-500 will-change-transform ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
       }`}
+      style={{ transform: 'translate3d(0, 0, 0)' }}
     >
       {children}
     </div>
   );
 };
 
-// Code-themed background elements
+// Code-themed background elements - optimized
 const CodeElements = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const observerRef = useRef(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
+    const observer = createOptimizedObserver(
+      (entry) => {
+        if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.2, rootMargin: '50px' }
     );
 
-    const element = document.querySelector('.about-section');
-    if (element) observer.observe(element);
+    if (observerRef.current) {
+      observer.observe(observerRef.current);
+    }
 
     return () => observer.disconnect();
   }, []);
 
-  const codeSnippets = ['{', '}', '<>', '/>', '&&', '||', '==='];
+  const codeSnippets = useMemo(() => ['{', '}', '<>', '/>', '&&', '||'], []); // Reduced from 7 to 6
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+    <div ref={observerRef} className="absolute inset-0 pointer-events-none overflow-hidden">
       {codeSnippets.map((snippet, index) => (
         <div
           key={index}
-          className={`absolute text-purple-500/10 font-mono text-2xl md:text-3xl transition-all duration-1000 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          className={`absolute text-purple-500/8 font-mono text-2xl md:text-3xl transition-opacity duration-500 will-change-opacity ${
+            isVisible ? 'opacity-100' : 'opacity-0'
           }`}
           style={{
-            top: `${15 + (index * 12)}%`,
-            left: `${5 + (index * 13) % 80}%`,
-            animationDelay: `${index * 200}ms`
+            top: `${15 + (index * 14)}%`,
+            left: `${5 + (index * 16) % 80}%`,
+            transform: 'translate3d(0, 0, 0)',
+            transitionDelay: `${index * 100}ms`
           }}
         >
           {snippet}
@@ -118,23 +129,26 @@ const CodeElements = () => {
 };
 
 const AboutSection = () => {
+  // Memoize floating particles to prevent re-renders
+  const floatingParticles = useMemo(() => [
+    { delay: 0, size: "small", color: "purple", position: { top: '20%', left: '10%' } },
+    { delay: 1000, size: "medium", color: "cyan", position: { top: '30%', right: '15%' } },
+    { delay: 500, size: "small", color: "pink", position: { bottom: '25%', left: '20%' } },
+    { delay: 1500, size: "medium", color: "white", position: { bottom: '15%', right: '25%' } }
+  ], []);
+
   return (
-    <div className="about-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden content-visibility-auto contain-paint">
+    <div className="about-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden will-change-scroll">
       <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1] translate-z-0" />
 
-      {/* Animated code elements background */}
+      {/* Optimized background elements */}
       <CodeElements />
-      
-      {/* Moving code lines */}
       <MovingCodeLines />
 
-      {/* Floating particles */}
-      <FloatingParticle delay={0} size="small" color="purple" position={{ top: '20%', left: '10%' }} />
-      <FloatingParticle delay={1000} size="medium" color="cyan" position={{ top: '30%', right: '15%' }} />
-      <FloatingParticle delay={500} size="small" color="pink" position={{ bottom: '25%', left: '20%' }} />
-      <FloatingParticle delay={1500} size="large" color="white" position={{ bottom: '15%', right: '25%' }} />
-      <FloatingParticle delay={800} size="medium" color="purple" position={{ top: '60%', left: '5%' }} />
-      <FloatingParticle delay={1200} size="small" color="cyan" position={{ top: '80%', right: '10%' }} />
+      {/* Reduced floating particles */}
+      {floatingParticles.map((particle, index) => (
+        <FloatingParticle key={index} {...particle} />
+      ))}
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 transform-gpu">
         <SectionHeader title="ABOUT" />
@@ -229,33 +243,30 @@ const AboutSection = () => {
       </div>
 
       <style jsx>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(180deg); }
+        @keyframes float-gentle {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(0, -10px, 0); }
         }
-        @keyframes slide-right {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(100%); }
+        @keyframes slide-horizontal {
+          0% { transform: translate3d(-100%, 0, 0); }
+          100% { transform: translate3d(100%, 0, 0); }
         }
-        @keyframes slide-left {
-          0% { transform: translateX(100%); }
-          100% { transform: translateX(-100%); }
+        .animate-float-gentle {
+          animation: float-gentle 5s ease-in-out infinite;
         }
-        @keyframes slide-right-slow {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(100%); }
+        .animate-slide-horizontal {
+          animation: slide-horizontal linear infinite;
         }
-        .animate-float {
-          animation: float 6s ease-in-out infinite;
+        
+        /* Performance optimizations */
+        .will-change-scroll {
+          will-change: scroll-position;
         }
-        .animate-slide-right {
-          animation: slide-right 15s linear infinite;
+        .will-change-transform {
+          will-change: transform;
         }
-        .animate-slide-left {
-          animation: slide-left 18s linear infinite;
-        }
-        .animate-slide-right-slow {
-          animation: slide-right-slow 20s linear infinite;
+        .will-change-opacity {
+          will-change: opacity;
         }
       `}</style>
     </div>

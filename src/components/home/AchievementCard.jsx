@@ -31,9 +31,9 @@ const AchievementCard = ({
   const colors = colorMap[colorScheme];
 
   return (
-    <div className={`achievement-card group relative overflow-hidden bg-gradient-to-br ${colors.bg} backdrop-blur-md border ${colors.border} rounded-3xl p-5 md:p-6 h-auto flex flex-col transform transition-all duration-700 hover:scale-105 hover:rotate-1`}>
+    <div className={`achievement-card group relative overflow-hidden bg-gradient-to-br ${colors.bg} backdrop-blur-md border ${colors.border} rounded-3xl p-5 md:p-6 h-auto flex flex-col transform transition-all duration-500 hover:scale-[1.02] hover:rotate-1 will-change-transform`}>
       <div className={`absolute inset-0 bg-gradient-to-br from-transparent to-transparent group-hover:${colors.hover} transition-all duration-500 rounded-3xl`}></div>
-      <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-violet-500/20 to-cyan-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+      <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-violet-500/20 to-cyan-500/20 rounded-full blur-2xl group-hover:scale-110 transition-transform duration-500"></div>
 
       <div className="relative z-10 flex flex-col">
         <div className="flex items-start mb-4">
