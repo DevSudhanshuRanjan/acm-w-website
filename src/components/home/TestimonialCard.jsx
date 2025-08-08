@@ -58,7 +58,7 @@ const TestimonialCard = ({
   return (
     <div 
       ref={cardRef}
-      className={`testimonial-card group relative overflow-hidden bg-gradient-to-br ${colors.bg} backdrop-blur-md border ${colors.border} rounded-3xl p-6 md:p-8 min-h-[500px] md:min-h-[540px] flex flex-col transform transition-all duration-700 hover:scale-105 hover:-translate-y-2 ${
+      className={`testimonial-card group relative overflow-hidden bg-gradient-to-br ${colors.bg} backdrop-blur-md border ${colors.border} rounded-3xl p-6 md:p-8 min-h-[500px] md:min-h-[540px] flex flex-col transform transition-all duration-700 hover:scale-[1.02] hover:-translate-y-1 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
     >

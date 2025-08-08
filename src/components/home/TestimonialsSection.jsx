@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import SectionHeader from './SectionHeader';
 import TestimonialCard from './TestimonialCard';
 
@@ -162,6 +162,65 @@ const testimonials = [
 ];
 
 const TestimonialsSection = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const carouselRef = useRef(null);
+  const touchStartX = useRef(0);
+  const touchEndX = useRef(0);
+  
+  // Auto-rotation effect
+  useEffect(() => {
+    if (!isHovered) {
+      const interval = setInterval(() => {
+        setCurrentIndex((prevIndex) => 
+          (prevIndex + 1) % testimonials.length
+        );
+      }, 4000); // Change every 4 seconds
+      
+      return () => clearInterval(interval);
+    }
+  }, [isHovered]);
+
+  // Touch handlers for mobile swipe
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchMove = (e) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartX.current || !touchEndX.current) return;
+    
+    const distance = touchStartX.current - touchEndX.current;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+
+    if (isLeftSwipe) {
+      nextSlide();
+    } else if (isRightSwipe) {
+      prevSlide();
+    }
+  };
+
+  // Handle manual navigation
+  const goToSlide = (index) => {
+    setCurrentIndex(index);
+  };
+
+  const nextSlide = () => {
+    setCurrentIndex((prevIndex) => 
+      (prevIndex + 1) % testimonials.length
+    );
+  };
+
+  const prevSlide = () => {
+    setCurrentIndex((prevIndex) => 
+      prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
+    );
+  };
+
   return (
     <div className="testimonials-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
@@ -178,20 +237,119 @@ const TestimonialsSection = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <SectionHeader title="VOICES OF LEADERSHIP" />
 
-        {/* Testimonials Grid */}
-        <div className="grid lg:grid-cols-3 gap-6 md:gap-8">
-          {testimonials.map((testimonial, index) => (
+        {/* Testimonials Carousel */}
+        <div 
+          className="relative"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          {/* Desktop Carousel (3 cards with side preview) */}
+          <div className="hidden md:block relative overflow-visible max-w-6xl mx-auto">
+            <div className="relative h-[620px] px-8">
+              {testimonials.map((testimonial, index) => {
+                const position = (index - currentIndex + testimonials.length) % testimonials.length;
+                let transform = '';
+                let opacity = 0.4;
+                let scale = 0.85;
+                let zIndex = 1;
+
+                if (position === 0) {
+                  // Center card
+                  transform = 'translateX(0%)';
+                  opacity = 1;
+                  scale = 1;
+                  zIndex = 3;
+                } else if (position === 1 || position === testimonials.length - 1) {
+                  // Side cards
+                  const isRight = position === 1;
+                  transform = `translateX(${isRight ? '75%' : '-75%'})`;
+                  opacity = 0.6;
+                  scale = 0.85;
+                  zIndex = 2;
+                } else {
+                  // Hidden cards
+                  transform = position < testimonials.length / 2 ? 'translateX(150%)' : 'translateX(-150%)';
+                  opacity = 0;
+                  scale = 0.7;
+                  zIndex = 1;
+                }
+
+                return (
+                  <div
+                    key={index}
+                    className="absolute top-0 left-1/2 w-96 transition-all duration-700 ease-in-out cursor-pointer"
+                    style={{
+                      transform: `translateX(-50%) ${transform} scale(${scale})`,
+                      opacity,
+                      zIndex
+                    }}
+                    onClick={() => position !== 0 && goToSlide(index)}
+                  >
+                    <TestimonialCard {...testimonial} />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Mobile Carousel (1 card at a time) */}
+          <div 
+            className="md:hidden relative overflow-hidden"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          >
             <div 
-              key={index}
-              className="opacity-0 animate-fade-in-up"
-              style={{ 
-                animationDelay: `${index * 200}ms`,
-                animationFillMode: 'forwards'
+              className="flex transition-transform duration-700 ease-in-out"
+              style={{
+                transform: `translateX(-${currentIndex * 100}%)`
               }}
             >
-              <TestimonialCard {...testimonial} />
+              {testimonials.map((testimonial, index) => (
+                <div 
+                  key={index}
+                  className="w-full flex-shrink-0 px-4"
+                >
+                  <TestimonialCard {...testimonial} />
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+
+          {/* Navigation Arrows (Desktop only) */}
+          <div className="hidden md:flex absolute top-1/2 -translate-y-1/2 left-0 right-0 justify-between pointer-events-none px-4">
+            <button
+              onClick={prevSlide}
+              className="pointer-events-auto w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 group shadow-lg"
+            >
+              <svg className="w-6 h-6 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              onClick={nextSlide}
+              className="pointer-events-auto w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 group shadow-lg"
+            >
+              <svg className="w-6 h-6 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Dots Indicator */}
+          <div className="flex justify-center mt-8 space-x-3">
+            {testimonials.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  currentIndex === index
+                    ? 'bg-gradient-to-r from-cyan-500 to-purple-500 scale-125'
+                    : 'bg-white/30 hover:bg-white/50'
+                }`}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Floating decorative elements */}
