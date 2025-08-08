@@ -41,16 +41,18 @@ export const debounce = (func, delay) => {
 
 // Enhanced IntersectionObserver with performance optimizations
 export const createOptimizedObserver = (callback, options = {}) => {
+  const { isMobile } = getDevicePerformance();
+  
   const defaultOptions = {
-    threshold: 0.1,
-    rootMargin: '100px', // Increased for better pre-loading
+    threshold: isMobile ? 0.05 : 0.1, // Lower threshold for mobile
+    rootMargin: isMobile ? '50px' : '100px', // Smaller root margin for mobile
     ...options
   };
 
   return new IntersectionObserver(
     throttle((entries) => {
       entries.forEach(entry => callback(entry));
-    }, 50), // Reduced to 50ms for better responsiveness
+    }, isMobile ? 100 : 50), // Higher throttle for mobile
     defaultOptions
   );
 };

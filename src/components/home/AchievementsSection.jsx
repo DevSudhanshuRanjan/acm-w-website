@@ -305,55 +305,6 @@ const AchievementsSection = () => {
           ))}
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes twinkle {
-          0%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(0); }
-          50% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-        }
-        @keyframes float-simple {
-          0%, 100% { transform: translate3d(0, 0, 0); }
-          50% { transform: translate3d(0, -15px, 0); }
-        }
-        @keyframes scroll-horizontal {
-          0% { transform: translate3d(-100%, 0, 0); }
-          100% { transform: translate3d(100%, 0, 0); }
-        }
-        .animate-twinkle {
-          animation: twinkle 4s ease-in-out infinite;
-        }
-        .animate-float-simple {
-          animation: float-simple 5s ease-in-out infinite;
-        }
-        .animate-scroll-horizontal {
-          animation: scroll-horizontal linear infinite;
-        }
-        
-        /* Performance optimizations */
-        .will-change-scroll {
-          will-change: scroll-position;
-        }
-        .will-change-transform {
-          will-change: transform;
-        }
-        .will-change-opacity {
-          will-change: opacity;
-        }
-        
-        /* Card Grid Uniformity */
-        .achievements-grid {
-          grid-auto-rows: 1fr;
-        }
-        
-        .achievements-grid > div {
-          display: flex;
-          height: 100%;
-        }
-        
-        .achievements-grid > div > div {
-          flex: 1;
-        }
-      `}</style>
     </div>
   );
 };

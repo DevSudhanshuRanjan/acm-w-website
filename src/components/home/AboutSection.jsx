@@ -238,7 +238,7 @@ const AboutSection = () => {
                     decoding="async"
                     width="640"
                     height="480"
-                    fetchpriority="high"
+                    fetchPriority="high"
                   />
                   <img 
                     src={groupImageGhibli}
@@ -324,34 +324,6 @@ const AboutSection = () => {
           </div>
         </AnimatedText>
       </div>
-
-      <style jsx>{`
-        @keyframes float-gentle {
-          0%, 100% { transform: translate3d(0, 0, 0); }
-          50% { transform: translate3d(0, -10px, 0); }
-        }
-        @keyframes slide-horizontal {
-          0% { transform: translate3d(-100%, 0, 0); }
-          100% { transform: translate3d(100%, 0, 0); }
-        }
-        .animate-float-gentle {
-          animation: float-gentle 5s ease-in-out infinite;
-        }
-        .animate-slide-horizontal {
-          animation: slide-horizontal linear infinite;
-        }
-        
-        /* Performance optimizations */
-        .will-change-scroll {
-          will-change: scroll-position;
-        }
-        .will-change-transform {
-          will-change: transform;
-        }
-        .will-change-opacity {
-          will-change: opacity;
-        }
-      `}</style>
     </div>
   );
 };

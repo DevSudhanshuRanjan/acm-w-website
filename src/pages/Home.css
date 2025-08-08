@@ -91,14 +91,52 @@
     background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Mobile responsive fixes */
+/* Mobile responsive fixes and scroll optimizations */
 @media (max-width: 768px) {
     .nbutton {
         min-width: 280px;
         padding: 14px 20px;
         text-align: center;
     }
+    
+    /* Optimize scrolling performance on mobile */
+    * {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+    
+    /* Reduce animation complexity during scroll */
+    body.scrolling .floating-particles .particle {
+        animation-play-state: paused;
+    }
+    
+    body.scrolling [class*="animate-"] {
+        animation-play-state: paused;
+    }
+    
+    /* Prevent layout shifts */
+    .initiative-card, .achievement-card {
+        contain: layout style paint;
+        height: auto;
+        min-height: 200px;
+    }
+    
+    /* Optimize intersection observers */
+    [data-section] {
+        scroll-margin-top: 100px;
+        contain: layout style;
+    }
+}
 
+/* iOS specific optimizations */
+@supports (-webkit-touch-callout: none) {
+    .home-container {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Additional mobile optimizations */
+@media (max-width: 768px) {
     .initiative-card {
         margin-bottom: 1rem;
     }
