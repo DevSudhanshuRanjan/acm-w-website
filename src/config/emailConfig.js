@@ -9,11 +9,11 @@
 // 7. For production, use environment variables (see .env.example)
 
 export const emailConfig = {
-  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || 'your_service_id',
-  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'your_template_id',
-  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'your_public_key',
-  targetEmail: import.meta.env.VITE_TARGET_EMAIL || 'info.upesacm@gmail.com',
-  
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_68tm4ry',
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_f0xhqx8',
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'Vo2RU2dmVW_TsqnVv',
+  targetEmail: import.meta.env.VITE_TARGET_EMAIL || 'mayankkumar270607@gmail.com',
+
   // Email template should include these variables:
   // {{from_name}} - sender's name
   // {{from_email}} - sender's email
