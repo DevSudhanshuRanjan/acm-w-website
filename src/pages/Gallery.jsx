@@ -1,176 +1,117 @@
-import React from "react";
-import FluidGlass from "../components/FluidGlass";
+import React, { Suspense, lazy, useState, useEffect, useMemo } from "react";
+import "./Gallery.css";
 import img from "../assets/img/gallery/gallery.js";
-import BlurText from "../components/BlurText";
-import { X } from 'lucide-react';
-import {
-  MorphingDialog,
-  MorphingDialogTrigger,
-  MorphingDialogContainer,
-  MorphingDialogContent,
-  MorphingDialogImage,
-  MorphingDialogClose,
-} from "../components/morphing-dialog";
 
-// image items for Prodigy
-const prodigy = [
-  { id: "1", img: img.prodigy1, alt: "Prodigy Event 1" },
-  { id: "2", img: img.prodigy2, alt: "Prodigy Event 2" },
-  { id: "3", img: img.prodigy3, alt: "Prodigy Event 3" },
-  { id: "4", img: img.prodigy4, alt: "Prodigy Event 4" },
-  { id: "5", img: img.prodigy5, alt: "Prodigy Event 5" },
-  { id: "6", img: img.prodigy6, alt: "Prodigy Event 6" },
-  { id: "7", img: img.prodigy7, alt: "Prodigy Event 7" },
-  { id: "8", img: img.prodigy8, alt: "Prodigy Event 8" },
-  { id: "9", img: img.prodigy9, alt: "Prodigy Event 9" },
-  { id: "10", img: img.prodigy10, alt: "Prodigy Event 10" },
-];
+// Lazy load components for better performance
+const GalleryHero = lazy(() => import("../components/gallery/GalleryHero"));
+const GalleryMasonry = lazy(() => import("../components/gallery/GalleryMasonry"));
+const GalleryLoadingSkeleton = lazy(() => import("../components/gallery/GalleryLoadingSkeleton"));
 
-// image items for Hour of Code
-const hourOfCode = [
-  { id: "1", img: img.hour_of_code1, alt: "Hour of Code Event 1" },
-  { id: "2", img: img.hour_of_code2, alt: "Hour of Code Event 2" },
-  { id: "3", img: img.hour_of_code3, alt: "Hour of Code Event 3" },
-  { id: "4", img: img.hour_of_code4, alt: "Hour of Code Event 4" },
-  { id: "5", img: img.hour_of_code5, alt: "Hour of Code Event 5" },
-  { id: "6", img: img.hour_of_code6, alt: "Hour of Code Event 6" },
-];
+// Enhanced gallery data with categories and metadata
+const galleryData = {
+  featured: [
+    { id: "featured-1", img: img.prodigy1, alt: "Prodigy 24 - Opening Ceremony", event: "Prodigy 24", category: "Events", tags: ["featured", "prodigy", "ceremony"] },
+    { id: "featured-2", img: img.hour_of_code1, alt: "Hour of Code - Learning Session", event: "Hour of Code", category: "Workshops", tags: ["featured", "education", "coding"] },
+    { id: "featured-3", img: img.shrelocked1, alt: "Shrelocked - Mystery Challenge", event: "Shrelocked", category: "Competitions", tags: ["featured", "challenge", "mystery"] },
+    { id: "featured-4", img: img.prodigy5, alt: "Prodigy 24 - Networking Session", event: "Prodigy 24", category: "Events", tags: ["featured", "networking", "collaboration"] },
+  ],
+  events: [
+    { id: "prodigy-1", img: img.prodigy1, alt: "Prodigy 24 - Opening Ceremony", event: "Prodigy 24", category: "Events", tags: ["prodigy", "ceremony", "innovation"] },
+    { id: "prodigy-2", img: img.prodigy2, alt: "Prodigy 24 - Technical Competitions", event: "Prodigy 24", category: "Events", tags: ["prodigy", "competition", "technical"] },
+    { id: "prodigy-3", img: img.prodigy3, alt: "Prodigy 24 - Team Collaborations", event: "Prodigy 24", category: "Events", tags: ["prodigy", "teamwork", "collaboration"] },
+    { id: "prodigy-4", img: img.prodigy4, alt: "Prodigy 24 - Innovation Showcase", event: "Prodigy 24", category: "Events", tags: ["prodigy", "innovation", "showcase"] },
+    { id: "prodigy-5", img: img.prodigy5, alt: "Prodigy 24 - Networking Session", event: "Prodigy 24", category: "Events", tags: ["prodigy", "networking", "community"] },
+    { id: "prodigy-6", img: img.prodigy6, alt: "Prodigy 24 - Awards Ceremony", event: "Prodigy 24", category: "Events", tags: ["prodigy", "awards", "achievement"] },
+    { id: "prodigy-7", img: img.prodigy7, alt: "Prodigy 24 - Workshop Sessions", event: "Prodigy 24", category: "Events", tags: ["prodigy", "workshop", "learning"] },
+    { id: "prodigy-8", img: img.prodigy8, alt: "Prodigy 24 - Tech Talks", event: "Prodigy 24", category: "Events", tags: ["prodigy", "talks", "technology"] },
+    { id: "prodigy-9", img: img.prodigy9, alt: "Prodigy 24 - Group Activities", event: "Prodigy 24", category: "Events", tags: ["prodigy", "activities", "group"] },
+    { id: "prodigy-10", img: img.prodigy10, alt: "Prodigy 24 - Closing Moments", event: "Prodigy 24", category: "Events", tags: ["prodigy", "closing", "celebration"] },
+    { id: "ttr-1", img: img.tech_titan_relay1, alt: "Tech Titan Relay - Competition Day", event: "Tech Titan Relay", category: "Events", tags: ["relay", "competition", "challenge"] },
+    { id: "ttr-2", img: img.tech_titan_relay2, alt: "Tech Titan Relay - Team Challenges", event: "Tech Titan Relay", category: "Events", tags: ["relay", "teamwork", "technical"] },
+    { id: "ttr-3", img: img.tech_titan_relay3, alt: "Tech Titan Relay - Final Showdown", event: "Tech Titan Relay", category: "Events", tags: ["relay", "finale", "victory"] },
+  ],
+  workshops: [
+    { id: "hoc-1", img: img.hour_of_code1, alt: "Hour of Code - Learning Session", event: "Hour of Code", category: "Workshops", tags: ["coding", "education", "learning"] },
+    { id: "hoc-2", img: img.hour_of_code2, alt: "Hour of Code - Coding Workshop", event: "Hour of Code", category: "Workshops", tags: ["coding", "workshop", "hands-on"] },
+    { id: "hoc-3", img: img.hour_of_code3, alt: "Hour of Code - Student Engagement", event: "Hour of Code", category: "Workshops", tags: ["coding", "students", "engagement"] },
+    { id: "hoc-4", img: img.hour_of_code4, alt: "Hour of Code - Mentorship Program", event: "Hour of Code", category: "Workshops", tags: ["coding", "mentorship", "guidance"] },
+    { id: "hoc-5", img: img.hour_of_code5, alt: "Hour of Code - Collaborative Coding", event: "Hour of Code", category: "Workshops", tags: ["coding", "collaboration", "teamwork"] },
+    { id: "hoc-6", img: img.hour_of_code6, alt: "Hour of Code - Achievement Celebration", event: "Hour of Code", category: "Workshops", tags: ["coding", "achievement", "success"] },
+    { id: "cat-1", img: img.code_any_time1, alt: "Code Any Time - 24/7 Learning", event: "Code Any Time", category: "Workshops", tags: ["coding", "flexible", "continuous"] },
+    { id: "cat-2", img: img.code_any_time2, alt: "Code Any Time - Flexible Sessions", event: "Code Any Time", category: "Workshops", tags: ["coding", "flexible", "sessions"] },
+    { id: "cat-3", img: img.code_any_time3, alt: "Code Any Time - Community Support", event: "Code Any Time", category: "Workshops", tags: ["coding", "community", "support"] },
+  ],
+  competitions: [
+    { id: "shr-1", img: img.shrelocked1, alt: "Shrelocked - Mystery Challenge", event: "Shrelocked", category: "Competitions", tags: ["mystery", "challenge", "problem-solving"] },
+    { id: "shr-2", img: img.shrelocked2, alt: "Shrelocked - Problem Solving", event: "Shrelocked", category: "Competitions", tags: ["mystery", "problems", "analytical"] },
+    { id: "shr-3", img: img.shrelocked3, alt: "Shrelocked - Team Strategy", event: "Shrelocked", category: "Competitions", tags: ["mystery", "strategy", "teamwork"] },
+    { id: "shr-4", img: img.shrelocked4, alt: "Shrelocked - Investigation Mode", event: "Shrelocked", category: "Competitions", tags: ["mystery", "investigation", "detective"] },
+    { id: "shr-5", img: img.shrelocked5, alt: "Shrelocked - Clue Discovery", event: "Shrelocked", category: "Competitions", tags: ["mystery", "clues", "discovery"] },
+    { id: "shr-6", img: img.shrelocked6, alt: "Shrelocked - Victory Moments", event: "Shrelocked", category: "Competitions", tags: ["mystery", "victory", "achievement"] },
+  ]
+};
 
-const Gallery = () => {
+// Performance-optimized loading fallback component
+const GalleryFallback = React.memo(() => (
+  <div className="w-full h-screen flex items-center justify-center bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000]">
+    <div className="text-center">
+      <div className="w-16 h-16 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin mx-auto mb-4"></div>
+      <p className="text-white/60 text-lg font-medium" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
+        Loading Gallery...
+      </p>
+    </div>
+  </div>
+));
+
+GalleryFallback.displayName = 'GalleryFallback';
+
+// Performance-optimized Gallery component
+const Gallery = React.memo(() => {
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    // Use RAF for smooth loading animation
+    requestAnimationFrame(() => {
+      setIsLoaded(true);
+    });
+  }, []);
+
+  // Memoize the combined gallery images to prevent unnecessary recalculations
+  const allImages = useMemo(() => [
+    ...galleryData.featured,
+    ...galleryData.events,
+    ...galleryData.workshops,
+    ...galleryData.competitions
+  ], []);
+
   return (
-    <div className="w-full min-h-screen bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] text-white" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
-      {/* gallery-text-gridmotion container start */}
-      <div className="h-[30vh] sm:h-[50vh] relative overflow-hidden">
-        <div className="h-[30vh] sm:h-[50vh] relative overflow-hidden">
-          <img
-            src={img.shrelocked1}
-            className="w-full h-full object-cover"
-            alt=""
+    <div 
+      className={`gallery-container w-full min-h-screen bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] text-white transition-opacity duration-1000 will-change-opacity ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+      style={{ 
+        fontFamily: 'Figtree, system-ui, -apple-system, sans-serif',
+        transform: 'translateZ(0)', // GPU acceleration
+        contentVisibility: 'auto'
+      }}
+    >
+      {/* Performance-optimized Gallery Hero Section */}
+      <Suspense fallback={<GalleryFallback />}>
+        <GalleryHero />
+      </Suspense>
+
+      {/* Performance-optimized Single Continuous Gallery */}
+      <div id="gallery-content" className="relative">
+        <Suspense fallback={<GalleryLoadingSkeleton />}>
+          <GalleryMasonry 
+            images={allImages}
+            title="Our Gallery"
+            category="all"
           />
-        </div>
-        <div className="absolute inset-0 flex items-center justify-center z-10 backdrop-blur-sm">
-          <FluidGlass
-            mode="lens"
-            lensProps={{
-              scale: 0.25,
-              ior: 1.15,
-              thickness: 5,
-              chromaticAberration: 0.1,
-              anisotropy: 0.01,
-            }}
-          />
-        </div>
+        </Suspense>
       </div>
-      {/* gallery-text-gridmotion container end */}
-
-      {/* Prodigy section start */}
-      <div className="prodigy-section-start w-full">
-        <div className="prodigy-text-container h-[30vh] sm:h-[50vh] flex justify-center items-center bg-gradient-to-br from-[#1a0033]/80 via-[#0d1b2a]/80 to-[#000000]/80">
-          <BlurText
-            text="Prodigy 24"
-            delay={150}
-            animateBy="words"
-            direction="top"
-            className="text-5xl sm:text-8xl mt-8 font-bold text-[#9a82f3]"
-            style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}
-          />
-        </div>
-        
-        {/* Prodigy Images with Morphing Dialog */}
-        <div className="prodigy-image-container w-full bg-gradient-to-br from-purple-600/30 via-[#9a82f3]/40 to-pink-600/30 p-4 sm:p-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-6">
-            {prodigy.map((item, index) => (
-              <MorphingDialog key={item.id}>
-                <MorphingDialogTrigger className="group relative overflow-hidden rounded-xl bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-200 hover:scale-105 hover:shadow-2xl">
-                  <div className="aspect-[4/5] overflow-hidden rounded-xl">
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-                </MorphingDialogTrigger>
-
-                <MorphingDialogContainer>
-                  <MorphingDialogContent className="bg-transparent">
-                    <div className="relative">
-                      <MorphingDialogImage
-                        src={item.img}
-                        alt={item.alt}
-                        className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl"
-                      />
-                      <MorphingDialogClose className="absolute -top-4 -right-4 w-12 h-12 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-gray-800 hover:text-gray-900 shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-150">
-                        <X size={20} />
-                      </MorphingDialogClose>
-                    </div>
-                  </MorphingDialogContent>
-                </MorphingDialogContainer>
-              </MorphingDialog>
-            ))}
-          </div>
-        </div>
-      </div>
-      {/* Prodigy section end */}
-
-      {/* Hour of Code section start */}
-      <div className="Hour-of-Code-section-start w-full">
-        <div className="Hour-of-Code-text-container h-[30vh] sm:h-[50vh] flex justify-center items-center bg-gradient-to-br from-[#1a0033]/80 via-[#0d1b2a]/80 to-[#000000]/80">
-          <BlurText
-            text="Hour of Code"
-            delay={150}
-            animateBy="words"
-            direction="top"
-            className="text-5xl sm:text-8xl mt-8 font-bold text-[#9a82f3]"
-            style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}
-          />
-        </div>
-        
-        {/* Hour of Code Images with Morphing Dialog */}
-        <div className="Hour-of-Code-image-container w-full bg-gradient-to-br from-purple-600/30 via-[#9a82f3]/40 to-pink-600/30 p-4 sm:p-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
-            {hourOfCode.map((item, index) => (
-              <MorphingDialog key={item.id}>
-                <MorphingDialogTrigger className="group relative overflow-hidden rounded-2xl bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl">
-                  <div className="aspect-[16/10] overflow-hidden rounded-2xl">
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105 group-hover:brightness-110"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="text-white font-medium text-sm sm:text-base opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-200">
-                      {item.alt}
-                    </div>
-                  </div>
-                </MorphingDialogTrigger>
-
-                <MorphingDialogContainer>
-                  <MorphingDialogContent className="bg-transparent">
-                    <div className="relative">
-                      <MorphingDialogImage
-                        src={item.img}
-                        alt={item.alt}
-                        className="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl"
-                      />
-                      <MorphingDialogClose className="absolute -top-4 -right-4 w-12 h-12 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-gray-800 hover:text-gray-900 shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-150">
-                        <X size={20} />
-                      </MorphingDialogClose>
-                    </div>
-                  </MorphingDialogContent>
-                </MorphingDialogContainer>
-              </MorphingDialog>
-            ))}
-          </div>
-        </div>
-      </div>
-      {/* Hour of Code section end */}
     </div>
   );
-};
+});
+
+Gallery.displayName = 'Gallery';
 
 export default Gallery;

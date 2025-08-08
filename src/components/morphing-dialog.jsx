@@ -1,5 +1,3 @@
-// Create this file: src/components/morphing-dialog.jsx
-
 import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
 
 const MorphingDialogContext = createContext();
@@ -7,17 +5,33 @@ const MorphingDialogContext = createContext();
 export const MorphingDialog = ({ children, transition = { duration: 0.3, ease: 'ease-in-out' } }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [triggerRect, setTriggerRect] = useState(null);
+  const [scrollPosition, setScrollPosition] = useState(0);
   const triggerRef = useRef(null);
 
   const openDialog = (rect) => {
+    // Store current scroll position
+    setScrollPosition(window.pageYOffset || document.documentElement.scrollTop);
     setTriggerRect(rect);
     setIsOpen(true);
+    
+    // Prevent body scroll and maintain position
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollPosition}px`;
+    document.body.style.width = '100%';
     document.body.style.overflow = 'hidden';
   };
 
   const closeDialog = () => {
     setIsOpen(false);
+    
+    // Restore body scroll and position
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
     document.body.style.overflow = '';
+    
+    // Restore scroll position
+    window.scrollTo(0, scrollPosition);
   };
 
   return (
@@ -28,7 +42,8 @@ export const MorphingDialog = ({ children, transition = { duration: 0.3, ease: '
         closeDialog, 
         triggerRect, 
         triggerRef,
-        transition 
+        transition,
+        scrollPosition
       }}
     >
       {children}
@@ -60,21 +75,49 @@ export const MorphingDialogTrigger = ({ children, className = "" }) => {
 export const MorphingDialogContainer = ({ children }) => {
   const { isOpen, closeDialog } = useContext(MorphingDialogContext);
 
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        closeDialog();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener('keydown', handleEscape);
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isOpen, closeDialog]);
+
   if (!isOpen) return null;
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        animation: 'fadeIn 0.3s ease-in-out'
+        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        backdropFilter: 'blur(8px)',
+        animation: 'fadeIn 0.3s ease-in-out',
+        top: 0,
+        left: 0,
+        width: '100vw',
+        height: '100vh',
+        position: 'fixed'
       }}
       onClick={closeDialog}
     >
       <style>{`
         @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
+          from { 
+            opacity: 0; 
+            backdrop-filter: blur(0px);
+          }
+          to { 
+            opacity: 1; 
+            backdrop-filter: blur(8px);
+          }
         }
         @keyframes morphIn {
           from { 
@@ -103,7 +146,7 @@ export const MorphingDialogContainer = ({ children }) => {
 };
 
 export const MorphingDialogContent = ({ children, className = "" }) => {
-  const { triggerRect, transition } = useContext(MorphingDialogContext);
+  const { triggerRect, transition, scrollPosition } = useContext(MorphingDialogContext);
   const contentRef = useRef(null);
 
   useEffect(() => {
@@ -112,21 +155,33 @@ export const MorphingDialogContent = ({ children, className = "" }) => {
       const windowWidth = window.innerWidth;
       const windowHeight = window.innerHeight;
       
-      // Calculate the offset from center
-      const startX = triggerRect.left + triggerRect.width / 2 - windowWidth / 2;
-      const startY = triggerRect.top + triggerRect.height / 2 - windowHeight / 2;
+      // Calculate the offset from center of viewport (not considering scroll)
+      const viewportCenterX = windowWidth / 2;
+      const viewportCenterY = windowHeight / 2;
+      
+      // Adjust trigger position relative to viewport (not document)
+      const triggerCenterX = triggerRect.left + triggerRect.width / 2;
+      const triggerCenterY = triggerRect.top + triggerRect.height / 2;
+      
+      const startX = triggerCenterX - viewportCenterX;
+      const startY = triggerCenterY - viewportCenterY;
       
       content.style.setProperty('--start-x', `${startX}px`);
       content.style.setProperty('--start-y', `${startY}px`);
       content.style.animation = `morphIn ${transition.duration}s ${transition.ease}`;
     }
-  }, [triggerRect, transition]);
+  }, [triggerRect, transition, scrollPosition]);
 
   return (
     <div 
       ref={contentRef}
-      className={`relative max-w-[95vw] max-h-[95vh] ${className}`}
+      className={`relative max-w-[90vw] max-h-[90vh] flex items-center justify-center ${className}`}
       onClick={(e) => e.stopPropagation()}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}
     >
       {children}
     </div>
@@ -138,8 +193,14 @@ export const MorphingDialogImage = ({ src, alt, className = "", style = {} }) =>
     <img 
       src={src} 
       alt={alt} 
-      className={className}
-      style={style}
+      className={`max-w-full max-h-full object-contain ${className}`}
+      style={{
+        maxWidth: '90vw',
+        maxHeight: '90vh',
+        width: 'auto',
+        height: 'auto',
+        ...style
+      }}
       draggable={false}
     />
   );
@@ -172,8 +233,11 @@ export const MorphingDialogClose = ({
       }`}
       onClick={closeDialog}
       style={{
-        transform: isVisible ? 'scale(1)' : 'scale(0.8)'
+        transform: isVisible ? 'scale(1)' : 'scale(0.8)',
+        position: 'absolute',
+        zIndex: 60
       }}
+      aria-label="Close dialog"
     >
       {children}
     </button>
