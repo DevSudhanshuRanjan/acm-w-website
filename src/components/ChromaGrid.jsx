@@ -88,11 +88,12 @@ const ChromaGrid = ({
       ref={rootRef}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className={`relative w-full h-full flex flex-wrap justify-center items-start${className}`}
+      className={`relative w-full min-h-[70vh] flex flex-wrap justify-center items-start gap-4 p-4 ${className}`}
       style={{
         "--r": `${radius}px`,
         "--x": "50%",
         "--y": "50%",
+        contain: 'layout style paint',
       }}
     >
       {data.map((c, i) => (
@@ -100,11 +101,12 @@ const ChromaGrid = ({
           key={i}
           onMouseMove={handleCardMove}
           // onClick={() => handleCardClick(c.url)}
-          className="group relative flex flex-col w-[300px] rounded-[20px] overflow-hidden border-2 border-transparent transition-colors duration-300 cursor-pointer m-5"
+          className="group relative flex flex-col w-full max-w-[300px] min-w-[280px] rounded-[20px] overflow-hidden border-2 border-transparent transition-colors duration-300 cursor-pointer m-2 md:m-5"
           style={{
             "--card-border": c.borderColor || "transparent",
             background: c.gradient,
             "--spotlight-color": "rgba(255,255,255,0.3)",
+            contain: 'layout style paint',
           }}
         >
           <div
@@ -121,9 +123,10 @@ const ChromaGrid = ({
                 alt={c.title}
                 width={280}
                 height={300}
-                className="w-full h-full"
-                priority={i < 6} // Load first 6 images with priority
+                className="w-full h-full object-cover"
+                priority={i < 6} // First 6 images get priority loading
                 placeholder="blur"
+                sizes="(max-width: 768px) 100vw, 300px"
               />
             </div>
           </div>
@@ -164,15 +167,15 @@ const ChromaGrid = ({
       ))}
       <div
         ref={fadeRef}
-        className="none md:absolute inset-0 pointer-events-none duration-[0ms] z-40"
+        className="hidden md:absolute inset-0 pointer-events-none duration-[0ms] z-40"
         style={{
           backdropFilter: "grayscale(1) brightness(0.78)",
           WebkitBackdropFilter: "grayscale(1) brightness(0.78)",
           background: "rgba(0,0,0,0.001)",
           maskImage:
-            "radial-gradient(circle var(--r) at var(--x) var(--y),white 0%,white 15%,rgba(255,255,255,0.90)30%,rgba(255,255,255,0.78)45%,rgba(255,255,255,0.65)60%,rgba(255,255,255,0.50)75%,rgba(255,255,255,0.32)88%,transparent 100%)",
+            "radial-gradient(circle var(--r) at var(--x) var(--y), white 0%, white 15%, rgba(255,255,255,0.90) 30%, rgba(255,255,255,0.78) 45%, rgba(255,255,255,0.65) 60%, rgba(255,255,255,0.50) 75%, rgba(255,255,255,0.32) 88%, transparent 100%)",
           WebkitMaskImage:
-            "radial-gradient(circle var(--r) at var(--x) var(--y),white 0%,white 15%,rgba(255,255,255,0.90)30%,rgba(255,255,255,0.78)45%,rgba(255,255,255,0.65)60%,rgba(255,255,255,0.50)75%,rgba(255,255,255,0.32)88%,transparent 100%)",
+            "radial-gradient(circle var(--r) at var(--x) var(--y), white 0%, white 15%, rgba(255,255,255,0.90) 30%, rgba(255,255,255,0.78) 45%, rgba(255,255,255,0.65) 60%, rgba(255,255,255,0.50) 75%, rgba(255,255,255,0.32) 88%, transparent 100%)",
           opacity: 1,
         }}
       />

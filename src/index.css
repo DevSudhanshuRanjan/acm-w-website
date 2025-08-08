@@ -49,6 +49,162 @@ button, input, textarea, select {
     height: 5px;
 }
 
+/* Universal Hero Background Animations */
+@keyframes float-slow {
+    0%, 100% { 
+        transform: translateY(0px) scale(1) rotate(0deg); 
+        opacity: 0.6;
+    }
+    33% { 
+        transform: translateY(-30px) scale(1.1) rotate(120deg); 
+        opacity: 0.8;
+    }
+    66% { 
+        transform: translateY(20px) scale(0.9) rotate(240deg); 
+        opacity: 0.4;
+    }
+}
+
+@keyframes grid-float {
+    0%, 100% { 
+        transform: translateX(0px) translateY(0px); 
+        opacity: 0.1;
+    }
+    50% { 
+        transform: translateX(10px) translateY(-5px); 
+        opacity: 0.3;
+    }
+}
+
+@keyframes drift-slow {
+    0%, 100% { 
+        transform: translate(0px, 0px) rotate(0deg); 
+        opacity: 0.4;
+    }
+    25% { 
+        transform: translate(15px, -20px) rotate(90deg); 
+        opacity: 0.7;
+    }
+    50% { 
+        transform: translate(-10px, -40px) rotate(180deg); 
+        opacity: 0.5;
+    }
+    75% { 
+        transform: translate(-25px, -10px) rotate(270deg); 
+        opacity: 0.6;
+    }
+}
+
+@keyframes constellation-drift {
+    0%, 100% { 
+        transform: rotate(0deg) scale(1); 
+        opacity: 0.3;
+    }
+    50% { 
+        transform: rotate(1deg) scale(1.02); 
+        opacity: 0.5;
+    }
+}
+
+@keyframes emoji-float {
+    0%, 100% { 
+        transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); 
+        opacity: 0.3;
+    }
+    25% { 
+        transform: translateY(-30px) translateX(10px) rotate(5deg) scale(1.1); 
+        opacity: 0.6;
+    }
+    50% { 
+        transform: translateY(-60px) translateX(-5px) rotate(-3deg) scale(0.9); 
+        opacity: 0.4;
+    }
+    75% { 
+        transform: translateY(-40px) translateX(15px) rotate(7deg) scale(1.05); 
+        opacity: 0.5;
+    }
+}
+
+/* Animation utility classes */
+.animate-float-slow {
+    animation: float-slow var(--animation-duration, 8s) ease-in-out infinite;
+}
+
+.animate-drift-slow {
+    animation: drift-slow var(--animation-duration, 25s) ease-in-out infinite;
+}
+
+.animate-constellation-drift {
+    animation: constellation-drift 40s ease-in-out infinite;
+}
+
+.animate-emoji-float {
+    animation: emoji-float var(--animation-duration, 30s) ease-in-out infinite;
+}
+
+/* Performance optimizations */
+.universal-hero-bg * {
+    will-change: transform, opacity;
+}
+
+/* GPU acceleration for all animated elements */
+.universal-hero-bg > * {
+    transform: translateZ(0);
+}
+
+/* Hero Section Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg) translateZ(0); }
+    50% { transform: translateY(-20px) rotate(180deg) translateZ(0); }
+}
+
+@keyframes slide-up {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px) translateZ(0); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) translateZ(0); 
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-slide-up {
+    animation: slide-up 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+/* Mobile optimizations - reduce animations on smaller screens */
+@media (max-width: 768px) {
+    .animate-drift-slow {
+        animation-duration: 35s;
+    }
+    .animate-constellation-drift {
+        animation-duration: 50s;
+    }
+    .animate-emoji-float {
+        animation-duration: 40s;
+    }
+    /* Reduce particle count and opacity on mobile */
+    .universal-hero-bg canvas {
+        opacity: 0.7;
+    }
+}
+
+@media (max-width: 480px) {
+    .animate-drift-slow {
+        animation-duration: 45s;
+    }
+    /* Further reduce effects on very small screens */
+    .universal-hero-bg canvas {
+        opacity: 0.5;
+    }
+}
+
 /* Custom animations for Contact page */
 @keyframes fadeIn {
     from {
@@ -96,6 +252,34 @@ button, input, textarea, select {
     100% {
         transform: scale(4);
         opacity: 0;
+    }
+}
+
+/* Prevent scroll jank */
+* {
+    scroll-behavior: smooth;
+}
+
+/* Optimized scroll container */
+.team-page-container {
+    scroll-snap-type: y proximity;
+    scroll-padding: 2rem;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    
+    .team-page-container {
+        scroll-snap-type: none;
+    }
+    
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 
@@ -158,5 +342,124 @@ html {
 
 .transform-3d {
     transform-style: preserve-3d;
+}
+
+/* Team page specific styles */
+.team-page-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    overflow-x: hidden; /* Only hide horizontal overflow */
+    scroll-snap-align: start;
+}
+
+.team-sections-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.section-start {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 2rem 0;
+    scroll-snap-align: start;
+    contain: layout style paint;
+    scroll-margin-top: 2rem; /* Prevent section skipping */
+}
+
+.cards-container {
+    position: relative;
+    width: 100%;
+    padding: 2rem 1rem;
+    min-height: 70vh;
+}
+
+/* Prevent text re-animation */
+.section-text h2 {
+    will-change: auto; /* Remove will-change after animation */
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .section-start {
+        min-height: auto;
+        padding: 1rem 0;
+        scroll-margin-top: 1rem;
+    }
+    
+    .cards-container {
+        padding: 1rem 0.5rem;
+        min-height: 50vh;
+    }
+    
+    .hero-section {
+        min-height: 100vh;
+    }
+}
+
+/* Prevent scroll bounce on iOS */
+body {
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Smooth scrolling with proper timing */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+}
+
+/* Fix for viewport units on mobile */
+.min-h-screen {
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+}
+
+/* Prevent scroll jank during animations */
+.team-page-container * {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Optimize images for faster loading */
+img {
+    content-visibility: auto;
+    contain-intrinsic-size: 300px 300px;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Force GPU acceleration for images */
+img, .optimized-image {
+    transform: translate3d(0, 0, 0);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+}
+
+/* Optimize image containers */
+.image-container {
+    contain: layout style paint;
+    content-visibility: auto;
+}
+
+/* Prevent layout shift during image loading */
+.image-placeholder {
+    background-color: #374151;
+    background-image: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
 }
 

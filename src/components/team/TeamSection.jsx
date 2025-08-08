@@ -1,27 +1,29 @@
-import React, { forwardRef } from "react";
-import SplitText from "../SplitText";
+import React, { forwardRef, useState, useEffect } from "react";
 import ChromaGrid from "../ChromaGrid";
 
 const TeamSection = forwardRef(({ title, items, className = "" }, ref) => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    // Simple delayed visibility instead of complex animation
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div ref={ref} className={`section-start bg-gradient-to-br from-[#0a0015] via-[#1a0033] to-[#000000] ${className}`} style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
-      <div className="section-text w-full flex items-center justify-center h-[20vh]">
-        <SplitText
-          text={title}
-          className="text-white text-4xl md:text-6xl font-semibold"
+      <div className="section-text w-full flex items-center justify-center h-[15vh] md:h-[20vh] py-8">
+        <h2 
+          className={`text-white text-3xl md:text-4xl lg:text-6xl font-semibold text-center px-4 transition-opacity duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
           style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}
-          delay={100}
-          duration={0.6}
-          ease="power3.out"
-          splitType="chars"
-          from={{ opacity: 0, y: 40 }}
-          to={{ opacity: 1, y: 0 }}
-          threshold={0.1}
-          rootMargin="-100px"
-          textAlign="center"
-        />
+        >
+          {title}
+        </h2>
       </div>
-      <div className="cards-container">
+      <div className="cards-container min-h-[70vh]">
         <div className="h-full relative">
           <ChromaGrid
             items={items}

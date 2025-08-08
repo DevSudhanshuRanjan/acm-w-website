@@ -1,16 +1,39 @@
-// Image optimization utilities
+/**
+ * Image optimization utilities for the ACM-W website
+ * Handles lazy loading, responsive images, and performance optimization
+ */
 
 /**
- * Preload critical images for better performance
+ * Preload critical images with modern techniques
  * @param {string[]} imageSrcs - Array of image URLs to preload
+ * @param {object} options - Preload options
  */
-export const preloadImages = (imageSrcs) => {
+export const preloadImages = (imageSrcs, options = {}) => {
+  const { 
+    priority = false,
+    sizes = '(max-width: 768px) 100vw, 50vw',
+    onLoad = () => {},
+    onError = () => {}
+  } = options;
+
   imageSrcs.forEach((src) => {
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.href = src;
-    link.as = 'image';
-    document.head.appendChild(link);
+    if (!src || src.trim() === '') return;
+
+    // Use Image() for preloading to avoid "not used" warnings
+    const img = new Image();
+    img.onload = onLoad;
+    img.onerror = onError;
+    
+    // Set loading strategy based on priority
+    if (priority) {
+      img.loading = 'eager';
+      img.fetchPriority = 'high';
+    } else {
+      img.loading = 'lazy';
+      img.fetchPriority = 'auto';
+    }
+    
+    img.src = src;
   });
 };
 

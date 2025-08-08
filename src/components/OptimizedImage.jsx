@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { createImagePlaceholder } from '../utils/imageOptimization';
 
 const OptimizedImage = ({ 
   src, 
@@ -9,18 +10,26 @@ const OptimizedImage = ({
   priority = false,
   placeholder = "blur",
   onLoad,
+  sizes = "(max-width: 768px) 100vw, 50vw",
   ...props 
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [isInView, setIsInView] = useState(false);
+  const [isInView, setIsInView] = useState(priority);
   const [hasError, setHasError] = useState(false);
+  const [imageSrc, setImageSrc] = useState('');
   const imgRef = useRef(null);
   const observerRef = useRef(null);
 
+  // Set image source
+  useEffect(() => {
+    if (src && src.trim() !== '') {
+      setImageSrc(src);
+    }
+  }, [src]);
+
   // Intersection Observer for lazy loading
   useEffect(() => {
-    if (priority) {
-      setIsInView(true);
+    if (priority || isInView) {
       return;
     }
 
@@ -32,8 +41,8 @@ const OptimizedImage = ({
         }
       },
       {
-        rootMargin: '50px', // Start loading 50px before the image enters viewport
-        threshold: 0.1,
+        rootMargin: '100px', // Increased for faster loading
+        threshold: 0.01, // Lower threshold for earlier trigger
       }
     );
 
@@ -47,7 +56,7 @@ const OptimizedImage = ({
         observerRef.current.unobserve(imgElement);
       }
     };
-  }, [priority]);
+  }, [priority, isInView]);
 
   const handleLoad = (e) => {
     setIsLoaded(true);
@@ -97,12 +106,14 @@ const OptimizedImage = ({
       )}
 
       {/* Actual image */}
-      {isInView && (
+      {isInView && imageSrc && imageSrc.trim() !== '' && (
         <img
-          src={src}
+          src={imageSrc}
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
+          fetchPriority={priority ? "high" : "auto"}
+          sizes={sizes}
           className={`w-full h-full transition-opacity duration-500 ${
             isLoaded ? 'opacity-100' : 'opacity-0'
           }`}

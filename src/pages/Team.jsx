@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import TeamHeroSection from "../components/team/TeamHeroSection";
 import TeamSection from "../components/team/TeamSection";
 import { boe, executives, office_bearers } from "../data/teamData";
@@ -8,33 +8,95 @@ import { preloadImages, getLoadingStrategy } from "../utils/imageOptimization";
 const Team = () => {
   const heroSectionRef = useRef(null);
   const boeSection = useRef(null);
+  const [isScrolling, setIsScrolling] = useState(false);
 
   // Preload critical images on component mount
   useEffect(() => {
     const loadingStrategy = getLoadingStrategy();
     
-    if (loadingStrategy.shouldPreload) {
-      // Preload first few BOE member images (they appear first)
-      const criticalImages = boe.slice(0, loadingStrategy.batchSize).map(member => member.image);
-      preloadImages(criticalImages);
-    }
+    // Preload all BOE images immediately (they're shown first)
+    const boeImages = boe.slice(0, 6).map(member => member.image);
+    preloadImages(boeImages, {
+      priority: true,
+      sizes: '(max-width: 768px) 100vw, 300px',
+      fetchPriority: 'high'
+    });
+
+    // Preload executives images with slight delay
+    setTimeout(() => {
+      const executiveImages = executives.slice(0, 4).map(member => member.image);
+      preloadImages(executiveImages, {
+        priority: false,
+        sizes: '(max-width: 768px) 100vw, 300px',
+        fetchPriority: 'auto'
+      });
+    }, 500);
+
+    // Preload office bearers images with more delay
+    setTimeout(() => {
+      const officeBearerImages = office_bearers.slice(0, 4).map(member => member.image);
+      preloadImages(officeBearerImages, {
+        priority: false,
+        sizes: '(max-width: 768px) 100vw, 300px',
+        fetchPriority: 'low'
+      });
+    }, 1000);
+
+  }, []);
+
+  // Debounced scroll handler to prevent infinite loops
+  useEffect(() => {
+    let scrollTimeout;
+    let lastScrollY = window.scrollY;
+    
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      // Only update if scroll position actually changed
+      if (Math.abs(currentScrollY - lastScrollY) > 10) {
+        setIsScrolling(true);
+        lastScrollY = currentScrollY;
+        
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          setIsScrolling(false);
+        }, 200);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(scrollTimeout);
+    };
   }, []);
 
   const scrollToBOE = () => {
-    boeSection.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
+    if (isScrolling) return; // Prevent scroll if already scrolling
+    
+    setIsScrolling(true);
+    
+    // Use requestAnimationFrame for smoother scrolling
+    requestAnimationFrame(() => {
+      boeSection.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
     });
+    
+    setTimeout(() => setIsScrolling(false), 1500);
   };
 
   return (
-    <div ref={heroSectionRef} className="hero-section overflow-hidden bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] min-h-screen text-white" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
+    <div className="team-page-container">
       {/* Hero Section */}
-      <TeamHeroSection onScrollToTeam={scrollToBOE} />
+      <div ref={heroSectionRef} className="hero-section bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] min-h-screen text-white" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
+        <TeamHeroSection onScrollToTeam={scrollToBOE} />
+      </div>
 
       {/* Team Sections */}
-      <div className="bg-gradient-to-br from-[#0a0015] via-[#1a0033] to-[#000000]">
-        <ViewportOptimizedSection fallbackHeight="600px">
+      <div className="team-sections-container bg-gradient-to-br from-[#0a0015] via-[#1a0033] to-[#000000]">
+        <ViewportOptimizedSection fallbackHeight="800px">
           <TeamSection 
             ref={boeSection}
             title="Board Of Executives" 
@@ -43,7 +105,7 @@ const Team = () => {
           />
         </ViewportOptimizedSection>
         
-        <ViewportOptimizedSection fallbackHeight="600px">
+        <ViewportOptimizedSection fallbackHeight="800px">
           <TeamSection 
             title="Executives" 
             items={executives} 
@@ -51,7 +113,7 @@ const Team = () => {
           />
         </ViewportOptimizedSection>
         
-        <ViewportOptimizedSection fallbackHeight="600px">
+        <ViewportOptimizedSection fallbackHeight="800px">
           <TeamSection 
             title="Office Bearers" 
             items={office_bearers} 

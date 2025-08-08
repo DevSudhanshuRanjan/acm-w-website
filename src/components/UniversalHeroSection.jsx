@@ -162,56 +162,6 @@ const UniversalHeroSection = React.memo(({
           </button>
         </div>
       )}
-
-      {/* Consistent animations */}
-      <style jsx>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg) translateZ(0); }
-          50% { transform: translateY(-20px) rotate(180deg) translateZ(0); }
-        }
-        
-        @keyframes slide-up {
-          from { 
-            opacity: 0; 
-            transform: translateY(30px) translateZ(0); 
-          }
-          to { 
-            opacity: 1; 
-            transform: translateY(0) translateZ(0); 
-          }
-        }
-        
-        .animate-float {
-          animation: float 6s ease-in-out infinite;
-        }
-        
-        .animate-slide-up {
-          animation: slide-up 0.8s ease-out forwards;
-          opacity: 0;
-        }
-        
-        /* Performance optimizations */
-        .will-change-transform {
-          will-change: transform, opacity;
-        }
-        
-        /* Responsive adjustments */
-        @media (max-width: 640px) {
-          .text-4xl { font-size: 2.25rem; }
-          .text-5xl { font-size: 3rem; }
-          .text-6xl { font-size: 3.5rem; }
-          .text-7xl { font-size: 4rem; }
-          .text-8xl { font-size: 4.5rem; }
-        }
-        
-        @media (max-width: 480px) {
-          .text-4xl { font-size: 2rem; }
-          .text-5xl { font-size: 2.5rem; }
-          .text-6xl { font-size: 3rem; }
-          .text-7xl { font-size: 3.5rem; }
-          .text-8xl { font-size: 4rem; }
-        }
-      `}</style>
     </div>
   );
 });

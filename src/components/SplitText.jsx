@@ -22,9 +22,11 @@ const SplitText = ({
   const ref = useRef(null);
   const animationCompletedRef = useRef(false);
   const scrollTriggerRef = useRef(null);
+  const hasAnimatedRef = useRef(false); // Prevent multiple animations
+  const splitTextInstanceRef = useRef(null);
 
   useEffect(() => {
-    if (typeof window === "undefined" || !ref.current || !text) return;
+    if (typeof window === "undefined" || !ref.current || !text || hasAnimatedRef.current) return;
 
     const el = ref.current;
     
@@ -83,13 +85,19 @@ const SplitText = ({
         start,
         toggleActions: "play none none none",
         once: true,
+        refreshPriority: -1, // Lower priority to prevent conflicts
+        fastScrollEnd: true, // Better performance during fast scrolling
         onToggle: (self) => {
           scrollTriggerRef.current = self;
+        },
+        onEnter: () => {
+          hasAnimatedRef.current = true; // Mark as animated
         },
       },
       smoothChildTiming: true,
       onComplete: () => {
         animationCompletedRef.current = true;
+        hasAnimatedRef.current = true;
         gsap.set(targets, {
           ...to,
           clearProps: "willChange",
@@ -109,6 +117,7 @@ const SplitText = ({
     });
 
     return () => {
+      hasAnimatedRef.current = false; // Reset on cleanup
       tl.kill();
       if (scrollTriggerRef.current) {
         scrollTriggerRef.current.kill();
@@ -121,15 +130,7 @@ const SplitText = ({
     };
   }, [
     text,
-    delay,
-    duration,
-    ease,
-    splitType,
-    from,
-    to,
-    threshold,
-    rootMargin,
-    onLetterAnimationComplete,
+    // Removed animation parameters from dependencies to prevent re-animation
   ]);
 
   return (
