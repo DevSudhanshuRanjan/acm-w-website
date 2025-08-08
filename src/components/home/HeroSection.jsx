@@ -52,12 +52,12 @@ const HeroSection = () => {
       <div className="home-intro relative z-10 flex flex-col justify-center items-center w-full max-w-6xl mx-auto px-4">
         <div className="welcome-text text-center">
           <Suspense fallback={
-            <div className="text-4xl md:text-6xl font-semibold text-center">Welcome to</div>
+            <div className="text-3xl sm:text-4xl md:text-6xl font-semibold text-center whitespace-nowrap">Welcome to</div>
           }>
             <div className="animate-fadeIn">
               <SplitText
                 text="Welcome to"
-                className="text-4xl md:text-6xl font-semibold text-center"
+                className="text-3xl sm:text-4xl md:text-6xl font-semibold text-center whitespace-nowrap tracking-wide sm:tracking-normal"
                 delay={100}
                 duration={0.6}
                 ease="power3.out"

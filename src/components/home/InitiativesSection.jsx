@@ -1,7 +1,25 @@
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import SectionHeader from './SectionHeader';
 import InitiativeCard from './InitiativeCard';
 import { createOptimizedObserver, getOptimizedAnimationDuration, getDevicePerformance } from '../../utils/scrollOptimization';
+
+// Global scroll state to pause animations during scroll
+let isScrolling = false;
+let scrollTimeout = null;
+
+// Optimized scroll handler with RAF throttling
+const handleScroll = () => {
+  if (!isScrolling) {
+    isScrolling = true;
+    document.body.classList.add('scrolling');
+  }
+  
+  clearTimeout(scrollTimeout);
+  scrollTimeout = setTimeout(() => {
+    isScrolling = false;
+    document.body.classList.remove('scrolling');
+  }, 150);
+};
 
 // Animated coding symbols for initiatives - optimized version
 const CodingSymbols = () => {
@@ -236,16 +254,32 @@ const InitiativesSection = () => {
   const [backgroundVisible, setBackgroundVisible] = useState(false);
   const { isMobile } = getDevicePerformance();
 
+  // Add scroll event listener for performance optimization
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(scrollTimeout);
+    };
+  }, []);
+
+  // Optimized intersection observer with better thresholds
   useEffect(() => {
     const observer = createOptimizedObserver(
       (entry) => {
         if (entry.isIntersecting) {
-          setCardsVisible(true);
-          setBackgroundVisible(true);
+          // Use RAF to batch DOM updates
+          requestAnimationFrame(() => {
+            setCardsVisible(true);
+            setBackgroundVisible(true);
+          });
           observer.disconnect(); // Disconnect after triggering
         }
       },
-      { threshold: 0.15, rootMargin: isMobile ? '50px' : '100px' }
+      { 
+        threshold: isMobile ? 0.1 : 0.15, 
+        rootMargin: isMobile ? '30px' : '50px' // Reduced margins for better performance
+      }
     );
 
     if (sectionRef.current) {
@@ -255,24 +289,21 @@ const InitiativesSection = () => {
     return () => observer.disconnect();
   }, [isMobile]);
 
-  // Memoize geometric shapes to prevent re-renders
+  // Reduce geometric shapes further for better performance
   const geometricShapes = useMemo(() => {
     const allShapes = [
       { type: "circle", delay: 0, position: { top: '15%', left: '5%' }, color: "cyan" },
       { type: "square", delay: 800, position: { top: '25%', right: '10%' }, color: "violet" },
-      { type: "diamond", delay: 400, position: { bottom: '20%', left: '15%' }, color: "pink" },
-      { type: "circle", delay: 1200, position: { bottom: '30%', right: '20%' }, color: "cyan" },
-      { type: "square", delay: 600, position: { top: '60%', left: '8%' }, color: "violet" },
-      { type: "diamond", delay: 1000, position: { top: '70%', right: '12%' }, color: "pink" }
+      { type: "diamond", delay: 400, position: { bottom: '20%', left: '15%' }, color: "pink" }
     ];
     
-    return isMobile ? allShapes.slice(0, 4) : allShapes; // Reduce on mobile
+    return isMobile ? allShapes.slice(0, 2) : allShapes; // Further reduced
   }, [isMobile]);
 
   return (
     <div 
       ref={sectionRef}
-      className="initiatives-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden will-change-scroll"
+      className="initiatives-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden will-change-scroll performance-optimized"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
 
@@ -372,15 +403,47 @@ const InitiativesSection = () => {
         .initiatives-grid .initiative-card {
           flex: 1;
         }
-        /* Performance optimizations */
+        /* Performance optimizations - Enhanced */
         .will-change-scroll {
           will-change: scroll-position;
+          contain: layout style paint;
         }
         .will-change-transform {
           will-change: transform;
+          transform: translateZ(0);
+          backface-visibility: hidden;
         }
         .will-change-opacity {
           will-change: opacity;
+        }
+        
+        /* Critical fix for scroll lag in Initiatives section */
+        .initiatives-section {
+          contain: layout style paint;
+          transform: translateZ(0);
+          backface-visibility: hidden;
+          overflow-anchor: none;
+        }
+        
+        .initiatives-grid {
+          contain: layout;
+          will-change: auto;
+        }
+        
+        /* Pause animations during scroll for better performance */
+        .scrolling .initiatives-section [class*="animate-"] {
+          animation-play-state: paused !important;
+        }
+        
+        /* Optimize card rendering during scroll */
+        .scrolling .initiative-card {
+          will-change: auto !important;
+          transform: translateZ(0) !important;
+        }
+        
+        .performance-optimized {
+          contain: layout style;
+          isolation: isolate;
         }
       `}</style>
     </div>

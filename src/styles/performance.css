@@ -191,6 +191,20 @@ section {
   animation-play-state: paused !important;
 }
 
+/* Scroll performance optimizations for Initiatives section */
+.scrolling .initiatives-section [class*="animate-"],
+.scrolling .initiatives-section .will-change-transform {
+  animation-play-state: paused !important;
+  transform: translateZ(0) !important;
+}
+
+/* Critical performance fix for SPY-C card area */
+.scrolling .initiatives-grid .initiative-card {
+  will-change: auto !important;
+  backface-visibility: hidden !important;
+  transform: translateZ(0) !important;
+}
+
 /* Layer promotion for smooth compositing */
 .promote-layer {
   transform: translateZ(0);
