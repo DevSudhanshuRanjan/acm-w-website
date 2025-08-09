@@ -38,10 +38,10 @@ const HeroSection = () => {
             twinkleIntensity={0.3}
             speed={2.0}
             rotationSpeed={0.05}
-            mouseRepulsion={true}
+            mouseRepulsion
             repulsionStrength={1.5}
             autoCenterRepulsion={0.0}
-            transparent={true}
+            transparent
             disableAnimation={window.matchMedia('(prefers-reduced-motion: reduce)').matches}
             mouseInteraction={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
           />

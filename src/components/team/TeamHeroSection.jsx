@@ -53,7 +53,7 @@ const TeamHeroSection = ({ onScrollToTeam }) => {
         className="pt-16"
         pageType="team"
         ctaText="See Us in Action"
-        showScrollIndicator={true}
+        showScrollIndicator
         scrollTarget="team-content"
       />
     </div>

@@ -261,68 +261,6 @@ const Contact = () => {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes float-gentle {
-          0%, 100% { 
-            transform: translate3d(0, 0, 0) rotate(0deg); 
-          }
-          25% { 
-            transform: translate3d(8px, -8px, 0) rotate(90deg); 
-          }
-          50% { 
-            transform: translate3d(0, -15px, 0) rotate(180deg); 
-          }
-          75% { 
-            transform: translate3d(-8px, -8px, 0) rotate(270deg); 
-          }
-        }
-        
-        @keyframes pulse-gentle {
-          0%, 100% { 
-            opacity: 0.4; 
-            transform: translate3d(0, 0, 0) scale(1); 
-          }
-          50% { 
-            opacity: 0.8; 
-            transform: translate3d(0, 0, 0) scale(1.2); 
-          }
-        }
-
-        @keyframes scroll-right {
-          0% { transform: translate3d(-100%, 0, 0); }
-          100% { transform: translate3d(100%, 0, 0); }
-        }
-        
-        @keyframes scroll-left {
-          0% { transform: translate3d(100%, 0, 0); }
-          100% { transform: translate3d(-100%, 0, 0); }
-        }
-        
-        .animate-float-gentle {
-          animation: float-gentle 6s ease-in-out infinite;
-        }
-        
-        .animate-pulse-gentle {
-          animation: pulse-gentle 3s ease-in-out infinite;
-        }
-
-        .animate-scroll-right {
-          animation: scroll-right linear infinite;
-        }
-        
-        .animate-scroll-left {
-          animation: scroll-left linear infinite;
-        }
-        
-        /* Performance optimizations */
-        .will-change-transform {
-          will-change: transform;
-        }
-        .will-change-opacity {
-          will-change: opacity;
-        }
-      `}</style>
     </div>
   );
 };

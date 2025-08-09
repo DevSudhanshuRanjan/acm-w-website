@@ -955,3 +955,57 @@ img, .optimized-image {
     100% { background-position: 200% 0; }
 }
 
+/* Additional animations for Contact and About components */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes float-gentle {
+  0%, 100% { 
+    transform: translate3d(0, 0, 0) rotate(0deg); 
+  }
+  25% { 
+    transform: translate3d(8px, -8px, 0) rotate(90deg); 
+  }
+  50% { 
+    transform: translate3d(0, -15px, 0) rotate(180deg); 
+  }
+  75% { 
+    transform: translate3d(-8px, -8px, 0) rotate(270deg); 
+  }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% { 
+    opacity: 0.4; 
+    transform: translate3d(0, 0, 0) scale(1); 
+  }
+  50% { 
+    opacity: 0.8; 
+    transform: translate3d(0, 0, 0) scale(1.2); 
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 3s ease-in-out infinite;
+}
+
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+

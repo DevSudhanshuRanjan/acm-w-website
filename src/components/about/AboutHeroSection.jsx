@@ -51,23 +51,11 @@ const AboutHeroSection = () => {
         customIcons={<AboutIcons />}
         backgroundIntensity="normal"
         animationDelay={400}
-        showScrollIndicator={true}
+        showScrollIndicator
         scrollTarget="about-content"
         pageType="about"
         ctaText="Meet the Dreamers"
       />
-
-      <style jsx>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .animate-fadeIn {
-          animation: fadeIn 0.8s ease-out forwards;
-          opacity: 0;
-        }
-      `}</style>
     </div>
   );
 };
