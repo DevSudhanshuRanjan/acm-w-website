@@ -9,16 +9,25 @@ const Team = () => {
   const heroSectionRef = useRef(null);
   const boeSection = useRef(null);
   const [isScrolling, setIsScrolling] = useState(false);
+  const [isComponentMounted, setIsComponentMounted] = useState(false);
+
+  // Set component as mounted
+  useEffect(() => {
+    setIsComponentMounted(true);
+    return () => setIsComponentMounted(false);
+  }, []);
 
   // Preload critical images on component mount
   useEffect(() => {
+    if (!isComponentMounted) return;
+    
     let isMounted = true;
     
     const loadImages = async () => {
       try {
         const loadingStrategy = getLoadingStrategy();
         
-        if (!isMounted) return;
+        if (!isMounted || !isComponentMounted) return;
         
         // Preload all BOE images immediately (they're shown first)
         const boeImages = boe.slice(0, 6).map(member => member.image);
@@ -30,7 +39,7 @@ const Team = () => {
 
         // Preload executives images with slight delay
         setTimeout(() => {
-          if (!isMounted) return;
+          if (!isMounted || !isComponentMounted) return;
           const executiveImages = executives.slice(0, 4).map(member => member.image);
           preloadImages(executiveImages, {
             priority: false,
@@ -41,7 +50,7 @@ const Team = () => {
 
         // Preload office bearers images with more delay
         setTimeout(() => {
-          if (!isMounted) return;
+          if (!isMounted || !isComponentMounted) return;
           const officeBearerImages = office_bearers.slice(0, 4).map(member => member.image);
           preloadImages(officeBearerImages, {
             priority: false,
@@ -59,7 +68,7 @@ const Team = () => {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [isComponentMounted]);
 
   // Debounced scroll handler to prevent infinite loops
   useEffect(() => {
@@ -88,21 +97,23 @@ const Team = () => {
     };
   }, []);
 
-  const scrollToBOE = () => {
+  const scrollToBOE = React.useCallback(() => {
     if (isScrolling) return; // Prevent scroll if already scrolling
     
     setIsScrolling(true);
     
     // Use requestAnimationFrame for smoother scrolling
     requestAnimationFrame(() => {
-      boeSection.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
+      if (boeSection.current) {
+        boeSection.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }
     });
     
     setTimeout(() => setIsScrolling(false), 1500);
-  };
+  }, [isScrolling]);
 
   return (
     <div className="team-page-container">

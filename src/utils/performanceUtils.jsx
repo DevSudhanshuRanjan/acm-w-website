@@ -3,8 +3,9 @@ import React, { memo, useState, useEffect, useMemo, useCallback, useRef } from "
 // Intersection Observer hook for viewport optimization
 const useIntersectionObserver = (options = {}) => {
   const [isIntersecting, setIsIntersecting] = useState(false);
-  const [targetRef, setTargetRef] = useState(null);
+  const targetRef = useRef(null);
   const hasIntersectedRef = useRef(false);
+  const observerRef = useRef(null);
 
   // Memoize options to prevent infinite re-renders
   const memoizedOptions = useMemo(() => ({
@@ -14,32 +15,37 @@ const useIntersectionObserver = (options = {}) => {
   }), [options.threshold, options.rootMargin]);
 
   useEffect(() => {
-    if (!targetRef) return;
+    const currentTarget = targetRef.current;
+    if (!currentTarget) return;
 
-    const observer = new IntersectionObserver(
+    // Clean up previous observer
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+    }
+
+    observerRef.current = new IntersectionObserver(
       ([entry]) => {
         // Only trigger once for initial intersection
         if (entry.isIntersecting && !hasIntersectedRef.current) {
           hasIntersectedRef.current = true;
           setIsIntersecting(true);
         }
-        // Allow hiding when completely out of view
-        else if (!entry.isIntersecting && entry.intersectionRatio === 0) {
-          // Keep content visible once loaded to prevent re-animation
-          // setIsIntersecting(false);
-        }
       },
       memoizedOptions
     );
 
-    observer.observe(targetRef);
+    observerRef.current.observe(currentTarget);
 
     return () => {
-      if (targetRef) {
-        observer.unobserve(targetRef);
+      if (observerRef.current) {
+        observerRef.current.disconnect();
       }
     };
-  }, [targetRef, memoizedOptions]);
+  }, [memoizedOptions]);
+
+  const setTargetRef = useCallback((node) => {
+    targetRef.current = node;
+  }, []);
 
   return [setTargetRef, isIntersecting];
 };
