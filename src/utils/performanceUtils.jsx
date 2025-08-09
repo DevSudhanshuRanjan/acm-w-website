@@ -1,10 +1,17 @@
 import React, { memo, useState, useEffect, useMemo, useCallback, useRef } from "react";
 
 // Intersection Observer hook for viewport optimization
-export const useIntersectionObserver = (options = {}) => {
+const useIntersectionObserver = (options = {}) => {
   const [isIntersecting, setIsIntersecting] = useState(false);
   const [targetRef, setTargetRef] = useState(null);
   const hasIntersectedRef = useRef(false);
+
+  // Memoize options to prevent infinite re-renders
+  const memoizedOptions = useMemo(() => ({
+    threshold: [0, 0.05],
+    rootMargin: '200px',
+    ...options
+  }), [options.threshold, options.rootMargin]);
 
   useEffect(() => {
     if (!targetRef) return;
@@ -22,11 +29,7 @@ export const useIntersectionObserver = (options = {}) => {
           // setIsIntersecting(false);
         }
       },
-      {
-        threshold: [0, 0.05],
-        rootMargin: '200px',
-        ...options
-      }
+      memoizedOptions
     );
 
     observer.observe(targetRef);
@@ -36,7 +39,7 @@ export const useIntersectionObserver = (options = {}) => {
         observer.unobserve(targetRef);
       }
     };
-  }, [targetRef, options]);
+  }, [targetRef, memoizedOptions]);
 
   return [setTargetRef, isIntersecting];
 };
@@ -80,25 +83,35 @@ export const ViewportOptimizedSection = memo(({ children, className = "", fallba
 ViewportOptimizedSection.displayName = 'ViewportOptimizedSection';
 
 // Throttled scroll handler
-export const useThrottledScroll = (callback, delay = 16) => {
+const useThrottledScroll = (callback, delay = 16) => {
   const [isThrottled, setIsThrottled] = useState(false);
+  const timeoutRef = useRef(null);
 
   const throttledCallback = useCallback((...args) => {
     if (!isThrottled) {
       callback(...args);
       setIsThrottled(true);
       
-      setTimeout(() => {
+      timeoutRef.current = setTimeout(() => {
         setIsThrottled(false);
       }, delay);
     }
   }, [callback, delay, isThrottled]);
 
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
   return throttledCallback;
 };
 
 // Performance monitoring hook
-export const usePerformanceMonitor = (componentName) => {
+const usePerformanceMonitor = (componentName) => {
   useEffect(() => {
     const startTime = performance.now();
     
@@ -112,3 +125,5 @@ export const usePerformanceMonitor = (componentName) => {
     };
   }, [componentName]);
 };
+
+export { useIntersectionObserver, useThrottledScroll, usePerformanceMonitor };

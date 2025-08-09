@@ -12,36 +12,53 @@ const Team = () => {
 
   // Preload critical images on component mount
   useEffect(() => {
-    const loadingStrategy = getLoadingStrategy();
+    let isMounted = true;
     
-    // Preload all BOE images immediately (they're shown first)
-    const boeImages = boe.slice(0, 6).map(member => member.image);
-    preloadImages(boeImages, {
-      priority: true,
-      sizes: '(max-width: 768px) 100vw, 300px',
-      fetchPriority: 'high'
-    });
+    const loadImages = async () => {
+      try {
+        const loadingStrategy = getLoadingStrategy();
+        
+        if (!isMounted) return;
+        
+        // Preload all BOE images immediately (they're shown first)
+        const boeImages = boe.slice(0, 6).map(member => member.image);
+        preloadImages(boeImages, {
+          priority: true,
+          sizes: '(max-width: 768px) 100vw, 300px',
+          fetchPriority: 'high'
+        });
 
-    // Preload executives images with slight delay
-    setTimeout(() => {
-      const executiveImages = executives.slice(0, 4).map(member => member.image);
-      preloadImages(executiveImages, {
-        priority: false,
-        sizes: '(max-width: 768px) 100vw, 300px',
-        fetchPriority: 'auto'
-      });
-    }, 500);
+        // Preload executives images with slight delay
+        setTimeout(() => {
+          if (!isMounted) return;
+          const executiveImages = executives.slice(0, 4).map(member => member.image);
+          preloadImages(executiveImages, {
+            priority: false,
+            sizes: '(max-width: 768px) 100vw, 300px',
+            fetchPriority: 'auto'
+          });
+        }, 500);
 
-    // Preload office bearers images with more delay
-    setTimeout(() => {
-      const officeBearerImages = office_bearers.slice(0, 4).map(member => member.image);
-      preloadImages(officeBearerImages, {
-        priority: false,
-        sizes: '(max-width: 768px) 100vw, 300px',
-        fetchPriority: 'low'
-      });
-    }, 1000);
+        // Preload office bearers images with more delay
+        setTimeout(() => {
+          if (!isMounted) return;
+          const officeBearerImages = office_bearers.slice(0, 4).map(member => member.image);
+          preloadImages(officeBearerImages, {
+            priority: false,
+            sizes: '(max-width: 768px) 100vw, 300px',
+            fetchPriority: 'low'
+          });
+        }, 1000);
+      } catch (error) {
+        console.warn('Failed to preload images:', error);
+      }
+    };
 
+    loadImages();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Debounced scroll handler to prevent infinite loops

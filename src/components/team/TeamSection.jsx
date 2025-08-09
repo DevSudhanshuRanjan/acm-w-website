@@ -1,7 +1,7 @@
 import React, { forwardRef, useState, useEffect } from "react";
 import ChromaGrid from "../ChromaGrid";
 
-const TeamSection = forwardRef(({ title, items, className = "" }, ref) => {
+const TeamSection = forwardRef(function TeamSection({ title, items, className = "" }, ref) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -37,7 +37,5 @@ const TeamSection = forwardRef(({ title, items, className = "" }, ref) => {
     </div>
   );
 });
-
-TeamSection.displayName = 'TeamSection';
 
 export default TeamSection;
