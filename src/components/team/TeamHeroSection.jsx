@@ -1,15 +1,8 @@
 import React from "react";
 import { Users, Star, Trophy } from "lucide-react";
-import { useNavigate } from 'react-router-dom';
 import UniversalHeroSection from "../UniversalHeroSection";
 
-const TeamHeroSection = ({ onScrollToTeam }) => {
-  const navigate = useNavigate();
-
-  const handleGalleryNavigation = () => {
-    navigate('/gallery');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+const TeamHeroSection = () => {
   // Custom icons for Team page
   const TeamIcons = () => (
     <div className="flex justify-center gap-6 mb-6">
@@ -46,15 +39,13 @@ const TeamHeroSection = ({ onScrollToTeam }) => {
         title="Our Team"
         subtitle="Brilliant minds driving innovation through technology excellence"
         description="Passionate innovators and tech enthusiasts dedicated to empowering women in technology and driving meaningful change across global communities."
-        onScrollAction={handleGalleryNavigation}
         customIcons={<TeamIcons />}
         backgroundIntensity="normal"
-        animationDelay={200}
+        animationDelay={300}
         className="pt-16"
         pageType="team"
-        ctaText="See Us in Action"
-        showScrollIndicator
-        scrollTarget="team-content"
+        ctaText="Meet Our Team"
+        scrollTarget="team-main-content"
       />
     </div>
   );

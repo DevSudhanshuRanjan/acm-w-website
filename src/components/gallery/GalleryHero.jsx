@@ -1,16 +1,8 @@
 import React from 'react';
 import { Camera, Images, Sparkles } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import UniversalHeroSection from '../UniversalHeroSection';
 
 const GalleryHero = React.memo(() => {
-  const navigate = useNavigate();
-
-  const handleContactNavigation = () => {
-    navigate('/contact');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   // Custom icons for Gallery page
   const GalleryIcons = () => (
     <div className="flex justify-center gap-6 mb-8">
@@ -46,13 +38,11 @@ const GalleryHero = React.memo(() => {
       title="Gallery"
       subtitle="Visual Stories • Captured Moments • Shared Memories"
       description="Immerse yourself in a curated collection of our most impactful moments, breakthrough achievements, and community celebrations that define our journey in technology."
-      onScrollAction={handleContactNavigation}
       customIcons={<GalleryIcons />}
       backgroundIntensity="high"
       animationDelay={300}
       pageType="gallery"
-      ctaText="Start the Conversation"
-      showScrollIndicator
+      ctaText="Explore Our Journey"
       scrollTarget="gallery-content"
     />
   );

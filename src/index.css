@@ -678,20 +678,10 @@ button, input, textarea, select {
     scroll-behavior: smooth;
 }
 
-/* Optimized scroll container */
-.team-page-container {
-    scroll-snap-type: y proximity;
-    scroll-padding: 2rem;
-}
-
 /* Reduce motion for accessibility */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
-    }
-    
-    .team-page-container {
-        scroll-snap-type: none;
     }
     
     * {

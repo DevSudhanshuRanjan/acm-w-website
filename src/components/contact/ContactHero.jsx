@@ -3,13 +3,6 @@ import { Send, Mail, MessageSquare } from 'lucide-react';
 import UniversalHeroSection from '../UniversalHeroSection';
 
 const ContactHero = () => {
-  const scrollToForm = () => {
-    const formElement = document.querySelector('#contact-form');
-    if (formElement) {
-      formElement.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   // Custom icons for Contact page
   const ContactIcons = () => (
     <div className="flex justify-center gap-6 mb-8">
@@ -46,13 +39,11 @@ const ContactHero = () => {
         title="Contact Us"
         subtitle="Connect with ACM-W UPES for collaboration and opportunities"
         description="Every conversation matters! Whether you're looking to collaborate, explore opportunities, or simply want to connect with our community, we're here to listen and engage."
-        onScrollAction={scrollToForm}
         customIcons={<ContactIcons />}
         backgroundIntensity="normal"
-        animationDelay={250}
+        animationDelay={300}
         pageType="contact"
-        ctaText="Your Turn to Share"
-        showScrollIndicator
+        ctaText="Start the Conversation"
         scrollTarget="contact-form"
       />
     </section>

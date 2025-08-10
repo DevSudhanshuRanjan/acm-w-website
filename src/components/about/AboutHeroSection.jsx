@@ -1,16 +1,8 @@
-import React, { Suspense, lazy } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
 import { Users, Target, Award } from 'lucide-react';
 import UniversalHeroSection from '../UniversalHeroSection';
 
 const AboutHeroSection = () => {
-  const navigate = useNavigate();
-
-  const handleTeamNavigation = () => {
-    navigate('/team');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   // Custom icons for About page
   const AboutIcons = () => (
     <div className="flex justify-center gap-6 mb-8">
@@ -47,14 +39,12 @@ const AboutHeroSection = () => {
         title="About Us"
         subtitle="Empowering Women in Technology Through Innovation & Excellence"
         description="Discover our mission, vision, and the incredible journey of UPES ACM-W Student Chapter as we continue to break barriers and build the future of technology."
-        onScrollAction={handleTeamNavigation}
         customIcons={<AboutIcons />}
         backgroundIntensity="normal"
-        animationDelay={400}
-        showScrollIndicator
+        animationDelay={300}
         scrollTarget="about-content"
         pageType="about"
-        ctaText="Meet the Dreamers"
+        ctaText="Explore Our Story"
       />
     </div>
   );

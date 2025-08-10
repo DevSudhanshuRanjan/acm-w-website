@@ -6,9 +6,9 @@ import { ViewportOptimizedSection } from "../utils/performanceUtils.jsx";
 import { preloadImages, getLoadingStrategy } from "../utils/imageOptimization";
 
 const Team = () => {
-  const heroSectionRef = useRef(null);
   const boeSection = useRef(null);
-  const [isScrolling, setIsScrolling] = useState(false);
+  const executivesSection = useRef(null);
+  const officeBearersSection = useRef(null);
   const [isComponentMounted, setIsComponentMounted] = useState(false);
 
   // Set component as mounted
@@ -29,7 +29,7 @@ const Team = () => {
         
         if (!isMounted || !isComponentMounted) return;
         
-        // Preload all BOE images immediately (they're shown first)
+        // Preload BOE images first (they're shown first now)
         const boeImages = boe.slice(0, 6).map(member => member.image);
         preloadImages(boeImages, {
           priority: true,
@@ -40,7 +40,7 @@ const Team = () => {
         // Preload executives images with slight delay
         setTimeout(() => {
           if (!isMounted || !isComponentMounted) return;
-          const executiveImages = executives.slice(0, 4).map(member => member.image);
+          const executiveImages = executives.slice(0, 6).map(member => member.image);
           preloadImages(executiveImages, {
             priority: false,
             sizes: '(max-width: 768px) 100vw, 300px',
@@ -51,7 +51,7 @@ const Team = () => {
         // Preload office bearers images with more delay
         setTimeout(() => {
           if (!isMounted || !isComponentMounted) return;
-          const officeBearerImages = office_bearers.slice(0, 4).map(member => member.image);
+          const officeBearerImages = office_bearers.slice(0, 6).map(member => member.image);
           preloadImages(officeBearerImages, {
             priority: false,
             sizes: '(max-width: 768px) 100vw, 300px',
@@ -70,60 +70,15 @@ const Team = () => {
     };
   }, [isComponentMounted]);
 
-  // Debounced scroll handler to prevent infinite loops
-  useEffect(() => {
-    let scrollTimeout;
-    let lastScrollY = window.scrollY;
-    
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      
-      // Only update if scroll position actually changed
-      if (Math.abs(currentScrollY - lastScrollY) > 10) {
-        setIsScrolling(true);
-        lastScrollY = currentScrollY;
-        
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-          setIsScrolling(false);
-        }, 200);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      clearTimeout(scrollTimeout);
-    };
-  }, []);
-
-  const scrollToBOE = React.useCallback(() => {
-    if (isScrolling) return; // Prevent scroll if already scrolling
-    
-    setIsScrolling(true);
-    
-    // Use requestAnimationFrame for smoother scrolling
-    requestAnimationFrame(() => {
-      if (boeSection.current) {
-        boeSection.current.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
-      }
-    });
-    
-    setTimeout(() => setIsScrolling(false), 1500);
-  }, [isScrolling]);
-
   return (
     <div className="team-page-container">
       {/* Hero Section */}
-      <div ref={heroSectionRef} className="hero-section bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] min-h-screen text-white" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
-        <TeamHeroSection onScrollToTeam={scrollToBOE} />
+      <div className="hero-section bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] min-h-screen text-white" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
+        <TeamHeroSection />
       </div>
 
       {/* Team Sections */}
-      <div id="team-content" className="team-sections-container bg-gradient-to-br from-[#0a0015] via-[#1a0033] to-[#000000]">
+      <div id="team-main-content" className="team-sections-container bg-gradient-to-br from-[#0a0015] via-[#1a0033] to-[#000000]">
         <ViewportOptimizedSection fallbackHeight="800px">
           <TeamSection 
             ref={boeSection}
@@ -135,6 +90,7 @@ const Team = () => {
         
         <ViewportOptimizedSection fallbackHeight="800px">
           <TeamSection 
+            ref={executivesSection}
             title="Executives" 
             items={executives} 
             className="executives-section-start" 
@@ -143,9 +99,10 @@ const Team = () => {
         
         <ViewportOptimizedSection fallbackHeight="800px">
           <TeamSection 
+            ref={officeBearersSection}
             title="Office Bearers" 
             items={office_bearers} 
-            className="office_bearers-section-start" 
+            className="office-bearers-section-start" 
           />
         </ViewportOptimizedSection>
       </div>
