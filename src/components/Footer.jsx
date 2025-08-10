@@ -1,8 +1,9 @@
-import { useEffect, useState, memo } from "react";
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedin, faInstagram } from "@fortawesome/free-brands-svg-icons";
 import acmLogo from "../assets/img/acm_w.png";
+import ScrollToTopButton from "./ScrollToTopButton";
 
 // Configuration for navigation and social links
 const LINKS = {
@@ -20,18 +21,6 @@ const LINKS = {
     ]
 };
 // Optimized components
-const ScrollToTopButton = memo(({ show, onClick }) => (
-    <button
-        onClick={onClick}
-        className={`fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 group w-12 h-12 sm:w-14 sm:h-14 
-            bg-gradient-to-r from-purple-500 to-pink-500 rounded-full shadow-lg 
-            flex items-center justify-center transform transition-transform duration-300 
-            hover:scale-110 hover:shadow-xl ${show ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'}`}
-        aria-label="Scroll to top"
-    >
-        <span className="text-white text-2xl sm:text-3xl transform transition-transform group-hover:scale-110">↑</span>
-    </button>
-));
 
 const NavLink = memo(({ to, children }) => (
     <Link
@@ -56,36 +45,6 @@ const SocialLink = memo(({ url, icon, name }) => (
 ));
 
 const FooterComponent = () => {
-    const [showScrollTop, setShowScrollTop] = useState(false);
-
-    useEffect(() => {
-        let frameId;
-        let lastScrollY = window.scrollY;
-        const minScrollThreshold = 100;
-
-        const handleScroll = () => {
-            if (frameId) {
-                cancelAnimationFrame(frameId);
-            }
-
-            frameId = requestAnimationFrame(() => {
-                const currentScrollY = window.scrollY;
-                if (Math.abs(currentScrollY - lastScrollY) > minScrollThreshold) {
-                    setShowScrollTop(currentScrollY > minScrollThreshold);
-                    lastScrollY = currentScrollY;
-                }
-            });
-        };
-
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-            if (frameId) {
-                cancelAnimationFrame(frameId);
-            }
-        };
-    }, []);
 
     return (
         <>
@@ -153,10 +112,7 @@ const FooterComponent = () => {
                 </div>
             </footer>
 
-            <ScrollToTopButton 
-                show={showScrollTop} 
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
-            />
+            <ScrollToTopButton />
         </>
     );
 };
