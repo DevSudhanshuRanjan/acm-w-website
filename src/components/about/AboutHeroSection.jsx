@@ -10,7 +10,7 @@ const AboutHeroSection = () => {
         className="p-4 bg-white/8 backdrop-blur-sm rounded-full border border-white/15 animate-float will-change-transform"
         style={{ transform: 'translateZ(0)' }}
       >
-        <Users className="w-8 h-8 text-purple-400" />
+        <Users className="w-8 h-8 text-violet-400" />
       </div>
       <div 
         className="p-4 bg-white/8 backdrop-blur-sm rounded-full border border-white/15 animate-float will-change-transform" 
@@ -28,7 +28,7 @@ const AboutHeroSection = () => {
           transform: 'translateZ(0)'
         }}
       >
-        <Award className="w-8 h-8 text-pink-400" />
+        <Award className="w-8 h-8 text-violet-400" />
       </div>
     </div>
   );
@@ -42,7 +42,7 @@ const AboutHeroSection = () => {
         customIcons={<AboutIcons />}
         backgroundIntensity="normal"
         animationDelay={300}
-        scrollTarget="about-content"
+        scrollTarget="MissionSection"
         pageType="about"
         ctaText="Explore Our Story"
       />

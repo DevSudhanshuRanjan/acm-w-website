@@ -228,3 +228,203 @@
 }
 
 /*End For Home.jsx*/
+
+/* About page animations */
+@keyframes float-gentle {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+@keyframes float-shape {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px) rotate(0deg);
+    }
+    33% {
+        transform: translateY(-15px) translateX(5px) rotate(120deg);
+    }
+    66% {
+        transform: translateY(-5px) translateX(-5px) rotate(240deg);
+    }
+}
+
+@keyframes wave {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes wave-reverse {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes slide-horizontal {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100vw);
+    }
+}
+
+@keyframes scroll-right {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100vw);
+    }
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(100vw);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes binary-fall {
+    0% {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+    10%, 90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+.animate-float-gentle {
+    animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-float-shape {
+    animation: float-shape 8s ease-in-out infinite;
+}
+
+.animate-wave {
+    animation: wave 15s ease-in-out infinite;
+}
+
+.animate-wave-reverse {
+    animation: wave-reverse 15s ease-in-out infinite;
+}
+
+.animate-slide-horizontal {
+    animation: slide-horizontal 20s linear infinite;
+}
+
+.animate-scroll-right {
+    animation: scroll-right 15s linear infinite;
+}
+
+.animate-scroll-left {
+    animation: scroll-left 18s linear infinite;
+}
+
+.animate-binary-fall {
+    animation: binary-fall 4s linear infinite;
+}
+
+/* Performance optimizations for About page */
+.about-container {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.about-container [data-about-section] {
+    contain: layout style paint;
+    will-change: auto;
+}
+
+/* Mobile optimizations for About page */
+@media (max-width: 768px) {
+    .animate-float-gentle {
+        animation-duration: 4s;
+    }
+    
+    .animate-float-shape {
+        animation-duration: 5s;
+    }
+    
+    .animate-slide-horizontal {
+        animation-duration: 15s;
+    }
+    
+    .animate-scroll-right {
+        animation-duration: 12s;
+    }
+    
+    .animate-scroll-left {
+        animation-duration: 14s;
+    }
+    
+    .animate-binary-fall {
+        animation-duration: 3s;
+    }
+    
+    /* Reduce animation complexity on scroll */
+    body.scrolling .animate-float-gentle,
+    body.scrolling .animate-float-shape,
+    body.scrolling .animate-slide-horizontal,
+    body.scrolling .animate-scroll-right,
+    body.scrolling .animate-scroll-left,
+    body.scrolling .animate-binary-fall {
+        animation-play-state: paused;
+    }
+}
+
+/* Timeline specific styles */
+.timeline-item {
+    contain: layout style paint;
+}
+
+.timeline-dot {
+    contain: layout style paint;
+}
+
+/* Value and mission card optimizations */
+.value-card, .mission-card, .hierarchy-card, .journey-card {
+    contain: layout style paint;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .animate-float-gentle,
+    .animate-float-shape,
+    .animate-wave,
+    .animate-wave-reverse,
+    .animate-slide-horizontal,
+    .animate-scroll-right,
+    .animate-scroll-left,
+    .animate-binary-fall {
+        animation: none;
+    }
+    
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/*End About page animations*/
