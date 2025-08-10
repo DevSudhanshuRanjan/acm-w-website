@@ -52,7 +52,7 @@ const GalleryHero = React.memo(() => {
       animationDelay={300}
       pageType="gallery"
       ctaText="Start the Conversation"
-      showScrollIndicator={true}
+      showScrollIndicator
       scrollTarget="gallery-content"
     />
   );

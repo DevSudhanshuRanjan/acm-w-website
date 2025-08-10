@@ -33,7 +33,7 @@ class ErrorBoundary extends React.Component {
               <div className="mt-2 text-sm bg-black/30 p-3 rounded">
                 <p className="text-red-300 mb-2">Error: {this.state.error && this.state.error.toString()}</p>
                 <pre className="text-gray-300 text-xs overflow-auto">
-                  {this.state.errorInfo.componentStack}
+                  {this.state.errorInfo && this.state.errorInfo.componentStack}
                 </pre>
               </div>
             </details>

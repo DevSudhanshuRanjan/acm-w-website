@@ -52,21 +52,9 @@ const ContactHero = () => {
         animationDelay={250}
         pageType="contact"
         ctaText="Your Turn to Share"
-        showScrollIndicator={true}
+        showScrollIndicator
         scrollTarget="contact-form"
       />
-      
-      <style jsx>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .animate-fadeIn {
-          animation: fadeIn 0.8s ease-out forwards;
-          opacity: 0;
-        }
-      `}</style>
     </section>
   );
 };
