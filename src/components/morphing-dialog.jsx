@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 
 const MorphingDialogContext = createContext();
 
@@ -93,9 +94,9 @@ export const MorphingDialogContainer = ({ children }) => {
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 flex items-center justify-center p-4"
       style={{
         backgroundColor: 'rgba(0, 0, 0, 0.85)',
         backdropFilter: 'blur(8px)',
@@ -104,7 +105,8 @@ export const MorphingDialogContainer = ({ children }) => {
         left: 0,
         width: '100vw',
         height: '100vh',
-        position: 'fixed'
+        position: 'fixed',
+        zIndex: 99999
       }}
       onClick={closeDialog}
     >
@@ -141,7 +143,8 @@ export const MorphingDialogContainer = ({ children }) => {
         }
       `}</style>
       {children}
-    </div>
+    </div>,
+    document.body
   );
 };
 
@@ -235,7 +238,7 @@ export const MorphingDialogClose = ({
       style={{
         transform: isVisible ? 'scale(1)' : 'scale(0.8)',
         position: 'absolute',
-        zIndex: 60
+        zIndex: 100000
       }}
       aria-label="Close dialog"
     >

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { X, ZoomIn, Download, Heart, Filter, Share2, Search } from 'lucide-react';
+import { X, ZoomIn, Download, Heart, Filter, Search } from 'lucide-react';
 import {
   MorphingDialog,
   MorphingDialogTrigger,
@@ -240,8 +240,9 @@ const MasonryItem = React.memo(({ image, index, onImageClick }) => {
   return (
     <div ref={itemRef} className="w-full">
       {isInView && (
-        <MorphingDialog>
-          <MorphingDialogTrigger className="group relative block w-full">
+        <>
+          <MorphingDialog>
+            <MorphingDialogTrigger className="group relative w-full hidden md:block">
             <div 
               className={`relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 hover:border-purple-400/50 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-purple-500/20 will-change-transform ${
                 isLoaded ? 'opacity-100' : 'opacity-0'
@@ -358,9 +359,6 @@ const MasonryItem = React.memo(({ image, index, onImageClick }) => {
                       </p>
                     </div>
                     <div className="flex gap-2 ml-4">
-                      <button className="p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors duration-200">
-                        <Share2 size={16} className="text-white" />
-                      </button>
                       <button 
                         onClick={(e) => {
                           e.stopPropagation();
@@ -377,6 +375,49 @@ const MasonryItem = React.memo(({ image, index, onImageClick }) => {
             </MorphingDialogContent>
           </MorphingDialogContainer>
         </MorphingDialog>
+
+        {/* Simple image display for mobile devices (no overlay) */}
+        <div className="md:hidden relative">
+          <div 
+            className={`relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 transition-all duration-500 will-change-transform ${
+              isLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ 
+              height: `${imageHeight}px`,
+              transform: 'translateZ(0)', // GPU acceleration
+              contentVisibility: 'auto'
+            }}
+          >
+            <OptimizedImage
+              src={image.img}
+              alt={image.alt}
+              className="w-full h-full object-cover transition-transform duration-700 will-change-transform"
+              onLoad={() => setIsLoaded(true)}
+              loading="lazy"
+            />
+            
+            {/* Simple overlay with just image info for mobile */}
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3">
+              <div className="flex items-center gap-2 mb-1 flex-wrap">
+                <span className="px-2 py-1 text-xs font-medium text-purple-300 bg-purple-900/50 rounded-full border border-purple-400/30">
+                  {image.event}
+                </span>
+                {image.category && (
+                  <span className="px-2 py-1 text-xs font-medium text-cyan-300 bg-cyan-900/50 rounded-full border border-cyan-400/30">
+                    {image.category}
+                  </span>
+                )}
+              </div>
+              <h4 
+                className="text-white font-semibold text-sm leading-tight"
+                style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}
+              >
+                {image.alt}
+              </h4>
+            </div>
+          </div>
+        </div>
+        </>
       )}
     </div>
   );
