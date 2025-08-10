@@ -33,11 +33,8 @@ style.textContent = `
 document.head.appendChild(style);
 
 // Lazy load sections for better performance
-const AboutMissionSection = lazy(() => import('../components/about/AboutMissionSection'));
-const AboutVisionSection = lazy(() => import('../components/about/AboutVisionSection'));
-const AboutValuesSection = lazy(() => import('../components/about/AboutValuesSection'));
+const AboutMissionVisionValues = lazy(() => import('../components/about/AboutMissionVisionValues'));
 const AboutHierarchySection = lazy(() => import('../components/about/AboutHierarchySection'));
-const AboutJourneySection = lazy(() => import('../components/about/AboutJourneySection'));
 
 // Loading fallback component
 const SectionFallback = () => (
@@ -81,24 +78,10 @@ const About = () => {
     <div className="about-container about-page bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] min-h-screen text-white" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       <AboutHeroSection />
       
-      {/* Mission Section */}
-      <div data-about-section="AboutMissionSection">
+      {/* Mission, Vision & Values Combined Section */}
+      <div data-about-section="AboutMissionVisionValues">
         <Suspense fallback={<SectionFallback />}>
-          <AboutMissionSection />
-        </Suspense>
-      </div>
-
-      {/* Vision Section */}
-      <div data-about-section="AboutVisionSection">
-        <Suspense fallback={<SectionFallback />}>
-          <AboutVisionSection />
-        </Suspense>
-      </div>
-
-      {/* Values Section */}
-      <div data-about-section="AboutValuesSection">
-        <Suspense fallback={<SectionFallback />}>
-          <AboutValuesSection />
+          <AboutMissionVisionValues />
         </Suspense>
       </div>
 
@@ -106,13 +89,6 @@ const About = () => {
       <div data-about-section="AboutHierarchySection">
         <Suspense fallback={<SectionFallback />}>
           <AboutHierarchySection />
-        </Suspense>
-      </div>
-
-      {/* Journey Section */}
-      <div data-about-section="AboutJourneySection">
-        <Suspense fallback={<SectionFallback />}>
-          <AboutJourneySection />
         </Suspense>
       </div>
     </div>

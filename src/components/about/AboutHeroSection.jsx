@@ -42,9 +42,9 @@ const AboutHeroSection = () => {
         customIcons={<AboutIcons />}
         backgroundIntensity="normal"
         animationDelay={300}
-        scrollTarget="MissionSection"
+        scrollTarget="MissionVisionValuesSection"
         pageType="about"
-        ctaText="Explore Our Story"
+        ctaText="Discover Who We Are"
       />
     </div>
   );
