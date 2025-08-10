@@ -181,19 +181,21 @@ const UniversalHeroSection = React.memo(({
         </div>
       </div>
 
-      {/* Visual scroll indicator - no functionality, just decorative */}
+      {/* Functional scroll indicator */}
       {showScrollIndicator && (
-        <div 
-          className="absolute bottom-4 left-1/2 transform -translate-x-1/2 animate-bounce will-change-transform pointer-events-none"
+        <button 
+          onClick={handleScrollIndicator}
+          className="absolute bottom-4 left-1/2 transform -translate-x-1/2 animate-bounce will-change-transform cursor-pointer group transition-all duration-300 hover:scale-110"
           style={{ 
             animationDelay: `${animationDelay + 1500}ms`,
             transform: 'translateZ(0)'
           }}
+          aria-label="Scroll to next section"
         >
-          <div className="p-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 transition-all duration-300">
-            <ArrowDown className="w-5 h-5 text-white" />
+          <div className="p-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 transition-all duration-300 group-hover:bg-white/20 group-hover:border-white/40 group-hover:shadow-lg group-hover:shadow-purple-500/25">
+            <ArrowDown className="w-5 h-5 text-white group-hover:text-purple-300 transition-colors duration-300" />
           </div>
-        </div>
+        </button>
       )}
     </div>
   );
