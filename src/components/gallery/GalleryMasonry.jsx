@@ -1,13 +1,33 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { X, ZoomIn, Download, Heart, Filter, Search } from 'lucide-react';
-import {
-  MorphingDialog,
-  MorphingDialogTrigger,
-  MorphingDialogContainer,
-  MorphingDialogContent,
-  MorphingDialogImage,
-  MorphingDialogClose,
-} from "../morphing-dialog";
+
+// Simple Modal Components to replace MorphingDialog
+const SimpleModal = ({ isOpen, onClose, children }) => {
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div 
+        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        onClick={onClose}
+      />
+      <div className="relative z-10 max-w-4xl max-h-[90vh] overflow-auto">
+        {children}
+      </div>
+    </div>
+  );
+};
 
 // Enhanced background animation matching Initiative and Achievement sections
 const GalleryBackgroundAnimation = () => {
@@ -175,11 +195,12 @@ const OptimizedImage = React.memo(({ src, alt, className, onLoad, onError, loadi
 OptimizedImage.displayName = 'OptimizedImage';
 
 // Performance-optimized masonry item with intersection observer
-const MasonryItem = React.memo(({ image, index, onImageClick }) => {
+const MasonryItem = React.memo(({ image, index }) => {
   const [likedImages, setLikedImages] = useState(new Set());
   const [isLoaded, setIsLoaded] = useState(false);
   const [imageHeight, setImageHeight] = useState(300);
   const [isInView, setIsInView] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const itemRef = useRef(null);
 
   // Intersection observer for better performance
@@ -241,10 +262,10 @@ const MasonryItem = React.memo(({ image, index, onImageClick }) => {
     <div ref={itemRef} className="w-full">
       {isInView && (
         <>
-          <MorphingDialog>
-            <MorphingDialogTrigger className="group relative w-full hidden md:block">
+          {/* Desktop version with modal */}
+          <div className="group relative w-full hidden md:block">
             <div 
-              className={`relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 hover:border-purple-400/50 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-purple-500/20 will-change-transform ${
+              className={`relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 hover:border-purple-400/50 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-purple-500/20 will-change-transform cursor-pointer ${
                 isLoaded ? 'opacity-100' : 'opacity-0'
               }`}
               style={{ 
@@ -252,6 +273,7 @@ const MasonryItem = React.memo(({ image, index, onImageClick }) => {
                 transform: 'translateZ(0)', // GPU acceleration
                 contentVisibility: 'auto'
               }}
+              onClick={() => setIsModalOpen(true)}
             >
               <OptimizedImage
                 src={image.img}
@@ -269,14 +291,20 @@ const MasonryItem = React.memo(({ image, index, onImageClick }) => {
                 {/* Top actions */}
                 <div className="flex justify-end space-x-2">
                   <button
-                    onClick={(e) => downloadImage(image.img, image.alt, e)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      downloadImage(image.img, image.alt, e);
+                    }}
                     className="p-2 bg-black/40 backdrop-blur-sm rounded-full hover:bg-black/60 transition-colors duration-200 transform hover:scale-110 will-change-transform"
                     aria-label="Download image"
                   >
                     <Download size={14} className="text-white" />
                   </button>
                   <button
-                    onClick={(e) => toggleLike(image.id, e)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleLike(image.id, e);
+                    }}
                     className="p-2 bg-black/40 backdrop-blur-sm rounded-full hover:bg-black/60 transition-colors duration-200 transform hover:scale-110 will-change-transform"
                     aria-label="Like image"
                   >
@@ -317,106 +345,107 @@ const MasonryItem = React.memo(({ image, index, onImageClick }) => {
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-cyan-500/10 rounded-2xl"></div>
               </div>
             </div>
-          </MorphingDialogTrigger>
+          </div>
 
-          <MorphingDialogContainer>
-            <MorphingDialogContent className="bg-transparent">
-              <div className="relative">
-                <MorphingDialogImage
-                  src={image.img}
-                  alt={image.alt}
-                  className="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl"
-                />
-                
-                <MorphingDialogClose className="absolute -top-4 -right-4 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-gray-800 hover:text-gray-900 shadow-lg transition-all duration-200">
-                  <X size={18} />
-                </MorphingDialogClose>
+          {/* Modal for desktop */}
+          <SimpleModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+            <div className="relative">
+              <img
+                src={image.img}
+                alt={image.alt}
+                className="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl"
+              />
+              
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="absolute -top-4 -right-4 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-gray-800 hover:text-gray-900 shadow-lg transition-all duration-200"
+              >
+                <X size={18} />
+              </button>
 
-                {/* Enhanced image info overlay */}
-                <div className="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md rounded-lg p-4">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2 flex-wrap">
-                        <span className="px-2 py-1 text-xs font-medium text-purple-300 bg-purple-900/50 rounded-full">
-                          {image.event}
+              {/* Enhanced image info overlay */}
+              <div className="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md rounded-lg p-4">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2 flex-wrap">
+                      <span className="px-2 py-1 text-xs font-medium text-purple-300 bg-purple-900/50 rounded-full">
+                        {image.event}
+                      </span>
+                      {image.category && (
+                        <span className="px-2 py-1 text-xs font-medium text-cyan-300 bg-cyan-900/50 rounded-full">
+                          {image.category}
                         </span>
-                        {image.category && (
-                          <span className="px-2 py-1 text-xs font-medium text-cyan-300 bg-cyan-900/50 rounded-full">
-                            {image.category}
-                          </span>
-                        )}
-                        {image.tags && image.tags.slice(0, 2).map((tag, index) => (
-                          <span key={index} className="px-2 py-1 text-xs font-medium text-gray-300 bg-gray-700/50 rounded-full">
-                            #{tag}
-                          </span>
-                        ))}
-                      </div>
-                      <h3 className="text-lg font-semibold text-white mb-1" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
-                        {image.alt}
-                      </h3>
-                      <p className="text-sm text-gray-300">
-                        High resolution • Masonry view
-                      </p>
+                      )}
+                      {image.tags && image.tags.slice(0, 2).map((tag, index) => (
+                        <span key={index} className="px-2 py-1 text-xs font-medium text-gray-300 bg-gray-700/50 rounded-full">
+                          #{tag}
+                        </span>
+                      ))}
                     </div>
-                    <div className="flex gap-2 ml-4">
-                      <button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          downloadImage(image.img, image.alt, e);
-                        }}
-                        className="p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors duration-200"
-                      >
-                        <Download size={16} className="text-white" />
-                      </button>
-                    </div>
+                    <h3 className="text-lg font-semibold text-white mb-1" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
+                      {image.alt}
+                    </h3>
+                    <p className="text-sm text-gray-300">
+                      High resolution • Masonry view
+                    </p>
+                  </div>
+                  <div className="flex gap-2 ml-4">
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        downloadImage(image.img, image.alt, e);
+                      }}
+                      className="p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors duration-200"
+                    >
+                      <Download size={16} className="text-white" />
+                    </button>
                   </div>
                 </div>
               </div>
-            </MorphingDialogContent>
-          </MorphingDialogContainer>
-        </MorphingDialog>
+            </div>
+          </SimpleModal>
 
-        {/* Simple image display for mobile devices (no overlay) */}
-        <div className="md:hidden relative">
-          <div 
-            className={`relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 transition-all duration-500 will-change-transform ${
-              isLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{ 
-              height: `${imageHeight}px`,
-              transform: 'translateZ(0)', // GPU acceleration
-              contentVisibility: 'auto'
-            }}
-          >
-            <OptimizedImage
-              src={image.img}
-              alt={image.alt}
-              className="w-full h-full object-cover transition-transform duration-700 will-change-transform"
-              onLoad={() => setIsLoaded(true)}
-              loading="lazy"
-            />
-            
-            {/* Simple overlay with just image info for mobile */}
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3">
-              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <span className="px-2 py-1 text-xs font-medium text-purple-300 bg-purple-900/50 rounded-full border border-purple-400/30">
-                  {image.event}
-                </span>
-                {image.category && (
-                  <span className="px-2 py-1 text-xs font-medium text-cyan-300 bg-cyan-900/50 rounded-full border border-cyan-400/30">
-                    {image.category}
+          {/* Simple image display for mobile devices (no overlay) */}
+          <div className="md:hidden relative">
+            <div 
+              className={`relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 transition-all duration-500 will-change-transform ${
+                isLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
+              style={{ 
+                height: `${imageHeight}px`,
+                transform: 'translateZ(0)', // GPU acceleration
+                contentVisibility: 'auto'
+              }}
+            >
+              <OptimizedImage
+                src={image.img}
+                alt={image.alt}
+                className="w-full h-full object-cover transition-transform duration-700 will-change-transform"
+                onLoad={() => setIsLoaded(true)}
+                loading="lazy"
+              />
+              
+              {/* Simple overlay with just image info for mobile */}
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <span className="px-2 py-1 text-xs font-medium text-purple-300 bg-purple-900/50 rounded-full border border-purple-400/30">
+                    {image.event}
                   </span>
-                )}
+                  {image.category && (
+                    <span className="px-2 py-1 text-xs font-medium text-cyan-300 bg-cyan-900/50 rounded-full border border-cyan-400/30">
+                      {image.category}
+                    </span>
+                  )}
+                </div>
+                <h4 
+                  className="text-white font-semibold text-sm leading-tight"
+                  style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}
+                >
+                  {image.alt}
+                </h4>
               </div>
-              <h4 
-                className="text-white font-semibold text-sm leading-tight"
-                style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}
-              >
-                {image.alt}
-              </h4>
             </div>
           </div>
-        </div>
         </>
       )}
     </div>
@@ -483,7 +512,7 @@ const GalleryFilters = ({ images, onFilterChange, category }) => {
   );
 };
 
-const GalleryMasonry = ({ images, title, category }) => {
+const GalleryMasonry = ({ images, title }) => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -531,7 +560,6 @@ const GalleryMasonry = ({ images, title, category }) => {
                   <MasonryItem
                     image={image}
                     index={index}
-                    onImageClick={() => {}}
                   />
                 </div>
               ))}

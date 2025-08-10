@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { createImagePlaceholder } from '../utils/imageOptimization';
 
 const OptimizedImage = ({ 
   src, 
