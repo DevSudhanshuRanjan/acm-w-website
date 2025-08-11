@@ -405,15 +405,14 @@ const MasonryItem = React.memo(({ image, index }) => {
 
           {/* Modal for desktop */}
           <SimpleModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-            <div className="relative flex items-center justify-center p-12">
-              <div className="image-container relative">
+            <div className="relative flex flex-col items-center justify-center p-8">
+              <div className="relative">
                 <img
                   src={image.img}
                   alt={image.alt}
                   className="max-w-[60vw] max-h-[60vh] object-contain rounded-xl shadow-2xl"
                   style={{ 
                     display: 'block',
-                    margin: '0 auto',
                     minWidth: 'min(350px, 50vw)',
                     minHeight: 'min(250px, 35vh)'
                   }}
@@ -421,48 +420,48 @@ const MasonryItem = React.memo(({ image, index }) => {
                 
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="close-button absolute top-0 right-0"
+                  className="close-button absolute -top-4 -right-4"
                 >
                   <X size={18} />
                 </button>
+              </div>
 
-                {/* Enhanced image info overlay */}
-                <div className="absolute -bottom-8 left-0 right-0 bg-black/90 backdrop-blur-md rounded-lg p-4 shadow-xl">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2 flex-wrap">
-                        <span className="px-3 py-1 text-xs font-medium text-purple-300 bg-purple-900/60 rounded-full border border-purple-400/30">
-                          {image.event}
+              {/* Enhanced image info below the image */}
+              <div className="mt-6 bg-black/90 backdrop-blur-md rounded-lg p-4 shadow-xl max-w-[60vw] w-full">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2 flex-wrap">
+                      <span className="px-3 py-1 text-xs font-medium text-purple-300 bg-purple-900/60 rounded-full border border-purple-400/30">
+                        {image.event}
+                      </span>
+                      {image.category && (
+                        <span className="px-3 py-1 text-xs font-medium text-cyan-300 bg-cyan-900/60 rounded-full border border-cyan-400/30">
+                          {image.category}
                         </span>
-                        {image.category && (
-                          <span className="px-3 py-1 text-xs font-medium text-cyan-300 bg-cyan-900/60 rounded-full border border-cyan-400/30">
-                            {image.category}
-                          </span>
-                        )}
-                        {image.tags && image.tags.slice(0, 2).map((tag, index) => (
-                          <span key={index} className="px-3 py-1 text-xs font-medium text-gray-300 bg-gray-700/60 rounded-full border border-gray-500/30">
-                            #{tag}
-                          </span>
-                        ))}
-                      </div>
-                      <h3 className="text-lg font-semibold text-white mb-1" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
-                        {image.alt}
-                      </h3>
-                      <p className="text-sm text-gray-300">
-                        High resolution • Gallery view
-                      </p>
+                      )}
+                      {image.tags && image.tags.slice(0, 2).map((tag, index) => (
+                        <span key={index} className="px-3 py-1 text-xs font-medium text-gray-300 bg-gray-700/60 rounded-full border border-gray-500/30">
+                          #{tag}
+                        </span>
+                      ))}
                     </div>
-                    <div className="flex gap-2 ml-4">
-                      <button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          downloadImage(image.img, image.alt, e);
-                        }}
-                        className="p-2 bg-white/15 hover:bg-white/25 rounded-full transition-colors duration-200 border border-white/20"
-                      >
-                        <Download size={16} className="text-white" />
-                      </button>
-                    </div>
+                    <h3 className="text-lg font-semibold text-white mb-1" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
+                      {image.alt}
+                    </h3>
+                    <p className="text-sm text-gray-300">
+                      High resolution • Gallery view
+                    </p>
+                  </div>
+                  <div className="flex gap-2 ml-4">
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        downloadImage(image.img, image.alt, e);
+                      }}
+                      className="p-2 bg-white/15 hover:bg-white/25 rounded-full transition-colors duration-200 border border-white/20"
+                    >
+                      <Download size={16} className="text-white" />
+                    </button>
                   </div>
                 </div>
               </div>
