@@ -315,7 +315,7 @@ const PrinciplesSection = () => {
 
 const AboutMissionVisionValues = () => {
   return (
-    <section className="mvv-section w-full relative text-white py-16 md:py-20 overflow-hidden">
+    <section id="AboutMissionVisionValues" className="mvv-section w-full relative text-white py-16 md:py-20 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-[#1a0033] via-[#0d1b2a] to-[#000000] z-[-1]" />
 
       {/* Animated background elements */}
@@ -324,7 +324,7 @@ const AboutMissionVisionValues = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* Section Header */}
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-violet-400 via-cyan-500 to-violet-400 bg-clip-text text-transparent mb-6">
+          <h2 id="who-we-are" className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-violet-400 via-cyan-500 to-violet-400 bg-clip-text text-transparent mb-6">
             WHO WE ARE
           </h2>
           <div className="w-32 h-1 bg-gradient-to-r from-violet-500 to-cyan-500 mx-auto rounded-full mb-6"></div>

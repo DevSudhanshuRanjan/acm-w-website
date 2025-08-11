@@ -231,6 +231,139 @@
   -webkit-backdrop-filter: blur(20px);
 }
 
+/* Perfect centering for gallery modal */
+.gallery-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 4rem;
+  box-sizing: border-box;
+}
+
+.gallery-modal-content {
+  position: relative;
+  max-width: 70vw;
+  max-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.gallery-modal-content img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  min-width: min(300px, 45vw);
+  min-height: min(200px, 30vh);
+}
+
+/* Close button styling for better visibility */
+.gallery-modal .close-button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 50;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.gallery-modal .close-button:hover {
+  background: rgba(0, 0, 0, 0.9);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #e5e7eb;
+}
+
+/* Image container styling */
+.gallery-modal .image-container {
+  position: relative;
+  display: inline-block;
+  border-radius: 12px;
+  overflow: visible;
+  margin: 2rem;
+  margin-bottom: 3rem;
+}
+
+.gallery-modal .image-container img {
+  display: block;
+  border-radius: 12px;
+}
+
+/* Responsive adjustments for moderate sizing */
+@media (min-width: 1024px) {
+  .gallery-modal-content {
+    max-width: 65vw;
+    max-height: 65vh;
+  }
+  
+  .gallery-modal-content img {
+    min-width: min(350px, 50vw);
+    min-height: min(250px, 35vh);
+  }
+}
+
+@media (min-width: 1280px) {
+  .gallery-modal-content {
+    max-width: 60vw;
+    max-height: 60vh;
+  }
+  
+  .gallery-modal-content img {
+    min-width: min(400px, 45vw);
+    min-height: min(300px, 30vh);
+  }
+}
+
+/* Ensure modal works on all screen sizes */
+@media (max-width: 768px) {
+  .gallery-modal {
+    padding: 2rem;
+  }
+  
+  .gallery-modal-content {
+    max-width: 85vw;
+    max-height: 85vh;
+    padding: 2rem;
+  }
+  
+  .gallery-modal-content img {
+    min-width: min(250px, 40vw);
+    min-height: min(150px, 25vh);
+  }
+  
+  .gallery-modal .image-container {
+    margin: 1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+/* Prevent modal from appearing on mobile (as requested) */
+@media (max-width: 767px) {
+  .gallery-modal {
+    display: none !important;
+  }
+}
+
 /* Mobile optimizations */
 @media (max-width: 768px) {
   .masonry-columns {

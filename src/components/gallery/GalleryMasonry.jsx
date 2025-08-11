@@ -3,26 +3,82 @@ import { X, ZoomIn, Download, Heart, Filter, Search } from 'lucide-react';
 
 // Simple Modal Components to replace MorphingDialog
 const SimpleModal = ({ isOpen, onClose, children }) => {
+  const [scrollPosition, setScrollPosition] = useState(0);
+
   useEffect(() => {
     if (isOpen) {
+      // Store current scroll position
+      const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+      setScrollPosition(currentScrollY);
+      
+      // Prevent body scroll
       document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${currentScrollY}px`;
+      document.body.style.width = '100%';
+      
+      // Hide navbar when modal is open
+      const navbar = document.querySelector('.navbar-container');
+      if (navbar) {
+        navbar.style.display = 'none';
+      }
     } else {
-      document.body.style.overflow = 'unset';
+      // Restore body scroll and position
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      
+      // Restore scroll position immediately
+      window.scrollTo(0, scrollPosition);
+      
+      // Show navbar when modal is closed
+      const navbar = document.querySelector('.navbar-container');
+      if (navbar) {
+        navbar.style.display = 'block';
+      }
     }
+    
     return () => {
-      document.body.style.overflow = 'unset';
+      // Cleanup on unmount - ensure navbar is visible and restore scroll
+      const navbar = document.querySelector('.navbar-container');
+      if (navbar) {
+        navbar.style.display = 'block';
+      }
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
     };
-  }, [isOpen]);
+  }, [isOpen, scrollPosition]);
+
+  // Handle escape key
+  useEffect(() => {
+    const handleEscapeKey = (event) => {
+      if (event.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener('keydown', handleEscapeKey);
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleEscapeKey);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="gallery-modal">
       <div 
-        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/80 backdrop-blur-sm modal-backdrop"
         onClick={onClose}
+        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
       />
-      <div className="relative z-10 max-w-4xl max-h-[90vh] overflow-auto">
+      <div className="gallery-modal-content">
         {children}
       </div>
     </div>
@@ -349,56 +405,64 @@ const MasonryItem = React.memo(({ image, index }) => {
 
           {/* Modal for desktop */}
           <SimpleModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-            <div className="relative">
-              <img
-                src={image.img}
-                alt={image.alt}
-                className="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl"
-              />
-              
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="absolute -top-4 -right-4 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-gray-800 hover:text-gray-900 shadow-lg transition-all duration-200"
-              >
-                <X size={18} />
-              </button>
+            <div className="relative flex items-center justify-center p-12">
+              <div className="image-container relative">
+                <img
+                  src={image.img}
+                  alt={image.alt}
+                  className="max-w-[60vw] max-h-[60vh] object-contain rounded-xl shadow-2xl"
+                  style={{ 
+                    display: 'block',
+                    margin: '0 auto',
+                    minWidth: 'min(350px, 50vw)',
+                    minHeight: 'min(250px, 35vh)'
+                  }}
+                />
+                
+                <button
+                  onClick={() => setIsModalOpen(false)}
+                  className="close-button absolute top-0 right-0"
+                >
+                  <X size={18} />
+                </button>
 
-              {/* Enhanced image info overlay */}
-              <div className="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-md rounded-lg p-4">
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2 flex-wrap">
-                      <span className="px-2 py-1 text-xs font-medium text-purple-300 bg-purple-900/50 rounded-full">
-                        {image.event}
-                      </span>
-                      {image.category && (
-                        <span className="px-2 py-1 text-xs font-medium text-cyan-300 bg-cyan-900/50 rounded-full">
-                          {image.category}
+                {/* Enhanced image info overlay */}
+                <div className="absolute -bottom-8 left-0 right-0 bg-black/90 backdrop-blur-md rounded-lg p-4 shadow-xl">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-2 flex-wrap">
+                        <span className="px-3 py-1 text-xs font-medium text-purple-300 bg-purple-900/60 rounded-full border border-purple-400/30">
+                          {image.event}
                         </span>
-                      )}
-                      {image.tags && image.tags.slice(0, 2).map((tag, index) => (
-                        <span key={index} className="px-2 py-1 text-xs font-medium text-gray-300 bg-gray-700/50 rounded-full">
-                          #{tag}
-                        </span>
-                      ))}
+                        {image.category && (
+                          <span className="px-3 py-1 text-xs font-medium text-cyan-300 bg-cyan-900/60 rounded-full border border-cyan-400/30">
+                            {image.category}
+                          </span>
+                        )}
+                        {image.tags && image.tags.slice(0, 2).map((tag, index) => (
+                          <span key={index} className="px-3 py-1 text-xs font-medium text-gray-300 bg-gray-700/60 rounded-full border border-gray-500/30">
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
+                      <h3 className="text-lg font-semibold text-white mb-1" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
+                        {image.alt}
+                      </h3>
+                      <p className="text-sm text-gray-300">
+                        High resolution • Gallery view
+                      </p>
                     </div>
-                    <h3 className="text-lg font-semibold text-white mb-1" style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
-                      {image.alt}
-                    </h3>
-                    <p className="text-sm text-gray-300">
-                      High resolution • Masonry view
-                    </p>
-                  </div>
-                  <div className="flex gap-2 ml-4">
-                    <button 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        downloadImage(image.img, image.alt, e);
-                      }}
-                      className="p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors duration-200"
-                    >
-                      <Download size={16} className="text-white" />
-                    </button>
+                    <div className="flex gap-2 ml-4">
+                      <button 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          downloadImage(image.img, image.alt, e);
+                        }}
+                        className="p-2 bg-white/15 hover:bg-white/25 rounded-full transition-colors duration-200 border border-white/20"
+                      >
+                        <Download size={16} className="text-white" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>

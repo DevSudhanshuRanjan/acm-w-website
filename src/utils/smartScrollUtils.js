@@ -194,7 +194,7 @@ export const pageScrollConfigs = {
     offset: 80
   },
   about: {
-    targets: ['#about-content', '.about-content', '.mission-section', '.about-page .max-w-6xl', 'section:not(.hero):not([class*="hero"])'],
+    targets: ['#AboutMissionVisionValues', '#who-we-are', '#about-content', '.about-content', '.mission-section', '.mvv-section', '.about-page .max-w-6xl', 'section:not(.hero):not([class*="hero"])'],
     offset: 80
   },
   team: {
