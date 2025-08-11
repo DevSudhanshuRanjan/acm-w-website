@@ -310,7 +310,7 @@ const OrganizationalChart = () => {
         }`}
     >
       <div className="bg-gradient-to-br from-violet-600/10 to-cyan-600/10 backdrop-blur-md border border-violet-400/20 rounded-3xl p-8 md:p-12">
-        <h3 className="text-2xl md:text-3xl font-bold text-center text-white mb-8 bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+        <h3 className="text-2xl md:text-3xl font-bold text-center mb-8 bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
           Our Organizational Structure
         </h3>
 
@@ -346,7 +346,7 @@ const OrganizationalChart = () => {
 
 const AboutHierarchySection = () => {
   return (
-    <section className="hierarchy-section w-full relative text-white py-16 md:py-20 overflow-hidden">
+    <section className="hierarchy-section w-full relative py-16 md:py-20 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-[#000000] via-[#1a0033] to-[#0d1b2a] z-[-1]" />
 
       {/* Animated background elements */}
