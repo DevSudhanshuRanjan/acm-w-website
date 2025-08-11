@@ -4,76 +4,112 @@ import { createOptimizedObserver, getDevicePerformance } from '../../utils/scrol
 // Committee position data structure
 const committeeStructure = [
   {
-    category: 'Executive Leadership',
-    icon: '👑',
-    colorScheme: 'violet',
+    category: "Technical Excellence",
+    icon: "💻",
+    colorScheme: "cyan",
     positions: [
-      { title: 'Chairperson', description: 'Leading the chapter with vision and strategic direction' },
-      { title: 'Vice-Chairperson', description: 'Supporting leadership and overseeing operations' },
-      { title: 'Secretary', description: 'Managing communications and administrative duties' },
-      { title: 'Treasurer', description: 'Financial oversight and budget management' }
-    ]
+      {
+        title: "Technical Head",
+        description: "Spearheading technical initiatives and innovation",
+      },
+      {
+        title: "Joint Technical Head",
+        description: "Supporting technical operations and development",
+      },
+    ],
   },
   {
-    category: 'Technical Excellence',
-    icon: '💻',
-    colorScheme: 'cyan',
+    category: "Events & Engagement",
+    icon: "🎪",
+    colorScheme: "violet",
     positions: [
-      { title: 'Technical Head', description: 'Spearheading technical initiatives and innovation' },
-      { title: 'Joint Technical Head', description: 'Supporting technical operations and development' }
-    ]
+      {
+        title: "Event Head",
+        description: "Organizing impactful events and workshops",
+      },
+      {
+        title: "Joint Event Head",
+        description: "Coordinating event logistics and execution",
+      },
+    ],
   },
   {
-    category: 'Events & Engagement',
-    icon: '🎪',
-    colorScheme: 'violet',
+    category: "Public Relations & Sponsorship",
+    icon: "🤝",
+    colorScheme: "cyan",
     positions: [
-      { title: 'Event Head', description: 'Organizing impactful events and workshops' },
-      { title: 'Joint Event Head', description: 'Coordinating event logistics and execution' }
-    ]
+      {
+        title: "PR & Sponsorship Head",
+        description: "Building partnerships and securing sponsorships",
+      },
+      {
+        title: "Joint PR & Sponsorship Head",
+        description: "Enhancing public relations and outreach",
+      },
+    ],
   },
   {
-    category: 'Public Relations & Sponsorship',
-    icon: '🤝',
-    colorScheme: 'cyan',
+    category: "Editorial & Communication",
+    icon: "📝",
+    colorScheme: "violet",
     positions: [
-      { title: 'PR & Sponsorship Head', description: 'Building partnerships and securing sponsorships' },
-      { title: 'Joint PR & Sponsorship Head', description: 'Enhancing public relations and outreach' }
-    ]
+      {
+        title: "Editorial Head",
+        description: "Managing content creation and publications",
+      },
+    ],
   },
   {
-    category: 'Editorial & Communication',
-    icon: '📝',
-    colorScheme: 'violet',
+    category: "Design and Graphics",
+    icon: "🎨",
+    colorScheme: "pink",
     positions: [
-      { title: 'Editorial Head', description: 'Managing content creation and publications' }
-    ]
+      {
+        title: "Design Head",
+        description: "Creating visual identity and design assets",
+      },
+      {
+        title: "Joint Design Head",
+        description: "Supporting design initiatives and graphics",
+      },
+    ],
   },
   {
-    category: 'Design & Visual Excellence',
-    icon: '🎨',
-    colorScheme: 'pink',
+    category: "VFX and Multimedia",
+    icon: "🎨",
+    colorScheme: "cyan",
     positions: [
-      { title: 'Design Head', description: 'Creating visual identity and design assets' },
-      { title: 'Joint Design Head', description: 'Supporting design initiatives and graphics' },
-      { title: 'VFX Head', description: 'Managing video effects and multimedia content' }
-    ]
+      {
+        title: "VFX Head",
+        description: "Managing video effects and multimedia content",
+      },
+      {
+        title: "Joint VFX Head",
+        description: "Supporting video effects and multimedia content",
+      },
+    ],
   },
   {
-    category: 'Social Impact & Operations',
-    icon: '🌍',
-    colorScheme: 'orange',
+    category: "Social Impact & Operations",
+    icon: "🌍",
+    colorScheme: "orange",
     positions: [
-      { title: 'CSR Head', description: 'Leading community service and social responsibility' },
-      { title: 'Operations Head', description: 'Managing day-to-day operations and logistics' }
-    ]
-  }
+      {
+        title: "CSR Head",
+        description: "Leading community service and social responsibility",
+      },
+      {
+        title: "Operations Head",
+        description: "Managing day-to-day operations and logistics",
+      },
+    ],
+  },
 ];
 
 // Floating organizational icons
 const OrgIcon = ({ icon, delay, position, color, isVisible }) => {
   const { isMobile, isLowEnd } = getDevicePerformance();
-  
+
   if (isLowEnd) return null;
 
   const colors = {
@@ -87,11 +123,10 @@ const OrgIcon = ({ icon, delay, position, color, isVisible }) => {
   };
 
   return (
-    <div 
-      className={`absolute text-xl md:text-2xl transition-all duration-500 will-change-transform ${colors[color]} ${
-        isVisible ? 'animate-float-gentle' : ''
-      }`}
-      style={{ 
+    <div
+      className={`absolute text-xl md:text-2xl transition-all duration-500 will-change-transform ${colors[color]} ${isVisible ? 'animate-float-gentle' : ''
+        }`}
+      style={{
         ...position,
         animationDelay: `${delay}ms`,
         animationDuration: isMobile ? '5s' : '7s',
@@ -111,7 +146,7 @@ const HierarchyBackground = () => {
 
   useEffect(() => {
     if (isLowEnd) return;
-    
+
     const observer = createOptimizedObserver(
       (entry) => {
         setIsVisible(entry.isIntersecting);
@@ -196,13 +231,12 @@ const CommitteeCard = ({ category, icon, colorScheme, positions, delay }) => {
   const colors = colorMap[colorScheme] || colorMap.violet; // Fallback to violet if colorScheme is undefined
 
   return (
-    <div 
+    <div
       ref={observerRef}
-      className={`group relative overflow-hidden bg-gradient-to-br ${colors.bg} backdrop-blur-md border ${colors.border} rounded-3xl p-6 md:p-8 transform transition-all duration-700 will-change-transform ${
-        isVisible 
-          ? 'opacity-100 translate-y-0 scale-100' 
-          : 'opacity-0 translate-y-8 scale-95'
-      } hover:scale-105 hover:-translate-y-2 hover:${colors.glow}`}
+      className={`group relative overflow-hidden bg-gradient-to-br ${colors.bg} backdrop-blur-md border ${colors.border} rounded-3xl p-6 md:p-8 transform transition-all duration-700 will-change-transform ${isVisible
+        ? 'opacity-100 translate-y-0 scale-100'
+        : 'opacity-0 translate-y-8 scale-95'
+        } hover:scale-105 hover:-translate-y-2 hover:${colors.glow}`}
       style={{ transform: 'translate3d(0, 0, 0)' }}
     >
       {/* Animated background glow */}
@@ -223,7 +257,7 @@ const CommitteeCard = ({ category, icon, colorScheme, positions, delay }) => {
         {/* Positions */}
         <div className="space-y-4">
           {positions.map((position, index) => (
-            <div 
+            <div
               key={index}
               className="border-l-4 border-white/20 pl-4 group-hover:border-white/40 transition-colors duration-300"
             >
@@ -270,17 +304,16 @@ const OrganizationalChart = () => {
   }, []);
 
   return (
-    <div 
+    <div
       ref={observerRef}
-      className={`mt-16 md:mt-20 transition-all duration-1000 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-      }`}
+      className={`mt-16 md:mt-20 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}
     >
       <div className="bg-gradient-to-br from-violet-600/10 to-cyan-600/10 backdrop-blur-md border border-violet-400/20 rounded-3xl p-8 md:p-12">
         <h3 className="text-2xl md:text-3xl font-bold text-center text-white mb-8 bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
           Our Organizational Structure
         </h3>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
           <div className="space-y-4">
             <div className="w-16 h-16 bg-gradient-to-r from-violet-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto">
@@ -289,7 +322,7 @@ const OrganizationalChart = () => {
             <h4 className="text-lg font-semibold text-white">Leadership Tier</h4>
             <p className="text-gray-400 text-sm">Strategic decision-making and vision setting</p>
           </div>
-          
+
           <div className="space-y-4">
             <div className="w-16 h-16 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center mx-auto">
               <span className="text-white text-2xl">⚡</span>
@@ -297,7 +330,7 @@ const OrganizationalChart = () => {
             <h4 className="text-lg font-semibold text-white">Operational Heads</h4>
             <p className="text-gray-400 text-sm">Managing specific domains and initiatives</p>
           </div>
-          
+
           <div className="space-y-4">
             <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto">
               <span className="text-white text-2xl">👥</span>
@@ -323,7 +356,7 @@ const AboutHierarchySection = () => {
         {/* Section Header */}
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-violet-400 via-cyan-500 to-violet-400 bg-clip-text text-transparent mb-6">
-            HIERARCHY & COMMITTEE
+            OUR COMMITTEEs
           </h2>
           <div className="w-32 h-1 bg-gradient-to-r from-violet-500 to-cyan-500 mx-auto rounded-full mb-6"></div>
           <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
