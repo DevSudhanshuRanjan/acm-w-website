@@ -208,7 +208,7 @@ const ContactForm = () => {
           {/* Input fields */}
           {inputFields.map(({ name, type, placeholder, icon: Icon, required }, index) => (
             <div key={name} className={`relative group/input transform transition-all duration-500 ${isVisible ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'}`} style={{ transitionDelay: `${index * 100}ms` }}>
-              <Icon className={`absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 transition-all duration-300 ${focusedField === name ? 'text-cyan-400 scale-110' : fieldErrors[name] ? 'text-red-400' : 'text-violet-400'}`} />
+              <Icon className={`absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 transition-all duration-300 ${focusedField === name ? 'text-cyan-400' : fieldErrors[name] ? 'text-red-400' : 'text-violet-400'}`} />
               <input
                 type={type}
                 name={name}
@@ -221,19 +221,17 @@ const ContactForm = () => {
                   fieldErrors[name] 
                     ? 'border-red-500 ring-red-500/50 bg-red-900/20' 
                     : focusedField === name 
-                      ? 'border-cyan-500 ring-cyan-500/50 bg-gray-800/70 scale-105' 
+                      ? 'border-cyan-500 ring-cyan-500/50 bg-gray-800/70' 
                       : 'border-gray-700 focus:ring-violet-500 focus:border-violet-500'
                 }`}
+                style={focusedField === name ? {
+                  background: fieldErrors[name] 
+                    ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.2)), rgba(31, 41, 55, 0.7)'
+                    : 'linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.2)), rgba(31, 41, 55, 0.7)'
+                } : {}}
                 placeholder={placeholder}
               />
-              {/* Input highlight effect */}
-              <div className={`absolute inset-0 rounded-xl bg-gradient-to-r transition-opacity duration-300 pointer-events-none ${
-                fieldErrors[name] 
-                  ? 'from-red-500/20 to-red-500/20 opacity-100' 
-                  : focusedField === name 
-                    ? 'from-violet-500/20 to-cyan-500/20 opacity-100' 
-                    : 'from-violet-500/20 to-cyan-500/20 opacity-0'
-              }`}></div>
+              {/* Remove the separate highlight div */}
               {/* Error message */}
               {fieldErrors[name] && (
                 <p className="mt-2 text-sm text-red-400 flex items-center">
@@ -246,7 +244,7 @@ const ContactForm = () => {
 
           {/* Message textarea */}
           <div className={`relative group/input transform transition-all duration-500 ${isVisible ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'}`} style={{ transitionDelay: '200ms' }}>
-            <MessageSquare className={`absolute left-4 top-4 h-5 w-5 transition-all duration-300 ${focusedField === 'message' ? 'text-cyan-400 scale-110' : fieldErrors.message ? 'text-red-400' : 'text-violet-400'}`} />
+            <MessageSquare className={`absolute left-4 top-4 h-5 w-5 transition-all duration-300 ${focusedField === 'message' ? 'text-cyan-400' : fieldErrors.message ? 'text-red-400' : 'text-violet-400'}`} />
             <textarea
               name="message"
               value={formData.message}
@@ -259,19 +257,17 @@ const ContactForm = () => {
                 fieldErrors.message 
                   ? 'border-red-500 ring-red-500/50 bg-red-900/20' 
                   : focusedField === 'message' 
-                    ? 'border-cyan-500 ring-cyan-500/50 bg-gray-800/70 scale-105' 
+                    ? 'border-cyan-500 ring-cyan-500/50 bg-gray-800/70' 
                     : 'border-gray-700 focus:ring-violet-500 focus:border-violet-500'
               }`}
+              style={focusedField === 'message' ? {
+                background: fieldErrors.message 
+                  ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.2)), rgba(31, 41, 55, 0.7)'
+                  : 'linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.2)), rgba(31, 41, 55, 0.7)'
+              } : {}}
               placeholder="Tell us about your project, question, or just say hello..."
             />
-            {/* Textarea highlight effect */}
-            <div className={`absolute inset-0 rounded-xl bg-gradient-to-r transition-opacity duration-300 pointer-events-none ${
-              fieldErrors.message 
-                ? 'from-red-500/20 to-red-500/20 opacity-100' 
-                : focusedField === 'message' 
-                  ? 'from-violet-500/20 to-cyan-500/20 opacity-100' 
-                  : 'from-violet-500/20 to-cyan-500/20 opacity-0'
-            }`}></div>
+            {/* Remove the separate highlight div */}
             {/* Error message */}
             {fieldErrors.message && (
               <p className="mt-2 text-sm text-red-400 flex items-center">

@@ -5,7 +5,7 @@ export const galleryData = {
   featured: [
     { id: "featured-1", img: img.prodigy1, alt: "Prodigy 24 - Opening Ceremony", event: "Prodigy 24", category: "Events", tags: ["featured", "prodigy", "ceremony"] },
     { id: "featured-2", img: img.hour_of_code1, alt: "Hour of Code - Learning Session", event: "Hour of Code", category: "Workshops", tags: ["featured", "education", "coding"] },
-    { id: "featured-3", img: img.shrelocked1, alt: "Shrelocked - Mystery Challenge", event: "Shrelocked", category: "Competitions", tags: ["featured", "challenge", "mystery"] },
+    { id: "featured-3", img: img.sherlocked1, alt: "Sherlocked - Mystery Challenge", event: "Sherlocked", category: "Competitions", tags: ["featured", "challenge", "mystery"] },
     { id: "featured-4", img: img.prodigy5, alt: "Prodigy 24 - Networking Session", event: "Prodigy 24", category: "Events", tags: ["featured", "networking", "collaboration"] },
   ],
   events: [
@@ -35,12 +35,12 @@ export const galleryData = {
     { id: "cat-3", img: img.code_any_time3, alt: "Code AnyTime - Community Support", event: "Code AnyTime", category: "Workshops", tags: ["coding", "community", "support"] },
   ],
   competitions: [
-    { id: "shr-1", img: img.shrelocked1, alt: "Shrelocked - Mystery Challenge", event: "Shrelocked", category: "Competitions", tags: ["mystery", "challenge", "problem-solving"] },
-    { id: "shr-2", img: img.shrelocked2, alt: "Shrelocked - Problem Solving", event: "Shrelocked", category: "Competitions", tags: ["mystery", "problems", "analytical"] },
-    { id: "shr-3", img: img.shrelocked3, alt: "Shrelocked - Team Strategy", event: "Shrelocked", category: "Competitions", tags: ["mystery", "strategy", "teamwork"] },
-    { id: "shr-4", img: img.shrelocked4, alt: "Shrelocked - Investigation Mode", event: "Shrelocked", category: "Competitions", tags: ["mystery", "investigation", "detective"] },
-    { id: "shr-5", img: img.shrelocked5, alt: "Shrelocked - Clue Discovery", event: "Shrelocked", category: "Competitions", tags: ["mystery", "clues", "discovery"] },
-    { id: "shr-6", img: img.shrelocked6, alt: "Shrelocked - Victory Moments", event: "Shrelocked", category: "Competitions", tags: ["mystery", "victory", "achievement"] },
+    { id: "shr-1", img: img.sherlocked1, alt: "Sherlocked - Mystery Challenge", event: "Sherlocked", category: "Competitions", tags: ["mystery", "challenge", "problem-solving"] },
+    { id: "shr-2", img: img.sherlocked2, alt: "Sherlocked - Problem Solving", event: "Sherlocked", category: "Competitions", tags: ["mystery", "problems", "analytical"] },
+    { id: "shr-3", img: img.sherlocked3, alt: "Sherlocked - Team Strategy", event: "Sherlocked", category: "Competitions", tags: ["mystery", "strategy", "teamwork"] },
+    { id: "shr-4", img: img.sherlocked4, alt: "Sherlocked - Investigation Mode", event: "Sherlocked", category: "Competitions", tags: ["mystery", "investigation", "detective"] },
+    { id: "shr-5", img: img.sherlocked5, alt: "Sherlocked - Clue Discovery", event: "Sherlocked", category: "Competitions", tags: ["mystery", "clues", "discovery"] },
+    { id: "shr-6", img: img.sherlocked6, alt: "Sherlocked - Victory Moments", event: "Sherlocked", category: "Competitions", tags: ["mystery", "victory", "achievement"] },
   ]
 };
 

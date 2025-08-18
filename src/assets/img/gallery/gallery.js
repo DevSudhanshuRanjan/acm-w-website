@@ -17,12 +17,12 @@ import prodigy7 from "./prodigy7.webp";
 import prodigy8 from "./prodigy8.webp";
 import prodigy9 from "./prodigy9.webp";
 import prodigy10 from "./prodigy10.webp";
-import shrelocked1 from "./shrelocked1.webp";
-import shrelocked2 from "./shrelocked2.webp";
-import shrelocked3 from "./shrelocked3.webp";
-import shrelocked4 from "./shrelocked4.webp";
-import shrelocked5 from "./shrelocked5.webp";
-import shrelocked6 from "./shrelocked6.webp";
+import sherlocked1 from "./sherlocked1.webp";
+import sherlocked2 from "./sherlocked2.webp";
+import sherlocked3 from "./sherlocked3.webp";
+import sherlocked4 from "./sherlocked4.webp";
+import sherlocked5 from "./sherlocked5.webp";
+import sherlocked6 from "./sherlocked6.webp";
 import tech_titan_relay1 from "./tech_titan_relay1.webp";
 import tech_titan_relay2 from "./tech_titan_relay2.webp";
 import tech_titan_relay3 from "./tech_titan_relay3.webp";
@@ -47,12 +47,12 @@ const img = {
     prodigy8,
     prodigy9,
     prodigy10,
-    shrelocked1,
-    shrelocked2,
-    shrelocked3,
-    shrelocked4,
-    shrelocked5,
-    shrelocked6,
+    sherlocked1,
+    sherlocked2,
+    sherlocked3,
+    sherlocked4,
+    sherlocked5,
+    sherlocked6,
     tech_titan_relay1,
     tech_titan_relay2,  
     tech_titan_relay3,
