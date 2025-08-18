@@ -4,7 +4,6 @@ import acmLogo from "../assets/img/acm_w.png";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
   const location = useLocation();
 
   const getCurrentPageName = () => {
@@ -44,46 +43,9 @@ const Navbar = () => {
 
           <div className="hidden md:block absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
             <div className="relative flex items-center">
-              <div
-                className={`relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-full shadow-2xl shadow-black/20 transition-all duration-800 ease-out ${isHovered ? "scale-100 shadow-2xl shadow-purple-500/20" : "scale-95"
-                  } before:absolute before:inset-0 before:rounded-full before:bg-gradient-to-r before:from-blue-400/0 before:via-purple-400/20 before:to-pink-400/0 before:opacity-0 before:transition-all before:duration-800 ${isHovered ? "before:opacity-100 before:animate-pulse" : ""}`}
-                onMouseEnter={() => {
-                  document
-                    .querySelector(".current-page-text")
-                    ?.classList.add("hidden");
-                  setIsHovered(true);
-                }}
-                onMouseLeave={() => {
-                  document
-                    .querySelector(".current-page-text")
-                    ?.classList.remove("hidden");
-                  setIsHovered(false);
-                }}
-              >
-                <div
-                  className={`flex items-center transition-all duration-800 ease-out ${isHovered
-                      ? "justify-between px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2.5"
-                      : "justify-center px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2.5"
-                    }`}
-                >
-                  <div
-                    className={`flex items-center space-x-3 transition-all duration-800 ease-out ${isHovered
-                        ? "opacity-100 scale-100"
-                        : "opacity-100 scale-100"
-                      }`}
-                  >
-                    <div className={`small-round-circle-div w-3 h-3 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full shadow-lg transition-all duration-600 ${isHovered ? "animate-pulse shadow-blue-400/50 scale-110" : "animate-pulse shadow-blue-400/50"}`} />
-                    <span className="text-xl current-page-text text-black font-bold tracking-wide drop-shadow-lg">
-                      {currentPage}
-                    </span>
-                  </div>
-
-                  <div
-                    className={`flex items-center space-x-1 transition-all duration-800 ease-out ${isHovered
-                        ? "opacity-100 translate-x-0 pointer-events-auto w-auto ml-4"
-                        : "opacity-0 translate-x-8 pointer-events-none w-0 overflow-hidden"
-                      }`}
-                  >
+              <div className="relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-full shadow-2xl shadow-black/20">
+                <div className="flex items-center justify-center px-3 py-1.5 sm:px-4 sm:py-2 md:px-6 md:py-2.5">
+                  <div className="flex items-center space-x-1">
                     {[
                       ["home", "/"],
                       ["about", "/about"],
@@ -94,15 +56,17 @@ const Navbar = () => {
                       <Link
                         key={href}
                         to={href}
-                        className={`relative px-3 py-1.5 text-xl font-bold transition-all duration-500 rounded-full hover:bg-white/10 group overflow-hidden ${location.pathname === href
+                        className={`relative px-3 py-1.5 text-xl font-bold transition-all duration-500 rounded-full overflow-hidden group ${location.pathname === href
                             ? "text-black bg-white/10 shadow-lg"
                             : "text-black/90 hover:text-black"
                           }`}
-                        style={{
-                          transitionDelay: `${index * 120}ms`,
-                        }}
                       >
-                        <span className="relative z-10">{label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()}</span>
+                        <span className="flex items-center space-x-2 relative z-10">
+                          {location.pathname === href && (
+                            <div className="w-2 h-2 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full animate-pulse shadow-lg shadow-blue-400/50" />
+                          )}
+                          <span>{label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()}</span>
+                        </span>
                         <div
                           className={`absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 transition-all duration-500 ${location.pathname === href
                               ? "opacity-100"
@@ -134,7 +98,7 @@ const Navbar = () => {
           <div className="flex-shrink-0 z-10 relative w-[100px] sm:w-[140px] flex justify-end">
             <button
               onClick={toggleMenu}
-              className="md:hidden p-2 rounded-full hover:bg-white/10 transition-all duration-300"
+              className="md:hidden p-2 rounded-full transition-all duration-300"
               aria-label="Toggle menu"
             >
               <div className="w-5 h-5 flex flex-col justify-center items-center">
