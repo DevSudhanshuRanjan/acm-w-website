@@ -16,8 +16,38 @@ class ErrorBoundary extends React.Component {
       errorInfo: errorInfo
     });
     
-    // Log error details
-    console.error('Error Boundary caught an error:', error, errorInfo);
+    // Enhanced error logging with device information
+    const userAgent = navigator.userAgent;
+    const isIOS = /iPad|iPhone|iPod/.test(userAgent);
+    const isSafari = /Safari/.test(userAgent) && !/Chrome/.test(userAgent);
+    const deviceInfo = {
+      userAgent,
+      isIOS,
+      isSafari,
+      viewport: {
+        width: window.innerWidth,
+        height: window.innerHeight
+      },
+      memory: navigator.deviceMemory || 'unknown',
+      connection: navigator.connection?.effectiveType || 'unknown'
+    };
+    
+    console.error('Error Boundary caught an error:', {
+      error: error.toString(),
+      stack: error.stack,
+      componentStack: errorInfo.componentStack,
+      deviceInfo
+    });
+    
+    // For iOS devices, also try to capture additional context
+    if (isIOS) {
+      console.error('iOS-specific error context:', {
+        standalone: window.navigator.standalone,
+        cookieEnabled: navigator.cookieEnabled,
+        onLine: navigator.onLine,
+        language: navigator.language
+      });
+    }
   }
 
   render() {

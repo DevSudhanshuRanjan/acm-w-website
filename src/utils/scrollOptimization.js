@@ -39,20 +39,31 @@ export const debounce = (func, delay) => {
   };
 };
 
-// Enhanced IntersectionObserver with performance optimizations
+// Enhanced IntersectionObserver with iOS-specific performance optimizations
 export const createOptimizedObserver = (callback, options = {}) => {
-  const { isMobile } = getDevicePerformance();
+  const { isMobile, isIOS, isLowEnd } = getDevicePerformance();
   
   const defaultOptions = {
-    threshold: isMobile ? 0.05 : 0.1, // Lower threshold for mobile
-    rootMargin: isMobile ? '50px' : '100px', // Smaller root margin for mobile
+    threshold: (isIOS || isLowEnd) ? 0.05 : (isMobile ? 0.1 : 0.15),
+    rootMargin: (isIOS || isLowEnd) ? '25px' : (isMobile ? '50px' : '100px'),
     ...options
   };
 
+  // Use higher throttle values for iOS to prevent performance issues
+  const throttleDelay = isIOS ? 150 : (isMobile ? 100 : 50);
+
   return new IntersectionObserver(
     throttle((entries) => {
-      entries.forEach(entry => callback(entry));
-    }, isMobile ? 100 : 50), // Higher throttle for mobile
+      try {
+        entries.forEach(entry => {
+          if (typeof callback === 'function') {
+            callback(entry);
+          }
+        });
+      } catch (error) {
+        console.warn('IntersectionObserver callback error:', error);
+      }
+    }, throttleDelay),
     defaultOptions
   );
 };
@@ -72,18 +83,35 @@ export const prefersReducedMotion = () => {
          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 };
 
-// Performance-aware device detection
+// Enhanced performance-aware device detection with iOS-specific checks
 export const getDevicePerformance = () => {
-  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  const isLowEnd = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+  const userAgent = navigator.userAgent;
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
+  const isIOS = /iPad|iPhone|iPod/.test(userAgent);
+  const isSafari = /Safari/.test(userAgent) && !/Chrome/.test(userAgent);
+  
+  // Enhanced low-end device detection
+  const isLowEnd = (
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+    (isIOS && /iPhone|iPod/.test(userAgent) && !/iPhone1[2-9]|iPhone[2-9]/.test(userAgent)) // Older iPhones
+  );
+  
   const isSlowConnection = navigator.connection && navigator.connection.effectiveType && 
                           ['slow-2g', '2g'].includes(navigator.connection.effectiveType);
   
+  // iOS-specific performance considerations
+  const iosVersion = isIOS ? parseFloat((userAgent.match(/OS (\d+)_(\d+)_?(\d+)?/) || [,13,0,0])[1] + '.' + (userAgent.match(/OS (\d+)_(\d+)_?(\d+)?/) || [,13,0,0])[2]) : null;
+  const isOlderIOS = iosVersion && iosVersion < 14;
+  
   return {
     isMobile,
-    isLowEnd,
+    isIOS,
+    isSafari,
+    isLowEnd: isLowEnd || isOlderIOS,
     isSlowConnection,
-    isHighPerformance: !isMobile && !isLowEnd && !isSlowConnection
+    isHighPerformance: !isMobile && !isLowEnd && !isSlowConnection && !isOlderIOS,
+    iosVersion
   };
 };
 

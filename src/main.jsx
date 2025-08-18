@@ -20,26 +20,68 @@ root.render(
   </React.StrictMode>
 )
 
-// Wrap in try-catch to handle preloader errors gracefully
-try {
-  import('./utils/imagePreloader').then(({ preloadCriticalImages, preloadSecondaryImages }) => {
-    // Preload critical images immediately
-    preloadCriticalImages();
+// Enhanced error handling for iPhone compatibility
+const initializeImagePreloader = async () => {
+  try {
+    // Check if we're on iOS Safari
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
     
-    // Preload secondary images after initial render
-    if (typeof requestIdleCallback === 'function') {
-      requestIdleCallback(() => {
-        preloadSecondaryImages();
-      }, { timeout: 2000 });
-    } else {
-      // Fallback for browsers that don't support requestIdleCallback
+    // Use dynamic import with better error handling
+    const { preloadCriticalImages, preloadSecondaryImages } = await import('./utils/imagePreloader');
+    
+    // Preload critical images immediately but with iOS-specific delays
+    if (isIOS || isSafari) {
+      // iOS needs longer delays to prevent blocking
       setTimeout(() => {
-        preloadSecondaryImages();
-      }, 2000);
+        try {
+          preloadCriticalImages();
+        } catch (error) {
+          console.warn('Critical image preloading failed on iOS:', error);
+        }
+      }, 500);
+    } else {
+      preloadCriticalImages();
     }
-  }).catch(error => {
-    console.warn('Image preloader failed to load:', error);
-  });
-} catch (error) {
-  console.warn('Image preloader module failed to import:', error);
-}
+    
+    // Preload secondary images with enhanced iOS compatibility
+    const scheduleSecondaryPreload = () => {
+      try {
+        preloadSecondaryImages();
+      } catch (error) {
+        console.warn('Secondary image preloading failed:', error);
+      }
+    };
+
+    if (typeof requestIdleCallback === 'function' && !isIOS) {
+      // Don't use requestIdleCallback on iOS as it can be unreliable
+      requestIdleCallback(scheduleSecondaryPreload, { timeout: 3000 });
+    } else {
+      // Use longer timeout for iOS devices
+      const delay = isIOS ? 3000 : 2000;
+      setTimeout(scheduleSecondaryPreload, delay);
+    }
+    
+  } catch (error) {
+    console.warn('Image preloader module failed to load:', error);
+    // Fallback: at least ensure basic functionality works
+    try {
+      // Create a minimal fallback preloader
+      const criticalImages = [
+        '/src/assets/img/acm_w.png',
+        '/src/assets/img/acm_and_acm-w_logo.png'
+      ];
+      
+      criticalImages.forEach(src => {
+        const img = new Image();
+        img.onerror = () => console.warn('Failed to preload:', src);
+        img.src = src;
+      });
+    } catch (fallbackError) {
+      console.warn('Fallback image preloading failed:', fallbackError);
+    }
+  }
+};
+
+// Initialize with proper error boundaries
+initializeImagePreloader();
