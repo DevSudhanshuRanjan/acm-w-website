@@ -66,9 +66,10 @@ const ScrollToTopButton = memo(() => {
                 w-12 h-12 sm:w-14 sm:h-14 
                 bg-gradient-to-r from-purple-500 to-pink-500 
                 rounded-full shadow-lg cursor-pointer
-                flex items-center justify-center 
+                items-center justify-center 
                 transition-all duration-300 ease-in-out
                 hover:scale-110 active:scale-95 hover:shadow-xl
+                hidden md:flex
                 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}
             `}
             style={{
