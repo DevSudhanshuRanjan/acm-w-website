@@ -10,8 +10,8 @@ const LINKS = {
     navigation: [
         { name: 'Home', path: '/' },
         { name: 'About', path: '/about' },
-        { name: 'Gallery', path: '/gallery' },
         { name: 'Team', path: '/team' },
+        { name: 'Gallery', path: '/gallery' },
         { name: 'Contact', path: '/contact' }
     ],
     social: [
