@@ -30,9 +30,9 @@ export const galleryData = {
     { id: "hoc-4", img: img.hour_of_code4, alt: "Hour of Code - Mentorship Program", event: "Hour of Code", category: "Workshops", tags: ["coding", "mentorship", "guidance"] },
     { id: "hoc-5", img: img.hour_of_code5, alt: "Hour of Code - Collaborative Coding", event: "Hour of Code", category: "Workshops", tags: ["coding", "collaboration", "teamwork"] },
     { id: "hoc-6", img: img.hour_of_code6, alt: "Hour of Code - Achievement Celebration", event: "Hour of Code", category: "Workshops", tags: ["coding", "achievement", "success"] },
-    { id: "cat-1", img: img.code_any_time1, alt: "Code Any Time - 24/7 Learning", event: "Code Any Time", category: "Workshops", tags: ["coding", "flexible", "continuous"] },
-    { id: "cat-2", img: img.code_any_time2, alt: "Code Any Time - Flexible Sessions", event: "Code Any Time", category: "Workshops", tags: ["coding", "flexible", "sessions"] },
-    { id: "cat-3", img: img.code_any_time3, alt: "Code Any Time - Community Support", event: "Code Any Time", category: "Workshops", tags: ["coding", "community", "support"] },
+    { id: "cat-1", img: img.code_any_time1, alt: "Code AnyTime - 24/7 Learning", event: "Code AnyTime", category: "Workshops", tags: ["coding", "flexible", "continuous"] },
+    { id: "cat-2", img: img.code_any_time2, alt: "Code AnyTime - Flexible Sessions", event: "Code AnyTime", category: "Workshops", tags: ["coding", "flexible", "sessions"] },
+    { id: "cat-3", img: img.code_any_time3, alt: "Code AnyTime - Community Support", event: "Code AnyTime", category: "Workshops", tags: ["coding", "community", "support"] },
   ],
   competitions: [
     { id: "shr-1", img: img.shrelocked1, alt: "Shrelocked - Mystery Challenge", event: "Shrelocked", category: "Competitions", tags: ["mystery", "challenge", "problem-solving"] },
