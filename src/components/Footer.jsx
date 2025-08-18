@@ -106,7 +106,7 @@ const FooterComponent = () => {
                             © {new Date().getFullYear()} UPES ACM-W. All rights reserved.
                             <br className="sm:hidden" />
                             <span className="hidden sm:inline"> | </span>
-                            Designed with 💜 by Web Development Team
+                            Designed with 💜 by ACM-W Web Development Team
                         </p>
                     </div>
                 </div>
