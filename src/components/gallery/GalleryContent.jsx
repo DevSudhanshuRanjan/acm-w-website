@@ -1,13 +1,13 @@
 import React, { Suspense } from 'react';
 import GalleryLoadingSkeleton from './GalleryLoadingSkeleton';
-import GalleryMasonry from './GalleryMasonry';
+import GalleryMasonryOptimized from './GalleryMasonryOptimized';
 
-// Gallery content wrapper component
+// Gallery content wrapper component with optimized loading
 const GalleryContent = React.memo(({ images, title = "Our Gallery", category = "all" }) => {
   return (
     <div id="gallery-content" className="relative">
       <Suspense fallback={<GalleryLoadingSkeleton />}>
-        <GalleryMasonry 
+        <GalleryMasonryOptimized 
           images={images}
           title={title}
           category={category}

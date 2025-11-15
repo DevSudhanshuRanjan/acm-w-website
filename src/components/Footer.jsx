@@ -15,9 +15,9 @@ const LINKS = {
         { name: 'Contact', path: '/contact' }
     ],
     social: [
-        { name: 'Instagram', icon: faInstagram, url: 'https://instagram.com/upesacmw' },
+        { name: 'Instagram', icon: faInstagram, url: 'https://www.instagram.com/upesacmwomen/' },
         { name: 'LinkedIn', icon: faLinkedin, url: 'https://linkedin.com/company/upesacmw' },
-        { name: 'GitHub', icon: faGithub, url: 'https://github.com/upesacmw' }
+        { name: 'GitHub', icon: faGithub, url: 'https://github.com/upesacm' }
     ]
 };
 // Optimized components

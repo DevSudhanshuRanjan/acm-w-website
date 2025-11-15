@@ -12,7 +12,7 @@ const committeeStructure = [
     colorScheme: "cyan",
     positions: [
       {
-        description: "The Chapter's backbone,  the Technical Team not only designs the websites and apps for the Chapter,  but also propogates the culture of coding across entire UPES   and works on projects that help students learn.",
+        description: "The heartbeat of our Chapter, the Technical Team brings ideas to life, designing websites, apps, and managing technical infrastructure of events. Beyond building, they spread the spirit of coding across the campus, inspiring students to learn, create, and grow together.",
       },
     ],
   },
@@ -22,7 +22,7 @@ const committeeStructure = [
     colorScheme: "violet",
     positions: [
       {
-        description: "The brain of the chapter, this vivacious team is tasked with organizing a variety of events, whether they are technical or fun-filled. Through creative concepts and flawless event execution, the Events team makes sure that attendees enjoy every minute from conception to conclusion.",
+        description: "The Events Team is the driving force behind our chapter’s activities. From planning and organizing to execution, they ensure every event runs seamlessly, creating engaging experiences that inspire participation, foster learning, and build lasting memories for the community and participants.",
       },
     ],
   },
@@ -32,7 +32,7 @@ const committeeStructure = [
     colorScheme: "cyan",
     positions: [
       {
-        description: "This committee is the face of the chapter. The PR and Sponsorship team puts in immeasurable efforts to secure sponsorships for the events, responds to inquiries, and tries to increase the chapter’s visibility and outreach.",
+        description: "Acting as the chapter’s voice and bridge, this team builds strong relationships, secures valuable sponsorships, and expands our reach. Their efforts ensure every event and initiative shines with the visibility, support, and recognition it truly deserves.",
       },
     ],
   },
@@ -42,17 +42,17 @@ const committeeStructure = [
     colorScheme: "violet",
     positions: [
       {
-        description: "In addition to being the brainchild behind the Chapter's formal communications and blogs,  the Editorial Team is also responsible for documenting the Chapter's daily proceedings.",
+        description: "From formal communications to blogs, social media, and event coverage, this team shapes how the chapter is seen and remembered. They give life to every word and idea, making sure UPES ACM’s journey is shared with clarity and creativity.",
       },
     ],
   },
   {
     category: "Design",
     icon: "🎨",
-    colorScheme: "pink",
+    colorScheme: "cyan",
     positions: [
       {
-        description: "The Design committee is responsible for developing visually appealing graphic material such as images and animations. They focus on creating graphics that enhance the visual identity of the chapters.",
+        description: "Creativity begins here. From posters and graphics to digital branding, the Design Team turns ideas into visuals that leave a lasting impression. Their work captures attention, sets the tone for every initiative, and makes our chapter’s identity truly unforgettable.",
       },
     ],
   },
@@ -62,17 +62,27 @@ const committeeStructure = [
     colorScheme: "cyan",
     positions: [
       {
-        description: "The VFX committee specializes in fabricating breathtaking videos and visual effects. They lead the creative process for video production and animation, bringing dynamic content to life.",
+        description: "Imagination in motion defines the VFX Team. Through videos, edits, and animations, they preserve moments and tell stories in ways that inspire. Their visuals bring events to life, making every initiative more engaging, memorable, and impactful for the community.",
+      },
+    ],
+  },
+  {
+    category: "CSR",
+    icon: "🎗️",
+    colorScheme: "violet",
+    positions: [
+      {
+        description: "At the heart of social responsibility, the CSR Team drives outreach initiatives, awareness campaigns, and community projects. Their work reflects our commitment to impact beyond academics, ensuring students contribute to society while learning the true value of empathy and service.",
       },
     ],
   },
   {
     category: "Operations",
-    icon: "🌍",
+    icon: "⚙️",
     colorScheme: "orange",
     positions: [
       {
-        description: "Being the reflection of the chapter’s ethics and deeds, the CSR committee curates activities that help contribute to the upliftment of society. It promotes education, and vocational skills among young children.",
+        description: "Seamless execution starts here. From managing logistics to coordinating teams, Operations ensures everything runs smoothly. Working quietly behind the scenes, they provide the structure and support needed for every event and initiative to succeed without a hitch.",
       },
     ],
   },

@@ -1,8 +1,9 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { gsap } from "gsap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import OptimizedImage from "./OptimizedImage";
+import { extractDominantColorCached } from "../utils/colorExtractor";
 
 const ChromaGrid = ({
   items,
@@ -17,6 +18,7 @@ const ChromaGrid = ({
   const setX = useRef(null);
   const setY = useRef(null);
   const pos = useRef({ x: 0, y: 0 });
+  const [itemsWithColors, setItemsWithColors] = useState([]);
 
   const demo = [
     {
@@ -32,6 +34,40 @@ const ChromaGrid = ({
   ];
 
   const data = items?.length ? items : demo;
+
+  // Extract colors from images on mount
+  useEffect(() => {
+    const extractColors = async () => {
+      const itemsWithExtractedColors = await Promise.all(
+        data.map(async (item) => {
+          // If gradient already exists, keep it
+          if (item.gradient && item.borderColor) {
+            return item;
+          }
+          
+          try {
+            const colors = await extractDominantColorCached(item.image, 3);
+            return {
+              ...item,
+              gradient: colors.gradient,
+              borderColor: colors.borderColor,
+            };
+          } catch (error) {
+            console.warn('Failed to extract color, using fallback');
+            return {
+              ...item,
+              gradient: 'linear-gradient(145deg, #4F46E5, #2D1B69, #000000)',
+              borderColor: '#4F46E5',
+            };
+          }
+        })
+      );
+      
+      setItemsWithColors(itemsWithExtractedColors);
+    };
+
+    extractColors();
+  }, [data]);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -83,6 +119,9 @@ const ChromaGrid = ({
     c.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
   };
 
+  // Use itemsWithColors if available, otherwise use original data
+  const displayData = itemsWithColors.length > 0 ? itemsWithColors : data;
+
   return (
     <div
       ref={rootRef}
@@ -96,7 +135,7 @@ const ChromaGrid = ({
         contain: 'layout style paint',
       }}
     >
-      {data.map((c, i) => (
+      {displayData.map((c, i) => (
         <article
           key={i}
           onMouseMove={handleCardMove}

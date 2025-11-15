@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from "react-router-dom";
-import groupImage from "../../assets/img/group_image.webp";
-import groupImageGhibli from "../../assets/img/group_image_ghibli.webp";
+import groupImage from "../../assets/img/grp_photo.jpg";
+import groupImageGhibli from "../../assets/img/grp_photo_ghibli.png";
 import SectionHeader from "./SectionHeader";
 import { createOptimizedObserver, getDevicePerformance } from '../../utils/scrollOptimization';
 
@@ -225,19 +225,17 @@ const AboutSection = () => {
             <AnimatedText delay={200}>
               <div className="photo-container order-2 md:order-1 flex justify-center">
                 <div 
-                  className="group w-full max-w-sm md:max-w-md h-auto rounded-3xl shadow-2xl transform-gpu transition-all duration-500 hover:scale-105 hover:shadow-purple-500/25 hover:rotate-1 border-2 border-purple-400/30 aspect-[4/3] overflow-hidden relative will-change-transform contain-paint cursor-pointer md:cursor-default"
+                  className="group w-full max-w-lg md:max-w-2xl lg:max-w-4xl h-auto rounded-3xl shadow-2xl transform-gpu transition-all duration-500 hover:scale-105 hover:shadow-purple-500/25 hover:rotate-1 border-2 border-purple-400/30 overflow-hidden relative will-change-transform contain-paint cursor-pointer md:cursor-default"
                   onClick={handleImageToggle}
                 >
                   <img 
                     src={groupImage} 
                     alt="ACM-W Group"
-                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 will-change-opacity transform-gpu ${
-                      isGhibliVisible ? 'opacity-0' : 'opacity-100'
+                    className={`w-full h-auto object-cover transition-opacity duration-500 will-change-opacity transform-gpu ${
+                      isGhibliVisible ? 'opacity-0 absolute inset-0' : 'opacity-100'
                     } md:group-hover:opacity-0`}
                     loading="eager"
                     decoding="async"
-                    width="640"
-                    height="480"
                     fetchPriority="high"
                   />
                   <img 
@@ -248,8 +246,6 @@ const AboutSection = () => {
                     } md:opacity-0 md:group-hover:opacity-100`}
                     loading="eager"
                     decoding="async"
-                    width="640"
-                    height="480"
                   />
                   
                   {/* Animated border effect */}

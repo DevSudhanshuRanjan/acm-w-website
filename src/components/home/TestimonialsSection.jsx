@@ -182,7 +182,7 @@ const testimonials = [
   {
     name: 'Mrs. Sachi Chaudhary',
     role: 'Faculty Sponsor, UPES ACM-W',
-    message: 'It has been 7 years since I joined UPES ACM-W, and these years have been incredibly exciting and successful. We have won several national and international awards for our dedication. Our annual flagship event, Prodigy, has been a massive success for the past five years. I\'m proud of our outstanding CSR events and meaningful collaborations that help our community grow and thrive.',
+    message: 'It has been seven years since I became part of UPES ACM-W, and the journey has been nothing short of exciting and rewarding. Over the years, we have proudly earned several national and international awards, reflecting our commitment and hard work. Our flagship event, Prodigy, has thrived for five consecutive years, while impactful CSR initiatives and meaningful collaborations have continuously strengthened our community and helped it flourish.',
     image: sachiImage,
     colorScheme: 'violet'
   },

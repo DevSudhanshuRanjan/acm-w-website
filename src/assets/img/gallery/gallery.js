@@ -26,6 +26,15 @@ import sherlocked6 from "./sherlocked6.webp";
 import tech_titan_relay1 from "./tech_titan_relay1.webp";
 import tech_titan_relay2 from "./tech_titan_relay2.webp";
 import tech_titan_relay3 from "./tech_titan_relay3.webp";
+import lady_ada_1 from "./lady_ada_1.jpg";
+import lady_ada_2 from "./lady_ada_2.jpg";
+import lady_ada_3 from "./lady_ada_3.jpg";
+import lady_ada_4 from "./lady_ada_4.jpg";
+import lady_ada_5 from "./lady_ada_5.jpg";
+import lady_ada_6 from "./lady_ada_6.jpg";
+import lady_ada_7 from "./lady_ada_7.jpg";
+import lady_ada_8 from "./lady_ada_8.jpg";
+import lady_ada_9 from "./lady_ada_9.jpg";
 
 const img = {
     code_any_time1,
@@ -56,6 +65,15 @@ const img = {
     tech_titan_relay1,
     tech_titan_relay2,  
     tech_titan_relay3,
+    lady_ada_1,
+    lady_ada_2,
+    lady_ada_3,
+    lady_ada_4,
+    lady_ada_5,
+    lady_ada_6,
+    lady_ada_7,
+    lady_ada_8,
+    lady_ada_9,
 };
 
 export default img;

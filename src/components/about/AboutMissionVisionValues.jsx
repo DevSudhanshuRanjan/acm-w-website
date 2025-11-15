@@ -8,7 +8,7 @@ const corePillars = [
     icon: '🎯',
     title: 'Our Mission',
     headline: 'Empowering Women in Technology',
-    description: 'Creating an inclusive ecosystem where women thrive in technology through mentorship, innovation, and leadership development.',
+    description: 'Empowering women to excel in technology by building an inclusive space driven by mentorship, innovation, and leadership.',
     metrics: [
       { value: '500+', label: 'Women Mentored' },
       { value: '80%', label: 'Success Rate' }
@@ -20,7 +20,7 @@ const corePillars = [
     icon: '🚀',
     title: 'Our Vision',
     headline: 'Shaping Tomorrow\'s Tech Leaders',
-    description: 'Building a future where technology is shaped by diverse minds, fostering inclusive innovation and breaking barriers in STEM.',
+    description: 'Building a future where women confidently lead technology, spark innovation, and create an inclusive digital world.',
     metrics: [
       { value: '50+', label: 'Tech Events' },
       { value: '15+', label: 'Partnerships' }
@@ -32,7 +32,7 @@ const corePillars = [
     icon: '💎',
     title: 'Our Values',
     headline: 'Excellence Through Collaboration',
-    description: 'Driving innovation, fostering collaboration, and maintaining excellence while creating meaningful impact in technology and society.',
+    description: 'Together, we grow. By sharing knowledge, supporting one another, and working as a community, we achieve excellence that goes beyond technology and touches lives.',
     metrics: [
       { value: '100+', label: 'Projects' },
       { value: '25+', label: 'Awards' }

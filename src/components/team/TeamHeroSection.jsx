@@ -37,8 +37,8 @@ const TeamHeroSection = () => {
     <div style={{ fontFamily: 'Figtree, system-ui, -apple-system, sans-serif' }}>
       <UniversalHeroSection
         title="Our Team"
-        subtitle="Brilliant minds driving innovation through technology excellence"
-        description="Passionate innovators and tech enthusiasts dedicated to empowering women in technology and driving meaningful change across global communities."
+        subtitle="Innovative minds shaping the future of technology"
+        description="More than just a team, we are a collective of dreamers, creators, and achievers working together to make a difference."
         customIcons={<TeamIcons />}
         backgroundIntensity="normal"
         animationDelay={300}
