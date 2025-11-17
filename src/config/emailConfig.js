@@ -9,10 +9,10 @@
 // 7. For production, use environment variables (see .env.example)
 
 export const emailConfig = {
-  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_68tm4ry',
-  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_f0xhqx8',
-  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'Vo2RU2dmVW_TsqnVv',
-  targetEmail: import.meta.env.VITE_TARGET_EMAIL || 'mayankkumar270607@gmail.com',
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_rksv8u9',
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_ze3tqr6',
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'WcM_DNLn9_1eJx_Si',
+  targetEmail: import.meta.env.VITE_TARGET_EMAIL || 'upesacmpr@gmail.com',
 
   // Email template should include these variables:
   // {{from_name}} - sender's name
@@ -22,19 +22,3 @@ export const emailConfig = {
   // {{reply_to}} - reply-to email
 };
 
-// Example EmailJS template:
-/*
-Subject: New Contact Form Submission from {{from_name}}
-
-Hello ACM Team,
-
-You have received a new message from your website contact form:
-
-From: {{from_name}} ({{from_email}})
-Message: {{message}}
-
-Please reply to: {{reply_to}}
-
-Best regards,
-Website Contact Form
-*/

@@ -248,9 +248,9 @@ const Contact = () => {
               <ContactInfoCard 
                 icon={Mail} 
                 title="Email Us" 
-                href="mailto:info.upesacm@gmail.com"
+                href="mailto:upesacmpr@gmail.com"
               >
-                info.upesacm@gmail.com
+                upesacmpr@gmail.com
               </ContactInfoCard>
               
               <ContactLocationCard />
