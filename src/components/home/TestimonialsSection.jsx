@@ -5,7 +5,7 @@ import { createOptimizedObserver, getDevicePerformance } from '../../utils/scrol
 
 // Import images
 import sachiImage from '../../assets/img/acm_team/executives/sachi_choudhary.webp';
-import devanshiImage from '../../assets/img/acm_team/executives/devanshi_raghav.webp';
+import devanshiImage from '../../assets/img/acm_team/executives/devanshi_raghav.jpg';
 import kavyaImage from '../../assets/img/acm_team/boe/kavya_chugh.webp';
 
 // Simple floating animation component

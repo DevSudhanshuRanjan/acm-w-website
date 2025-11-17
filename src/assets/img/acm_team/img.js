@@ -1,7 +1,7 @@
 // boe images
 import aanshi from "./boe/aanshi.webp";
 import aarohi_sharma from "./boe/aarohi_sharma.webp";
-import amrit_raj_garg from "./boe/amrit_raj_garg.webp";
+import amrit_raj_garg from "./boe/amrit_raj_garg.jpeg";
 import dev_sharma from "./boe/dev_sharma.webp";
 import gurmehr_gulati from "./boe/gurmehr_gulati.webp";
 import hiral_mittal from "./boe/hiral_mittal.webp";
@@ -14,26 +14,25 @@ import rishitt_gupta from "./boe/rishitt_gupta.webp";
 import smriti_walia from "./boe/smriti_walia.webp";
 import supragya_gandotra from "./boe/supragya_gandotra.webp";
 // executives images
-import devanshi_raghav from "./executives/devanshi_raghav.webp";
+import devanshi_raghav from "./executives/devanshi_raghav.jpg";
 import atharv_chandorikar from "./executives/atharv_chandorikar.webp";
 import kinjal_srivastava from "./executives/kinjal_srivastava.webp";
 import stuti_jain from "./executives/stuti_jain.webp";
-import hritvik_garg from "./executives/hritvik_garg.webp";
+import hritvik_garg from "./executives/hritvik_garg.jpg";
 import sachi_choudhary from "./executives/sachi_choudhary.webp";
 
 // office bearers images
 import aanchal_agarwal from "./office_bearers/aanchal_agarwal.webp";
-import aadrika_behl from "./office_bearers/aadrika_behl.webp";
 import aditya_dagar from "./office_bearers/aditya_dagar.webp";
 import bhavya_talwar from "./office_bearers/bhavya_talwar.webp";
 import dhaniksha from "./office_bearers/dhaniksha.webp";
-import krish_mishra from "./office_bearers/krish_mishra.webp";
-import mouli_rathor from "./office_bearers/mouli_rathor.webp";
-import mrigank_singh from "./office_bearers/mrigank_singh.webp";
+import krish_mishra from "./office_bearers/krish_mishra.jpg";
+import mouli_rathor from "./office_bearers/mouli_rathor.jpg";
+import mrigank_singh from "./office_bearers/mrigank_singh.jpg";
 import navneet_kumar from "./office_bearers/navneet_kumar.webp";
-import raghav_singhal from "./office_bearers/raghav_singhal.webp";
-import sudhanshu_ranjan from "./office_bearers/sudhanshu_ranjan.webp";
-import vridhi_jain from "./office_bearers/vridhi_jain.webp";
+import raghav_singhal from "./office_bearers/raghav_singhal.jpg";
+import sudhanshu_ranjan from "./office_bearers/sudhanshu_ranjan.jpg";
+import vridhi_jain from "./office_bearers/vridhi_jain.jpeg";
 import vrishali_sahay from "./office_bearers/vrishali_sahay.webp";
 
 const img = {
@@ -58,7 +57,6 @@ const img = {
     hritvik_garg,
     sachi_choudhary,
     aanchal_agarwal,
-    aadrika_behl,
     aditya_dagar,
     bhavya_talwar,
     dhaniksha,

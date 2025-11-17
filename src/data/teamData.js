@@ -95,11 +95,11 @@ export const boe = [
     image: img.smriti_walia,
     title: "Smriti Walia",
     subtitle: "Member, BOE, ACM-W",
-    github: "smriti281",
+    github: "iismrityii",
     linkedin: "smritiwalia/",
     borderColor: "#EF4444",
     gradient: "linear-gradient(195deg,#EF4444,#000)",
-    url: "https://github.com/smriti281",
+    url: "https://github.com/iismrityii",
   },
   {
     image: img.jahnavi_saxena,

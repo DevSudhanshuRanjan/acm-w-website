@@ -186,9 +186,6 @@ const CodeElements = () => {
 };
 
 const AboutSection = () => {
-  // State for mobile image toggle
-  const [isGhibliVisible, setIsGhibliVisible] = useState(false);
-
   // Memoize floating particles to prevent re-renders
   const floatingParticles = useMemo(() => [
     { delay: 0, size: "small", color: "purple", position: { top: '20%', left: '10%' } },
@@ -196,11 +193,6 @@ const AboutSection = () => {
     { delay: 500, size: "small", color: "pink", position: { bottom: '25%', left: '20%' } },
     { delay: 1500, size: "medium", color: "white", position: { bottom: '15%', right: '25%' } }
   ], []);
-
-  // Toggle function for mobile
-  const handleImageToggle = () => {
-    setIsGhibliVisible(!isGhibliVisible);
-  };
 
   return (
     <div className="about-section w-full min-h-screen relative text-white py-16 md:py-20 overflow-hidden will-change-scroll">
@@ -225,15 +217,12 @@ const AboutSection = () => {
             <AnimatedText delay={200}>
               <div className="photo-container order-2 md:order-1 flex justify-center">
                 <div 
-                  className="group w-full max-w-lg md:max-w-2xl lg:max-w-4xl h-auto rounded-3xl shadow-2xl transform-gpu transition-all duration-500 hover:scale-105 hover:shadow-purple-500/25 hover:rotate-1 border-2 border-purple-400/30 overflow-hidden relative will-change-transform contain-paint cursor-pointer md:cursor-default"
-                  onClick={handleImageToggle}
+                  className="group w-full max-w-lg md:max-w-2xl lg:max-w-4xl h-auto rounded-3xl shadow-2xl transform-gpu transition-all duration-500 md:hover:scale-105 md:hover:shadow-purple-500/25 md:hover:rotate-1 border-2 border-purple-400/30 overflow-hidden relative will-change-transform contain-paint"
                 >
                   <img 
                     src={groupImage} 
                     alt="ACM-W Group"
-                    className={`w-full h-auto object-cover transition-opacity duration-500 will-change-opacity transform-gpu ${
-                      isGhibliVisible ? 'opacity-0 absolute inset-0' : 'opacity-100'
-                    } md:group-hover:opacity-0`}
+                    className="w-full h-auto object-cover transition-opacity duration-500 will-change-opacity transform-gpu md:group-hover:opacity-0"
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
@@ -241,27 +230,14 @@ const AboutSection = () => {
                   <img 
                     src={groupImageGhibli}
                     alt="ACM-W Group Ghibli Style"
-                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 will-change-opacity transform-gpu ${
-                      isGhibliVisible ? 'opacity-100' : 'opacity-0'
-                    } md:opacity-0 md:group-hover:opacity-100`}
+                    className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 will-change-opacity transform-gpu md:group-hover:opacity-100"
                     loading="eager"
                     decoding="async"
                   />
                   
-                  {/* Animated border effect */}
-                  <div className={`absolute inset-0 transition-opacity duration-500 ${
-                    isGhibliVisible ? 'opacity-100' : 'opacity-0'
-                  } md:opacity-0 md:group-hover:opacity-100`}>
+                  {/* Animated border effect - only on md+ hover */}
+                  <div className="absolute inset-0 opacity-0 md:group-hover:opacity-100 transition-opacity duration-500">
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-400/20 to-transparent skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-                  </div>
-
-                  {/* Mobile tap indicator */}
-                  <div className="absolute bottom-4 right-4 md:hidden">
-                    <div className={`px-3 py-1 bg-black/60 backdrop-blur-sm rounded-full text-xs text-white transition-opacity duration-300 ${
-                      isGhibliVisible ? 'opacity-0' : 'opacity-80'
-                    }`}>
-                      Tap to transform ✨
-                    </div>
                   </div>
                 </div>
               </div>

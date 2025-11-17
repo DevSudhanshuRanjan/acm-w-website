@@ -34,6 +34,7 @@ document.head.appendChild(style);
 
 // Lazy load sections for better performance
 const AboutMissionVisionValues = lazy(() => import('../components/about/AboutMissionVisionValues'));
+const AboutLadyAda = lazy(() => import('../components/about/AboutLadyAda'));
 const AboutHierarchySection = lazy(() => import('../components/about/AboutHierarchySection'));
 
 // Loading fallback component
@@ -82,6 +83,13 @@ const About = () => {
       <div data-about-section="AboutMissionVisionValues">
         <Suspense fallback={<SectionFallback />}>
           <AboutMissionVisionValues />
+        </Suspense>
+      </div>
+
+      {/* Lady Ada Section */}
+      <div data-about-section="AboutLadyAda">
+        <Suspense fallback={<SectionFallback />}>
+          <AboutLadyAda />
         </Suspense>
       </div>
 
