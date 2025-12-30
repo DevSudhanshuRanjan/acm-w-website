@@ -25,7 +25,7 @@ import sachi_choudhary from "./executives/sachi_choudhary.webp";
 import aanchal_agarwal from "./office_bearers/aanchal_agarwal.webp";
 import aditya_dagar from "./office_bearers/aditya_dagar.webp";
 import bhavya_talwar from "./office_bearers/bhavya_talwar.webp";
-import dhaniksha from "./office_bearers/dhaniksha.webp";
+import daksh_sethi from "./office_bearers/daksh_sethi.jpg";
 import krish_mishra from "./office_bearers/krish_mishra.jpg";
 import mouli_rathor from "./office_bearers/mouli_rathor.jpg";
 import mrigank_singh from "./office_bearers/mrigank_singh.jpg";
@@ -59,7 +59,7 @@ const img = {
     aanchal_agarwal,
     aditya_dagar,
     bhavya_talwar,
-    dhaniksha,
+    daksh_sethi,
     krish_mishra,
     mouli_rathor,
     mrigank_singh,
